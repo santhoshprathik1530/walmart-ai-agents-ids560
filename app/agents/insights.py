@@ -388,6 +388,7 @@ def build_case(r, depts: pd.DataFrame) -> dict:
         level = dict(share)
     top = max(level, key=level.get)
     whole_store = bool(top == "store" and me.BelowShare > high_share)
+    store_wide = bool(me.BelowShare > high_share and me.Pct < chain_pct)   # most of the store down, more than most stores
 
     o = support.outside(store, date)
     outside = []
@@ -425,11 +426,12 @@ def build_case(r, depts: pd.DataFrame) -> dict:
         region_pct=region_pct, region_below=int((reg.Actual < reg.Expected).sum()), region_stores=len(reg),
         region_peers=sorted(int(s) for s in reg.Store),
         depts_below=int(me.Below), depts_total=int(me.Depts), typical_share=typical_share,
-        share=share, count=count, parts=parts, level=level, top=top, whole_store=whole_store,
+        store_wide=store_wide, share=share, count=count, parts=parts, level=level, top=top, whole_store=whole_store,
         departments=sorted(rows, key=lambda x: -x["short"]), outside=outside, store_quotes=store_quotes,
         store_depts=store_depts,
     )
     case.update(verdict(case))
+    case.update(story(case))
     return case
 
 
@@ -535,6 +537,93 @@ def verdict(c: dict) -> dict:
                          what=f"{join(chain_d[:3])}{' and others' if len(chain_d) > 3 else ''} fell at most Walmart "
                               f"stores too: keep normal ordering and watch next week."))
     return dict(headline=head, act=act, tone=tone, lead=lead, nums=nums, extra=extra, plan=plan)
+
+
+def less(p: float) -> str:
+    """-28.4 -> '28% less than expected'; +3.1 -> '3% more than expected'."""
+    n = abs(p)
+    v = f"{n:.0f}%" if n >= 1.5 else f"{n:.1f}%"
+    return f"{v} less than expected" if p < 0 else f"{v} more than expected"
+
+
+def story(c: dict) -> dict:
+    """Plain-English text for the store user (2026-11-29 redesign): what happened, why per department, what next.
+    Every department gets an honest status: a shared trend (with or without a report saying why), part of a store-wide
+    drop, or no reason found."""
+    s, region = c["store"], c["region"]
+    for d in c["departments"]:
+        ex = [q for q in d["quotes"] if q["stance"] == "explains"]
+        co = [q for q in d["quotes"] if q["stance"] == "contrast"]
+        if d["where"] == "chain":
+            d["status"] = "shared"
+            d["reason"] = (f"{d['chain_below']} of {d['chain_stores']} other stores also dropped. "
+                           + ("Possible reason: " + ex[0]["why"] if ex else "No report we checked says why."))
+            d["quote"] = ex[0] if ex else None
+        elif d["where"] == "region":
+            local = [q for q in ex if "Fed district" in q["scope"]]
+            d["status"] = "shared"
+            d["reason"] = (f"{d['region_below']} of {d['region_stores']} other {region} stores also dropped, while all "
+                           f"Walmart stores together were {p1(d['chain_pct'])}. "
+                           + ("Possible reason: " + local[0]["why"] if local else "No report we checked says why."))
+            d["quote"] = local[0] if local else None
+        elif c["store_wide"]:
+            d["status"] = "store_wide"
+            d["reason"] = (f"All Walmart stores together: {p1(d['chain_pct'])} in this department. We found no outside reason. Most of the "
+                           f"store was down this week, so it may be part of one store-wide problem.")
+            d["quote"] = None
+        else:
+            d["status"] = "none"
+            d["reason"] = (f"All Walmart stores together: {p1(d['chain_pct'])} in this department. We could not find a reason in the sales "
+                           f"data or the reports: check it in the store.")
+            d["quote"] = None
+        d["note"] = (co[0]["why"] if d["where"] == "store" and co else None)
+        d["note_quote"] = co[0] if d["where"] == "store" and co else None
+        d["less"] = less(d["pct"])
+
+    ds = c["departments"]
+    n_chain = sum(d["where"] == "chain" for d in ds)
+    n_reg = sum(d["where"] == "region" for d in ds)
+    n_own = sum(d["where"] == "store" for d in ds)
+    n_none = sum(d["status"] == "none" for d in ds)
+    happened = (f"Store {s} sold {usd(c['store_actual'])} in the week ending {pd.Timestamp(c['date']):%b %-d}: "
+                f"{usd(c['net'])} ({abs(c['store_pct']):.0f}%) less than expected. The ML model flagged "
+                f"{c['n_flagged']} departments.")
+    bits = []
+    if n_chain:
+        bits.append(f"{n_chain} fell at most Walmart stores too")
+    if n_reg:
+        bits.append(f"{n_reg} fell across {region}")
+    if n_own:
+        bits.append(f"{n_own} fell only at this store")
+    split = "Of these, " + join(bits) + "." if bits else ""
+    wide = (f"Most of the store was down: {c['depts_below']} of its {c['depts_total']} departments sold less than "
+            f"expected, more than at most other stores that week." if c["store_wide"] else "")
+    short = (f"{c['n_flagged']} departments flagged: " + ", ".join(
+        x for x in [f"{n_chain} Walmart-wide" if n_chain else "", f"{n_reg} {region}" if n_reg else "",
+                    f"{n_own} only here" if n_own else ""] if x) + ".")
+
+    nexts = []
+    own = [d["name"] for d in ds if d["where"] == "store"]
+    if c["store_wide"]:
+        nexts.append(dict(who=f"Store {s}", level="store",
+                          what="Most departments were down, so start with the whole store: compare customer count with "
+                               "last month, and check staffing, register hours, and anything that kept shoppers away "
+                               "(road work, weather, a local event)."))
+    if own:
+        nexts.append(dict(who=f"Store {s}", level="store",
+                          what=f"Walk {join(own[:4])}{' and the other ' + str(len(own) - 4) + ' only-here departments' if len(own) > 4 else ''}: "
+                               f"check for empty shelves, wrong prices, missing displays and late deliveries."))
+    reg = [d["name"] for d in ds if d["where"] == "region"]
+    if reg:
+        nexts.append(dict(who=f"{region} regional team", level="region",
+                          what=f"Ask the other {region} stores about {join(reg[:3])}: "
+                               f"{'it' if len(reg) == 1 else 'these'} fell across the region."))
+    ch = [d["name"] for d in ds if d["where"] == "chain"]
+    if ch:
+        nexts.append(dict(who="No action", level="chain",
+                          what=f"{(', '.join(ch[:2]) + ' and ' + str(len(ch) - 2) + ' more') if len(ch) > 2 else join(ch)} fell at most "
+                               f"Walmart stores too. Nothing to fix at the store; watch next week."))
+    return dict(happened=happened, split=split, wide=wide, short=short, n_none=n_none, nexts=nexts)
 
 
 def join(xs: list[str]) -> str:
