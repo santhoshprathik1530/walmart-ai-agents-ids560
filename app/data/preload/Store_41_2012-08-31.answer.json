@@ -1,0 +1,24 @@
+{"evidence_found": "Some",
+ "summary": "Store 41 was below the ML forecast in 60 of 70 departments the week ending Aug 31, 2012, while the chain was -2.6%. Its biggest drop, Stationery (-54.9%), was shared by all 3 other Colorado stores but not by most stores elsewhere, so it looks regional rather than chain-wide. The Kansas City Fed reported that back-to-school items \"sold well\" in July and early August, which may mean the season came early in this area.",
+ "findings": [
+  {"title": "Chain was slightly below", "scope": "walmart", "text": "All 45 stores together were $47,131,887 against a forecast of $48,409,634 (-2.6%), while Store 41 as a whole was -8.1%.", "evidence": ["walmart_week", "this_store"]},
+  {"title": "Colorado stores fell too", "scope": "region", "text": "All 3 other Colorado stores were also below the ML forecast in Stationery, Home Management / Storage, Frozen Food, Media & Gaming and Health & Beauty Aids.", "evidence": ["dept_3", "dept_74", "dept_91", "dept_5", "dept_2"]},
+  {"title": "Stationery fell only in the region", "scope": "department", "text": "Stationery was below the ML forecast at only 14 of 44 other stores (all together +3.5%), but at all 3 other Colorado stores.", "evidence": ["dept_3"]},
+  {"title": "Kansas City Fed: early back-to-school", "scope": "report", "text": "The Kansas City Fed's Aug 29, 2012 Beige Book said \"Home furnishings, clothing and back-to-school items sold well\" in July and early August. It describes the district as a whole, not this store.", "evidence": ["P3"]},
+  {"title": "Weather and fuel were steady", "scope": "outside", "text": "There was no holiday, temperature was 72°F against 70°F, and local fuel was $3.56/gal against $3.54.", "evidence": ["outside"]}
+ ],
+ "departments": [
+  {"department": "Dept 3 Stationery", "what_supports_it": "Store 41 was $28,646 below the ML forecast (-54.9%), number 3 from the bottom of 45; 3 of 3 Colorado stores were also below while all stores together were +3.5%, so this looks regional."},
+  {"department": "Dept 74 Home Management / Storage", "what_supports_it": "Store 41 was $6,965 below the ML forecast (-26.7%), number 2 from the bottom of 45; 36 of 44 other stores and 3 of 3 Colorado stores were also below."},
+  {"department": "Dept 91 Frozen Food", "what_supports_it": "Store 41 was $6,646 below the ML forecast (-11.2%); 40 of 44 other stores and 3 of 3 Colorado stores were also below."},
+  {"department": "Dept 4 Paper Goods", "what_supports_it": "Store 41 was $6,608 below the ML forecast (-16.1%), the lowest of 45 stores, while all stores together were -2.1%."}
+ ],
+ "not_found": "No report gives school start dates for Colorado or names Store 41, its stock or staffing, so the early-season idea is not shown by the data.",
+ "next_steps": [
+  "Compare Stationery stock on hand with what sold in the weeks before Aug 31, 2012 to see whether back-to-school sold earlier.",
+  "Check Paper Goods and Home Management / Storage for out-of-stocks or late deliveries that week.",
+  "Ask the store when local schools started that year.",
+  "Ask the store about local events or competitor openings that week."
+ ],
+ "data_needed": ["Stationery sales by week through August 2012.", "Paper Goods delivery records for that week.", "Local school start dates near Store 41."]
+}

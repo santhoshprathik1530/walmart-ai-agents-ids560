@@ -31,3 +31,4 @@ app/data/ml_v33_complete/per_store_mad_experiment/*
 .claude/
 .DS_Store
 ~$*
+deploy/dist/

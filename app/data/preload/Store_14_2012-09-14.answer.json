@@ -1,0 +1,24 @@
+{"evidence_found": "Strong",
+ "summary": "Store 14 was below the ML forecast in 55 of 68 departments the week ending Sep 14, 2012, the chain's weakest test week. Stationery, Hardware, Accessories and Girlswear fell at all 4 other Central Atlantic stores too, while OTC Pharmacy and Dry Grocery fell here but not at most stores. Walmart said over-the-counter health \"remained very strong\" that quarter, so the OTC Pharmacy drop stands out.",
+ "findings": [
+  {"title": "Chain-wide shortfall that week", "scope": "walmart", "text": "All 45 stores together were $44,169,616 against a forecast of $46,628,419 (-5.3%), and 36 of 45 stores were below the forecast. It was the weakest of the 15 test weeks.", "evidence": ["walmart_week"]},
+  {"title": "Central Atlantic stores fell too", "scope": "region", "text": "All 4 other Central Atlantic stores were also below the ML forecast in Stationery, Hardware, Accessories, Girlswear and Home Management / Storage.", "evidence": ["dept_3", "dept_11", "dept_31", "dept_33", "dept_74"]},
+  {"title": "Walmart: OTC health was strong", "scope": "report", "text": "Walmart's Q3 call said \"Over the counter remained very strong\" for Walmart U.S. that quarter, which makes this store's OTC Pharmacy drop unusual.", "evidence": ["P3"]},
+  {"title": "New York Fed: September was sluggish", "scope": "report", "text": "The New York Fed's Oct 10, 2012 Beige Book, one of the possible districts for this store, said a major retail chain's sales were \"sluggish in August and especially in September\". It describes the district as a whole, not this store.", "evidence": ["P5"]},
+  {"title": "OTC Pharmacy and Dry Grocery are local", "scope": "store", "text": "OTC Pharmacy was -19.3%, the lowest of 45 stores, while all stores together were +0.1%; Dry Grocery was -7.0% while only 1 of 4 Central Atlantic stores was below.", "evidence": ["dept_40", "dept_92"]}
+ ],
+ "departments": [
+  {"department": "Dept 3 Stationery", "what_supports_it": "Store 14 was $28,447 below the ML forecast (-47.6%); 43 of 44 other stores and 4 of 4 Central Atlantic stores were also below, so the drop is widely shared."},
+  {"department": "Dept 40 OTC Pharmacy", "what_supports_it": "Store 14 was $14,861 below the ML forecast (-19.3%), the lowest of 45 stores, while all stores together were +0.1% and Walmart called over-the-counter sales very strong that quarter. This points to something local."},
+  {"department": "Dept 92 Dry Grocery", "what_supports_it": "Store 14 was $11,000 below the ML forecast (-7.0%) while all stores together were -0.4% and 1 of 4 Central Atlantic stores was below."},
+  {"department": "Dept 31 Accessories", "what_supports_it": "Store 14 was $5,760 below the ML forecast (-69.3%), the lowest of 44 stores; 4 of 4 Central Atlantic stores were also below."}
+ ],
+ "not_found": "No report or data point names Store 14, its pharmacy counter, stock or staffing, so nothing in the data says why OTC Pharmacy and Dry Grocery fell here alone.",
+ "next_steps": [
+  "Check OTC Pharmacy for out-of-stocks, missing items or shelf resets in the week ending Sep 14, 2012.",
+  "Compare Dry Grocery deliveries with what sold that week.",
+  "Compare Stationery and Accessories stock on hand with sales that week.",
+  "Ask the store about local events or competitor openings that week."
+ ],
+ "data_needed": ["OTC Pharmacy and Dry Grocery stock and delivery records for that week.", "Shelf reset and display records.", "Local competitor activity near Store 14."]
+}

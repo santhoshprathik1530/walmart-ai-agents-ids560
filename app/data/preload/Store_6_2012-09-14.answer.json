@@ -1,0 +1,25 @@
+{"evidence_found": "Strong",
+ "summary": "Store 6 was below the ML forecast in 60 of 70 departments the week ending Sep 14, 2012, the chain's weakest test week, and most Texas stores fell in the same departments, including Stationery and Lawn & Garden at all 13 of them. Pharmacy is the exception: it fell here while all stores together were +5.3%. Walmart said stationery and sporting goods performed well over the quarter, so this week's drop stands out against that.",
+ "findings": [
+  {"title": "Chain-wide shortfall that week", "scope": "walmart", "text": "All 45 stores together were $44,169,616 against a forecast of $46,628,419 (-5.3%), and 36 of 45 stores were below the forecast. It was the weakest of the 15 test weeks.", "evidence": ["walmart_week"]},
+  {"title": "Texas stores fell too", "scope": "region", "text": "13 of 13 other Texas stores were also below the ML forecast in Stationery, Lawn & Garden and Paper Goods, and 11 of 13 in Sporting Goods.", "evidence": ["dept_3", "dept_16", "dept_4", "dept_9"]},
+  {"title": "Walmart: hardlines were steady", "scope": "report", "text": "Walmart's Q3 call said \"We continue to see steady good performance in stationery, crafts, and sporting goods.\" That covers the whole quarter for Walmart U.S., so this week's shared drop in those departments stands out against it.", "evidence": ["P2"]},
+  {"title": "Dallas Fed: lighter inventories", "scope": "report", "text": "The Dallas Fed's Aug 29, 2012 Beige Book said retail sales \"grew slightly\" and that \"Inventories were lighter than desired.\" It describes the district as a whole, not this store.", "evidence": ["P6"]},
+  {"title": "Pharmacy drop is local", "scope": "store", "text": "Pharmacy was $8,764 below the ML forecast (-12.0%), number 2 from the bottom of 45 stores, while only 11 of 44 other stores were below and all stores together were +5.3%.", "evidence": ["dept_38"]},
+  {"title": "Cooler, pricier week", "scope": "outside", "text": "Temperature was 76°F against 85°F in the 4 weeks before and local fuel was $3.72/gal against $3.63; there was no holiday.", "evidence": ["outside"]}
+ ],
+ "departments": [
+  {"department": "Dept 9 Sporting Goods", "what_supports_it": "Store 6 was $16,471 below the ML forecast (-24.0%); 38 of 44 other stores and 11 of 13 Texas stores were also below."},
+  {"department": "Dept 3 Stationery", "what_supports_it": "Store 6 was $10,601 below the ML forecast (-45.1%); 43 of 44 other stores and 13 of 13 Texas stores were also below, so the drop is widely shared."},
+  {"department": "Dept 38 Pharmacy", "what_supports_it": "Store 6 was $8,764 below the ML forecast (-12.0%) while all stores together were +5.3% and 5 of 13 Texas stores were below, which points to something local."},
+  {"department": "Dept 16 Lawn & Garden", "what_supports_it": "Store 6 was $7,198 below the ML forecast (-31.7%); 42 of 44 other stores and 13 of 13 Texas stores were also below."}
+ ],
+ "not_found": "No report or data point names Store 6, its pharmacy, stock or staffing, so nothing in the data says why Pharmacy fell here while most stores grew.",
+ "next_steps": [
+  "Check Pharmacy prescription counts, staffing and any closed hours in the week ending Sep 14, 2012.",
+  "Compare Sporting Goods and Stationery stock on hand with what sold that week.",
+  "Ask the store about local events or competitor pharmacy openings that week.",
+  "Check that the week's department sales were entered correctly at Store 6."
+ ],
+ "data_needed": ["Pharmacy prescription counts and staffing for that week.", "Stock and delivery records for Sporting Goods and Stationery.", "Local competitor activity near Store 6."]
+}

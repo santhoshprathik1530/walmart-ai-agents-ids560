@@ -1,0 +1,24 @@
+{"evidence_found": "Strong",
+ "summary": "Store 23 was below the ML forecast in 48 of 67 departments in Labor Day week, ending Sep 7, 2012, while the chain as a whole was close to its forecast (-0.3%). Stationery, Boyswear and Menswear fell at all 5 other New England stores too, but Electronics, Home Furnishings / Decor and Hardware fell much more here than at most stores. The Boston Fed reported that spending on \"furniture and electronics continues to be lower than earlier in the year\".",
+ "findings": [
+  {"title": "Chain was near forecast", "scope": "walmart", "text": "All 45 stores together were $48,296,614 against a forecast of $48,462,259 (-0.3%), and 28 of 45 stores were below, so the chain had an ordinary week while Store 23 was -10.7%.", "evidence": ["walmart_week", "this_store"]},
+  {"title": "Labor Day week", "scope": "outside", "text": "The week ending Sep 7, 2012 included Labor Day, a calendar change that can shift back-to-school and holiday shopping between weeks.", "evidence": ["outside"]},
+  {"title": "New England stores fell too", "scope": "region", "text": "All 5 other New England stores were also below the ML forecast in Stationery, Menswear, Boyswear, Hardware and Cosmetics.", "evidence": ["dept_3", "dept_23", "dept_24", "dept_11", "dept_46"]},
+  {"title": "Boston Fed: durables were weak", "scope": "report", "text": "The Boston Fed's Aug 29, 2012 Beige Book said \"spending on durable items such as furniture and electronics continues to be lower than earlier in the year.\" It describes the district as a whole, not this store.", "evidence": ["P6"]},
+  {"title": "Home and electronics drops are local", "scope": "store", "text": "Electronics (-23.3%), Home Furnishings / Decor (-25.3%) and Hardware (-26.2%) were among the lowest of all stores, while all stores together were -0.2%, +2.4% and +3.3% in those departments.", "evidence": ["dept_72", "dept_17", "dept_11"]}
+ ],
+ "departments": [
+  {"department": "Dept 3 Stationery", "what_supports_it": "Store 23 was $27,418 below the ML forecast (-50.0%); 36 of 44 other stores and 5 of 5 other New England stores were also below, around the back-to-school and Labor Day timing."},
+  {"department": "Dept 72 Electronics", "what_supports_it": "Store 23 was $20,476 below the ML forecast (-23.3%), number 3 from the bottom of 42 stores, while all stores together were -0.2% and only 2 of 5 New England stores were below. The Boston Fed noted weak spending on electronics in the district."},
+  {"department": "Dept 23 Menswear", "what_supports_it": "Store 23 was $10,453 below the ML forecast (-19.5%); 31 of 40 other stores and 5 of 5 New England stores were also below."},
+  {"department": "Dept 17 Home Furnishings / Decor", "what_supports_it": "Store 23 was $9,315 below the ML forecast (-25.3%), number 2 from the bottom of 44 stores, while all stores together were +2.4%, so this drop looks local."}
+ ],
+ "not_found": "No report or data point names Store 23, its stock, staffing or local events, and nothing in the data says why its home and electronics departments fell while most stores did not.",
+ "next_steps": [
+  "Check Electronics, Home Furnishings / Decor and Hardware for out-of-stocks, missing items or display changes in Labor Day week.",
+  "Compare Stationery stock on hand with what sold in the week ending Sep 7, 2012.",
+  "Review staffing over the Labor Day weekend.",
+  "Ask the store about local events or competitor openings that week."
+ ],
+ "data_needed": ["Stock and delivery records for Electronics, Home Furnishings / Decor and Hardware that week.", "Labor Day weekend staffing schedules.", "Local competitor activity near Store 23."]
+}

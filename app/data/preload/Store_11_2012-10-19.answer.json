@@ -1,0 +1,24 @@
+{"evidence_found": "Strong",
+ "summary": "Store 11 was below the ML forecast in 60 of 69 departments the week ending Oct 19, 2012, while the chain was -2.6%. Electronics and Menswear fell at most stores and most Texas stores too, and Walmart reported \"strong industry deflation\" in entertainment that quarter. Toys and Health & Beauty Aids fell here while most stores did not, which points to something local.",
+ "findings": [
+  {"title": "Chain was slightly below", "scope": "walmart", "text": "All 45 stores together were $44,957,207 against a forecast of $46,148,335 (-2.6%), with 33 of 45 stores below, while Store 11 as a whole was -9.2%.", "evidence": ["walmart_week", "this_store"]},
+  {"title": "Electronics and Menswear fell widely", "scope": "department", "text": "Electronics was below the ML forecast at 33 of 41 other stores (all together -10.7%) and Menswear at 27 of 39, including 10 of 11 Texas stores.", "evidence": ["dept_72", "dept_23"]},
+  {"title": "Walmart: entertainment deflation", "scope": "report", "text": "Walmart's Q3 call said \"The continued strong industry deflation led to a low single-digit negative comp for entertainment.\" This is about Walmart U.S. as a whole.", "evidence": ["P2"]},
+  {"title": "Toys and beauty are local", "scope": "store", "text": "Toys (-30.3%) and Health & Beauty Aids (-14.0%) were near the bottom of all stores, while all stores together were +0.4% and -0.7%.", "evidence": ["dept_7", "dept_2"]},
+  {"title": "Weather and fuel were steady", "scope": "outside", "text": "There was no holiday, temperature was 74°F as in the 4 weeks before, and local fuel was $3.59/gal against $3.64.", "evidence": ["outside"]}
+ ],
+ "departments": [
+  {"department": "Dept 72 Electronics", "what_supports_it": "Store 11 was $14,421 below the ML forecast (-17.8%); 33 of 41 other stores and 9 of 13 Texas stores were also below, and Walmart reported deflation in entertainment that quarter."},
+  {"department": "Dept 7 Toys", "what_supports_it": "Store 11 was $11,825 below the ML forecast (-30.3%), number 3 from the bottom of 45, while all stores together were +0.4%. This points to something local."},
+  {"department": "Dept 2 Health & Beauty Aids", "what_supports_it": "Store 11 was $7,942 below the ML forecast (-14.0%), number 2 from the bottom of 45, while all stores together were -0.7% and 6 of 13 Texas stores were below."},
+  {"department": "Dept 23 Menswear", "what_supports_it": "Store 11 was $6,965 below the ML forecast (-19.6%); 27 of 39 other stores and 10 of 11 Texas stores were also below."}
+ ],
+ "not_found": "No report or data point names Store 11, its toy or beauty stock, or local events, so nothing in the data says why those departments fell here alone.",
+ "next_steps": [
+  "Check Toys for out-of-stocks, missing items or seasonal resets in the week ending Oct 19, 2012.",
+  "Check Health & Beauty Aids and OTC Pharmacy shelves for gaps that week.",
+  "Compare Electronics stock on hand with what sold that week.",
+  "Ask the store about local events or competitor openings that week."
+ ],
+ "data_needed": ["Toys and Health & Beauty Aids stock and reset records for that week.", "Staffing schedules for that week.", "Local competitor activity near Store 11."]
+}

@@ -1,0 +1,24 @@
+{"evidence_found": "Some",
+ "summary": "Store 13 was below the ML forecast in 61 of 70 departments the week ending Jul 27, 2012, a week when 43 of 45 stores were below. Its largest drops, in Snacks & Beverages, Meat, Infant Consumables and Cosmetics, were shared by both other Rocky Mountain stores. The Kansas City Fed's July report said \"wildfires in Colorado hurt traffic in the Rocky Mountain region\", which is regional context, not evidence about this store.",
+ "findings": [
+  {"title": "Almost every store was below", "scope": "walmart", "text": "All 45 stores together were $44,084,063 against a forecast of $46,419,912 (-5.0%), and 43 of 45 stores were below the forecast. It was the second-weakest of the 15 test weeks.", "evidence": ["walmart_week"]},
+  {"title": "Rocky Mountain stores fell too", "scope": "region", "text": "Both other Rocky Mountain stores were also below the ML forecast in Snacks & Beverages, Meat, Infant Consumables, Dry Grocery and Cosmetics.", "evidence": ["dept_95", "dept_93", "dept_79", "dept_92", "dept_46"]},
+  {"title": "Kansas City Fed: wildfires", "scope": "report", "text": "The Kansas City Fed's Jul 18, 2012 Beige Book, published before this week, said \"wildfires in Colorado hurt traffic in the Rocky Mountain region.\" It describes tourism in the district, not this store.", "evidence": ["P6"]},
+  {"title": "Walmart: meat outperformed", "scope": "report", "text": "Walmart's Q2 call said its steak program helped the meat department, which \"outperformed the overall food business by approximately 300 basis points\", so this store's Meat drop runs against the company trend.", "evidence": ["P2"]},
+  {"title": "Fuel slightly lower", "scope": "outside", "text": "Local fuel was $3.54/gal against $3.61 in the 4 weeks before, temperature was steady at 80°F against 81°F, and there was no holiday.", "evidence": ["outside"]}
+ ],
+ "departments": [
+  {"department": "Dept 95 DSD Grocery, Snacks & Beverages", "what_supports_it": "Store 13 was $18,457 below the ML forecast (-11.0%), number 2 from the bottom of 45; 39 of 44 other stores and 2 of 2 Rocky Mountain stores were also below."},
+  {"department": "Dept 93 Meat", "what_supports_it": "Store 13 was $7,610 below the ML forecast (-13.4%); 36 of 41 other stores and 2 of 2 Rocky Mountain stores were also below, even though Walmart said meat outperformed that quarter."},
+  {"department": "Dept 90 Dairy", "what_supports_it": "Store 13 was $6,928 below the ML forecast (-5.8%); 31 of 44 other stores and 1 of 2 Rocky Mountain stores were also below."},
+  {"department": "Dept 40 OTC Pharmacy", "what_supports_it": "Store 13 was $6,824 below the ML forecast (-8.5%), number 2 from the bottom of 45, while all stores together were -2.0%."}
+ ],
+ "not_found": "No report or data point names Store 13, its stock, staffing or local events, and no report describes a grocery slowdown in the region that week.",
+ "next_steps": [
+  "Compare Snacks & Beverages and Meat deliveries with what sold in the week ending Jul 27, 2012.",
+  "Check OTC Pharmacy for out-of-stocks or shelf resets that week.",
+  "Ask the store whether local wildfires, road closures or events affected traffic that week.",
+  "Review staffing in the grocery departments that week."
+ ],
+ "data_needed": ["Grocery delivery and stock records for that week.", "Store traffic counts for the week ending Jul 27, 2012.", "Local road closures or events near Store 13."]
+}

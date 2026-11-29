@@ -1,0 +1,158 @@
+<!doctype html><html><head><meta charset=utf-8><style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=block');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;color:#111;background:#fff}
+.sec{background:#fff;padding:0 0 14px}
+.hdr{background:#23377a;color:#fff;font-weight:700;font-size:40px;letter-spacing:.5px;text-align:center;padding:6px 0 7px}
+.lead{font-weight:700;font-size:15px;line-height:1.3;margin:7px 4px 7px}
+.row{display:grid;grid-template-columns:140px 1fr;gap:10px;align-items:center;border:2px solid;border-radius:10px;padding:6px 10px;margin:0 0 6px}
+.rt{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.rt b{font-size:16.5px;line-height:1.15;font-weight:700}
+.rt .tag{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{text-align:left;font-weight:700;font-size:12.5px;border-bottom:2px solid #222;padding:2px 6px}
+td{padding:1.5px 6px;font-weight:600}
+td.n,th.n{text-align:right}
+tr.pick td{background:#bcd7ee;font-weight:800}
+.note{font-size:11.5px;line-height:1.28;margin-top:4px;color:#222}
+.note b{font-weight:800}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.chip{border:1.5px solid #333;border-radius:7px;background:#fff;text-align:center;padding:2px 6px}
+.chip b{display:block;font-size:13.5px;font-weight:700}
+.chip span{font-size:11px;color:#333}
+.chip.pick{background:#d4f0d0;border-color:#4a9a55}
+.flow{display:flex;align-items:stretch;gap:0}
+.box{border:1.5px solid;border-radius:8px;background:#fff;padding:5px 7px;text-align:center;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.box b{font-size:13px;line-height:1.15;font-weight:700}
+.box span{font-size:10.5px;line-height:1.2;color:#333}
+.arr{display:flex;align-items:center;justify-content:center;width:18px;color:#555;font-size:16px;font-weight:700}
+.varr{text-align:center;color:#555;font-size:16px;line-height:16px;font-weight:700}
+.badge{font-size:9px;font-weight:800;letter-spacing:.5px;border-radius:4px;padding:1px 5px;color:#fff;display:inline-block;margin-top:2px}
+.llm{background:#e0a100} .code{background:#1f5fbf} .ml{background:#25854a} .ppl{background:#6b7280}
+.lane{border:2px solid;border-radius:10px;padding:7px 8px 8px;margin-bottom:6px}
+.lt{font-size:12.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;margin-bottom:5px;display:flex;align-items:center;gap:6px}
+.sub{font-size:17px;font-weight:700;color:#23377a;margin:10px 2px 6px;display:flex;align-items:center;gap:8px}
+.sub:after{content:"";flex:1;height:2px;background:#23377a;opacity:.35}
+.legend{display:flex;gap:12px;font-size:11px;color:#333;margin:0 2px 6px;flex-wrap:wrap;align-items:center}
+</style></head><body><div class=sec style='width:820px'><div class=hdr>METHODOLOGY AND FRAMEWORK</div><div id=c><div class=sub>System architecture</div><div class=legend><b style='color:#111'>Who does each step:</b><span><span class='badge ml'>ML MODEL</span></span><span><span class='badge code'>CODE</span></span><span><span class='badge llm'>LLM</span></span><span><span class='badge ppl'>PEOPLE</span></span></div><div class=lane style='background:#e8f1fc;border-color:#b7d0f2;'><div class=lt style='color:#1f5fbf'>
+<svg
+  class="lucide lucide-chart-line"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#1f5fbf"
+  stroke-width="2.2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 3v16a2 2 0 0 0 2 2h16" />
+  <path d="m19 9-5 5-4-4-3 3" />
+</svg>
+Forecast lane</div><div class=flow><div class=box style='border-color:#b7d0f2;'><b>Walmart data</b><span>sales, stores, features</span></div><div class=arr>→</div><div class=box style='border-color:#b7d0f2;'><b>16 features</b><span>lags, averages, holidays</span></div><div class=arr>→</div><div class=box style='border-color:#b7d0f2;'><b>10 models compared</b><span>time-ordered test</span></div><div class=arr>→</div><div class=box style='border-color:#b7d0f2;'><b>Extra Trees</b><span>expected sales</span><span class='badge ml'>ML MODEL</span></div></div></div><div class=lane style='background:#e8f5eb;border-color:#b3dcbc;'><div class=lt style='color:#25854a'>
+<svg
+  class="lucide lucide-trending-down"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#25854a"
+  stroke-width="2.2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <polyline points="22 17 13.5 8.5 8.5 13.5 2 7" />
+  <polyline points="16 17 22 17 22 11" />
+</svg>
+Exception lane</div><div class=flow><div class=box style='border-color:#b3dcbc;'><b>Actual vs expected</b><span>gap per dept-week</span></div><div class=arr>→</div><div class=box style='border-color:#b3dcbc;'><b>Global MAD</b><span>≥ $3,072 below</span><span class='badge ml'>ML MODEL</span></div><div class=arr>→</div><div class=box style='border-color:#b3dcbc;'><b>≥ 10% of depts</b><span>store-week rule</span></div><div class=arr>→</div><div class=box style='border-color:#b3dcbc;'><b>127 store-weeks</b><span>ranked by $ gap</span><span class='badge code'>CODE</span></div></div></div><div class=lane style='background:#fff5da;border-color:#efd38a;'><div class=lt style='color:#b07800'>
+<svg
+  class="lucide lucide-newspaper"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#b07800"
+  stroke-width="2.2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
+  <path d="M18 14h-8" />
+  <path d="M15 18h-5" />
+  <path d="M10 6h8v4h-8V6Z" />
+</svg>
+Evidence lane</div><div class=flow><div class=box style='border-color:#efd38a;'><b>68 public reports</b><span>Walmart · Fed · NRF · EIA</span></div><div class=arr>→</div><div class=box style='border-color:#efd38a;'><b>Section-aware chunks</b><span>split by heading</span></div><div class=arr>→</div><div class=box style='border-color:#efd38a;'><b>Hybrid search</b><span>vector + keyword</span></div><div class=arr>→</div><div class=box style='border-color:#efd38a;'><b>Date + region filter</b><span>same quarter & district</span></div></div></div><div style='display:flex'><div class=varr style='flex:1'>↓</div><div class=varr style='flex:1'>↓</div><div class=varr style='flex:1'>↓</div></div><div class=flow><div class=box style='border-color:#cfbdf0;'>
+<svg
+  class="lucide lucide-bot"
+  xmlns="http://www.w3.org/2000/svg"
+  width="26"
+  height="26"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#6a47c4"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 8V4H8" />
+  <rect width="16" height="12" x="4" y="8" rx="2" />
+  <path d="M2 14h2" />
+  <path d="M20 14h2" />
+  <path d="M15 13v2" />
+  <path d="M9 13v2" />
+</svg>
+<b>AI agent</b><span>plan → evidence → explain</span><span class='badge llm'>LLM + CODE</span></div><div class=arr>→</div><div class=box style='border-color:#cfbdf0;'>
+<svg
+  class="lucide lucide-shield-check"
+  xmlns="http://www.w3.org/2000/svg"
+  width="26"
+  height="26"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#6a47c4"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" />
+</svg>
+<b>7 automatic checks</b><span>fail = needs a check</span><span class='badge code'>CODE</span></div><div class=arr>→</div><div class=box style='border-color:#b3dcbc;'>
+<svg
+  class="lucide lucide-layout-dashboard"
+  xmlns="http://www.w3.org/2000/svg"
+  width="26"
+  height="26"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#25854a"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="7" height="9" x="3" y="3" rx="1" />
+  <rect width="7" height="5" x="14" y="3" rx="1" />
+  <rect width="7" height="9" x="14" y="12" rx="1" />
+  <rect width="7" height="5" x="3" y="16" rx="1" />
+</svg>
+<b>Dashboard</b><span>cases, answer, sources</span><span class='badge code'>CODE</span></div><div class=arr>→</div><div class=box style='border-color:#d5dbe4;'>
+<svg
+  class="lucide lucide-user-check"
+  xmlns="http://www.w3.org/2000/svg"
+  width="26"
+  height="26"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#4b5563"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+  <circle cx="9" cy="7" r="4" />
+  <polyline points="16 11 18 13 22 9" />
+</svg>
+<b>Analyst decides</b><span>final call</span><span class='badge ppl'>PEOPLE</span></div></div><div class=sub>Exception detection pipeline</div><div style='display:grid;grid-template-columns:190px 1fr;gap:5px 12px;align-items:center'><div style='background:#1f5fbf;color:#fff;border-radius:7px;text-align:center;font-weight:700;font-size:13px;padding:6px 4px'>Walmart data</div><div style='font-size:12.5px;line-height:1.3'>train, features and stores files joined by store and week.</div><div style='background:#1f5fbf;color:#fff;border-radius:7px;text-align:center;font-weight:700;font-size:13px;padding:6px 4px'>Feature engineering</div><div style='font-size:12.5px;line-height:1.3'>Sales lags (1, 2, 4, 8 wks), moving averages, holidays, markdowns.</div><div style='background:#1f5fbf;color:#fff;border-radius:7px;text-align:center;font-weight:700;font-size:13px;padding:6px 4px'>Extra Trees forecast</div><div style='font-size:12.5px;line-height:1.3'>Expected sales for each store × department × week.</div><div style='background:#1f5fbf;color:#fff;border-radius:7px;text-align:center;font-weight:700;font-size:13px;padding:6px 4px'>Global MAD flag</div><div style='font-size:12.5px;line-height:1.3'>Flag a department ≥ $3,072 below its forecast.</div><div style='background:#1f5fbf;color:#fff;border-radius:7px;text-align:center;font-weight:700;font-size:13px;padding:6px 4px'>Ranked store-weeks</div><div style='font-size:12.5px;line-height:1.3'>Store-week flagged when ≥ 10% of its departments are; ranked by $ gap.</div></div><div class=sub>AI agent pipeline</div><div style='display:grid;grid-template-columns:190px 1fr;gap:5px 12px;align-items:center'><div style='background:#6a47c4;color:#fff;border-radius:7px;text-align:center;font-weight:700;font-size:13px;padding:6px 4px'>Orchestrator · LLM</div><div style='font-size:12.5px;line-height:1.3'>Reads the flag, picks the checks and writes report searches.</div><div style='background:#6a47c4;color:#fff;border-radius:7px;text-align:center;font-weight:700;font-size:13px;padding:6px 4px'>Evidence · code</div><div style='font-size:12.5px;line-height:1.3'>Same dept at other stores, same region, this store's other depts.</div><div style='background:#6a47c4;color:#fff;border-radius:7px;text-align:center;font-weight:700;font-size:13px;padding:6px 4px'>RAG search · code</div><div style='font-size:12.5px;line-height:1.3'>Top passages from reports of the same quarter and Fed district.</div><div style='background:#6a47c4;color:#fff;border-radius:7px;text-align:center;font-weight:700;font-size:13px;padding:6px 4px'>Reasoning · LLM</div><div style='font-size:12.5px;line-height:1.3'>Writes possible factors using only the evidence and passages.</div><div style='background:#6a47c4;color:#fff;border-radius:7px;text-align:center;font-weight:700;font-size:13px;padding:6px 4px'>7 checks · code</div><div style='font-size:12.5px;line-height:1.3'>Every number, date and source must match; else 'needs a check'.</div></div><div class=sub>Example: one flagged store-week</div><div class=flow style='gap:0'><div class=box style='border-color:#b7d0f2;'><b>Store 27 · Sep 14 2012</b><span>$240K below forecast · rank 1</span></div><div class=arr>→</div><div class=box style='border-color:#efd38a;'><b>6 report passages</b><span>NY Fed Beige Book, Walmart Q3</span></div><div class=arr>→</div><div class=box style='border-color:#cfbdf0;'><b>Broad drop</b><span>Electronics looks local</span></div><div class=arr>→</div><div class=box style='border-color:#b3dcbc;'><b>7 / 7 checks</b><span>evidence: Strong</span></div></div></div></div><script>document.fonts.ready.then(()=>{const c=document.getElementById('c');let z=1;for(let i=0;i<8;i++){c.style.zoom=z;c.style.width=(820/z)+'px';const h=c.getBoundingClientRect().height;z=Math.min(1.35,z*(1335)/h);}c.style.zoom=z;c.style.width=(820/z)+'px';document.title='z='+z.toFixed(3);});</script></body></html>

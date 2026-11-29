@@ -1,0 +1,488 @@
+{
+ "facts": {
+  "case": {
+   "store": 24,
+   "store_type": "A",
+   "store_size": "203,819 sq ft",
+   "region": "New York State",
+   "fed_district": "New York Fed (2nd District)",
+   "week_ending": "Oct 19, 2012",
+   "walmart_quarter": "FY2013 Q3",
+   "holiday_week": "none",
+   "ml_priority_rank": "12 of 127",
+   "ml_status": "Needs analyst review (root cause not verified)",
+   "flagged_departments": 15,
+   "total_below_forecast": "$76,301 in the flagged departments (ML estimate, not a verified loss)",
+   "store_threshold": "Global MAD (one threshold for all stores)",
+   "detector": "Extra Trees forecast with a Global MAD threshold; flagged by: Extra Trees + Global MAD only"
+  },
+  "evidence": [
+   {
+    "id": "dept_92",
+    "kind": "ML flag",
+    "label": "Dept 92 Dry Grocery (Grocery unit; name high confidence)",
+    "actual": "$126,125",
+    "ml_forecast": "$134,807",
+    "below_forecast": "$8,682 (-6.4%)",
+    "same_department_all_stores": "27 of 44 other stores were below the ML forecast in this department that week (median -1.2%, all together -0.9%); this store -6.4%, number 6 from the bottom of 45",
+    "same_department_same_region": "New York State (region publicly inferred): 3 of 3 other stores below the ML forecast (Store 15 -5.2%; Store 19 -4.9%; Store 27 -3.2%)"
+   },
+   {
+    "id": "dept_7",
+    "kind": "ML flag",
+    "label": "Dept 7 Toys (Entertainment unit; name high confidence)",
+    "actual": "$21,571",
+    "ml_forecast": "$29,368",
+    "below_forecast": "$7,797 (-26.5%)",
+    "same_department_all_stores": "26 of 44 other stores were below the ML forecast in this department that week (median -5.2%, all together -0.0%); this store -26.5%, number 4 from the bottom of 45",
+    "same_department_same_region": "New York State (region publicly inferred): 1 of 3 other stores below the ML forecast (Store 27 -5.4%; Store 19 +3.7%; Store 15 +28.6%)"
+   },
+   {
+    "id": "dept_38",
+    "kind": "ML flag",
+    "label": "Dept 38 Pharmacy (Rx) (Health & Wellness unit; name high confidence)",
+    "actual": "$51,052",
+    "ml_forecast": "$58,519",
+    "below_forecast": "$7,467 (-12.8%)",
+    "same_department_all_stores": "27 of 44 other stores were below the ML forecast in this department that week (median -1.6%, all together -0.6%); this store -12.8%, number 3 from the bottom of 45",
+    "same_department_same_region": "New York State (region publicly inferred): 2 of 3 other stores below the ML forecast (Store 19 -2.2%; Store 27 -1.7%; Store 15 +2.6%)"
+   },
+   {
+    "id": "dept_95",
+    "kind": "ML flag",
+    "label": "Dept 95 DSD Grocery, Snacks & Beverages (Grocery unit; name high confidence)",
+    "actual": "$84,716",
+    "ml_forecast": "$91,694",
+    "below_forecast": "$6,977 (-7.6%)",
+    "same_department_all_stores": "29 of 44 other stores were below the ML forecast in this department that week (median -2.3%, all together -1.6%); this store -7.6%, number 4 from the bottom of 45",
+    "same_department_same_region": "New York State (region publicly inferred): 3 of 3 other stores below the ML forecast (Store 15 -6.7%; Store 27 -5.6%; Store 19 -5.2%)"
+   },
+   {
+    "id": "dept_9",
+    "kind": "ML flag",
+    "label": "Dept 9 Sporting Goods (Hardlines unit; name high confidence)",
+    "actual": "$23,542",
+    "ml_forecast": "$29,346",
+    "below_forecast": "$5,804 (-19.8%)",
+    "same_department_all_stores": "28 of 44 other stores were below the ML forecast in this department that week (median -6.0%, all together +3.6%); this store -19.8%, number 7 from the bottom of 45",
+    "same_department_same_region": "New York State (region publicly inferred): 3 of 3 other stores below the ML forecast (Store 15 -14.4%; Store 27 -12.2%; Store 19 -9.6%)"
+   },
+   {
+    "id": "dept_22",
+    "kind": "ML flag",
+    "label": "Dept 22 Bedding (Home unit; name medium confidence)",
+    "actual": "$9,892",
+    "ml_forecast": "$14,739",
+    "below_forecast": "$4,847 (-32.9%)",
+    "same_department_all_stores": "25 of 36 other stores were below the ML forecast in this department that week (median -5.2%, all together -7.0%); this store -32.9%, number 1 from the bottom of 37",
+    "same_department_same_region": "New York State (region publicly inferred): 2 of 3 other stores below the ML forecast (Store 27 -9.5%; Store 19 -3.0%; Store 15 +4.2%)"
+   },
+   {
+    "id": "dept_72",
+    "kind": "ML flag",
+    "label": "Dept 72 Electronics (Entertainment unit; name high confidence)",
+    "actual": "$50,482",
+    "ml_forecast": "$55,293",
+    "below_forecast": "$4,811 (-8.7%)",
+    "same_department_all_stores": "33 of 41 other stores were below the ML forecast in this department that week (median -8.3%, all together -11.1%); this store -8.7%, number 21 from the bottom of 42",
+    "same_department_same_region": "New York State (region publicly inferred): 3 of 3 other stores below the ML forecast (Store 15 -9.9%; Store 19 -5.7%; Store 27 -2.0%)"
+   },
+   {
+    "id": "dept_23",
+    "kind": "ML flag",
+    "label": "Dept 23 Menswear (Apparel unit; name medium confidence)",
+    "actual": "$26,362",
+    "ml_forecast": "$30,996",
+    "below_forecast": "$4,634 (-15.0%)",
+    "same_department_all_stores": "27 of 39 other stores were below the ML forecast in this department that week (median -9.1%, all together -5.7%); this store -15.0%, number 13 from the bottom of 40",
+    "same_department_same_region": "New York State (region publicly inferred): 2 of 3 other stores below the ML forecast (Store 15 -10.0%; Store 19 -8.5%; Store 27 +11.8%)"
+   },
+   {
+    "id": "dept_93",
+    "kind": "ML flag",
+    "label": "Dept 93 Meat (Grocery unit; name high confidence)",
+    "actual": "$37,762",
+    "ml_forecast": "$42,215",
+    "below_forecast": "$4,453 (-10.5%)",
+    "same_department_all_stores": "29 of 41 other stores were below the ML forecast in this department that week (median -4.9%, all together -2.9%); this store -10.5%, number 11 from the bottom of 42",
+    "same_department_same_region": "New York State (region publicly inferred): 3 of 3 other stores below the ML forecast (Store 15 -9.4%; Store 19 -6.9%; Store 27 -3.9%)"
+   },
+   {
+    "id": "dept_87",
+    "kind": "ML flag",
+    "label": "Dept 87 Wireless / Connection Center (Entertainment unit; name medium confidence)",
+    "actual": "$24,136",
+    "ml_forecast": "$27,962",
+    "below_forecast": "$3,826 (-13.7%)",
+    "same_department_all_stores": "33 of 44 other stores were below the ML forecast in this department that week (median -4.8%, all together -6.8%); this store -13.7%, number 11 from the bottom of 45",
+    "same_department_same_region": "New York State (region publicly inferred): 2 of 3 other stores below the ML forecast (Store 19 -15.1%; Store 27 -0.1%; Store 15 +0.1%)"
+   },
+   {
+    "id": "dept_25",
+    "kind": "ML flag",
+    "label": "Dept 25 Shoes (Apparel unit; name medium confidence)",
+    "actual": "$10,277",
+    "ml_forecast": "$13,778",
+    "below_forecast": "$3,501 (-25.4%)",
+    "same_department_all_stores": "24 of 42 other stores were below the ML forecast in this department that week (median -3.4%, all together -1.8%); this store -25.4%, number 3 from the bottom of 43",
+    "same_department_same_region": "New York State (region publicly inferred): 3 of 3 other stores below the ML forecast (Store 19 -10.8%; Store 27 -7.7%; Store 15 -3.3%)"
+   },
+   {
+    "id": "dept_91",
+    "kind": "ML flag",
+    "label": "Dept 91 Frozen Food (Grocery unit; name high confidence)",
+    "actual": "$49,822",
+    "ml_forecast": "$53,321",
+    "below_forecast": "$3,499 (-6.6%)",
+    "same_department_all_stores": "26 of 44 other stores were below the ML forecast in this department that week (median -1.3%, all together -1.3%); this store -6.6%, number 6 from the bottom of 45",
+    "same_department_same_region": "New York State (region publicly inferred): 3 of 3 other stores below the ML forecast (Store 19 -5.3%; Store 27 -5.2%; Store 15 -1.1%)"
+   },
+   {
+    "id": "dept_40",
+    "kind": "ML flag",
+    "label": "Dept 40 OTC Pharmacy (Health & Wellness unit; name high confidence)",
+    "actual": "$45,446",
+    "ml_forecast": "$48,822",
+    "below_forecast": "$3,377 (-6.9%)",
+    "same_department_all_stores": "31 of 44 other stores were below the ML forecast in this department that week (median -2.2%, all together -2.4%); this store -6.9%, number 6 from the bottom of 45",
+    "same_department_same_region": "New York State (region publicly inferred): 2 of 3 other stores below the ML forecast (Store 19 -4.8%; Store 27 -0.7%; Store 15 +4.9%)"
+   },
+   {
+    "id": "dept_1",
+    "kind": "ML flag",
+    "label": "Dept 1 Candy & Tobacco (Grocery unit; name high confidence)",
+    "actual": "$20,260",
+    "ml_forecast": "$23,597",
+    "below_forecast": "$3,337 (-14.1%)",
+    "same_department_all_stores": "23 of 44 other stores were below the ML forecast in this department that week (median -0.3%, all together -0.1%); this store -14.1%, number 1 from the bottom of 45",
+    "same_department_same_region": "New York State (region publicly inferred): 1 of 3 other stores below the ML forecast (Store 27 -5.6%; Store 19 +5.1%; Store 15 +10.1%)"
+   },
+   {
+    "id": "dept_18",
+    "kind": "ML flag",
+    "label": "Dept 18 Seasonal (Hardlines unit; name high confidence)",
+    "actual": "$11,290",
+    "ml_forecast": "$14,579",
+    "below_forecast": "$3,290 (-22.6%)",
+    "same_department_all_stores": "19 of 26 other stores were below the ML forecast in this department that week (median -8.8%, all together -5.8%); this store -22.6%, number 4 from the bottom of 27",
+    "same_department_same_region": "New York State (region publicly inferred): 2 of 2 other stores below the ML forecast (Store 15 -18.7%; Store 27 -4.8%)"
+   },
+   {
+    "id": "this_store",
+    "kind": "ML forecast",
+    "label": "All of Store 24's departments that week",
+    "value": "63 of 71 departments below the ML forecast; the store as a whole $1,255,415 vs $1,383,004 forecast (-9.2%)"
+   },
+   {
+    "id": "walmart_week",
+    "kind": "ML forecast",
+    "label": "All 45 stores that week",
+    "value": "$44,957,207 vs $46,148,335 forecast (-2.6%); 33 of 45 stores below the forecast; number 4 from the bottom of the 15 test weeks (median week -0.4%)"
+   },
+   {
+    "id": "outside",
+    "kind": "data",
+    "label": "Outside factors that week (vs the median of the 4 weeks before)",
+    "value": "holiday: none; local fuel price $4.15/gal vs $4.17; temperature 53\u00b0F vs 60\u00b0F; unemployment 8.7% vs 8.8%"
+   },
+   {
+    "id": "markdowns",
+    "kind": "data",
+    "label": "Markdowns recorded for the whole store this week",
+    "value": "$9,622 across 4 fields. Store-level only: cannot be tied to a department."
+   },
+   {
+    "id": "walmart_quarter",
+    "kind": "report",
+    "label": "Walmart U.S. comparable sales reported for FY2013 Q3",
+    "value": "+1.5%"
+   }
+  ],
+  "passages": [
+   {
+    "id": "P1",
+    "source": "Walmart FY13 Q3 earnings call transcript",
+    "date": "Nov 15, 2012",
+    "district": "National",
+    "kind": "Walmart-level context",
+    "text": "The continued strong industry deflation led to a low single-digit negative comp for entertainment. Within wireless, a broader assortment resulted in double-digit comp sales growth, as customers continue to look at Walmart as a wireless destination. In media and gaming, we're well positioned for a very strong release schedule throughout the fourth quarter. Top releases like Halo and Call of Duty drove customers into our store over the last several weeks. Layaway drove a great deal of interest in toys, including toy construction, educational toys, ride-ons, and bicycles. We're well stocked in this season's must-have toys, and will be able to delight our younger customers all season long."
+   },
+   {
+    "id": "P2",
+    "source": "Walmart FY13 Q3 earnings call transcript",
+    "date": "Nov 15, 2012",
+    "district": "National",
+    "kind": "Walmart-level context",
+    "text": "Our grocery business, which includes food and consumables, delivered a low single-digit positive comp. We continue to execute our strategic price investments, driving price separation versus our competition. Overall grocery inflation continued to moderate and was approximately 50 basis points, versus approximately 400 basis points last year. In food, our broad and localized assortment is resonating with the customer, as demonstrated by our continued strength in areas like dry grocery. In addition, strategic initiatives like our USDA steak program continue to produce encouraging results, with mid single-digit comp sales over the 39- week year to date period, exceeding the overall food comp by about 250 basis points. In the third quarter, our food business also delivered strong performance across the key seasonal events, including Labor Day, back-to- school, and Halloween."
+   },
+   {
+    "id": "P3",
+    "source": "Walmart FY13 Q3 earnings release",
+    "date": "Nov 15, 2012",
+    "district": "National",
+    "kind": "Walmart-level context",
+    "text": "For the 4-5-4 period from Oct. 27, 2012 through Jan. 25, 2013, Walmart U.S. expects comp store sales to range from 1.0 percent to 3.0 percent. The Walmart U.S. 13-week comp for last year's fourth quarter rose 1.5 percent. For Sam's Club, comp traffic and ticket, excluding fuel, increased for both Business and Advantage members for the 13-week period ended Oct. 26. \"Sam's Club comp sales, while a solid 2.7 percent, fell short of our guidance. Business members in particular, continued to be pressured economically,\" said Rosalind Brewer, Sam's Club president and chief executive officer. \"Inflation was lower than last quarter and much less than a year ago. While lower costs are good for our members, deflation impacted comp sales more than expected."
+   },
+   {
+    "id": "P4",
+    "source": "Federal Reserve Beige Book, Nov 28, 2012",
+    "date": "Nov 28, 2012",
+    "district": "New York Fed District",
+    "kind": "Regional / macro context",
+    "text": "Consumer Spending Retail sales are reported to have been ahead of plan in October but exceptionally weak in early November in the New York City area, mainly due to widespread power outages, store closings and accessibility problems for both customers and workers. With the holiday sales season coming up--and with many residents in the region needing to replace destroyed or damaged property--all the lost sales are expected to be made up in the weeks ahead. One major chain reports that it is hiring more holiday-season staff than in 2011. The pricing environment is described as stable. Auto dealers in upstate New York report some flattening out in sales in October, though used car sales reportedly remain fairly robust. There has also been some softening in business at dealers' service departments. Wholesale and retail credit conditions remain favorable."
+   },
+   {
+    "id": "P5",
+    "source": "Federal Reserve Beige Book, Nov 28, 2012",
+    "date": "Nov 28, 2012",
+    "district": "National",
+    "kind": "Regional / macro context",
+    "text": "Consumer Spending and Tourism Consumer spending increased at a moderate pace in most Districts in recent weeks, with mixed reports from Dallas. In New York, sales were ahead of plan prior to Hurricane Sandy, and merchants expect to recoup sales lost during the storm as residents replace destroyed or damaged property. Philadelphia contacts reported slower growth since the last report. Apparel sales picked up in Boston, and Richmond indicated that home and garden stores reported stronger sales ahead of Hurricane Sandy. Durable goods sales varied across Districts. For example, Boston and Chicago noted an improvement in furniture, while sales in that category declined in Cleveland. Chicago reported flattening in electronics sales, whereas San Francisco contacts reported significant sales gains for consumer technology products."
+   },
+   {
+    "id": "P6",
+    "source": "Federal Reserve Beige Book, Oct 10, 2012",
+    "date": "Oct 10, 2012",
+    "district": "New York Fed District",
+    "kind": "Regional / macro context",
+    "text": "Consumer Spending Retailers report that sales activity has remained flat in recent weeks. A major retail chain reports that sales in the region were sluggish in August and especially in September, running well below comparable 2011 levels. Some of the weakness is attributed to unseasonably mild weather, which dampened sales of seasonal merchandise. A major mall in upstate New York describes sales activity as \"stagnant\", with sales flat to down slightly from a year ago in August and September. The pricing environment is described as quite promotional, and acquisition costs of goods are characterized as mostly stable to declining modestly. Auto dealers in upstate New York report steady sales activity. New vehicle sales were up 6-9 percent from a year earlier in August but are projected to be flat to up slightly in September. Sales of used cars have been mixed since the last report, while dealers' service departments note some slowing in business. Wholesale and retail credit conditions remain favorable."
+   }
+  ]
+ },
+ "plan": {
+  "focus": [
+   "dept_92",
+   "dept_7",
+   "dept_38"
+  ],
+  "queries": [
+   {
+    "name": "toys",
+    "text": "What did Walmart's FY2013 Q3 earnings release, call, or 10-Q (quarter ending Oct 2012) say about toy, seasonal, or holiday-lead merchandise demand or weakness?",
+    "hits": [
+     "WMT-FY13Q3-CALL::National::s56",
+     "WMT-FY13Q3-RELEASE::National::s14",
+     "WMT-FY13Q3-CALL::National::s5",
+     "WMT-FY13Q3-RELEASE::National::s6",
+     "WMT-FY13Q3-RELEASE::National::s3",
+     "WMT-FY13Q3-CALL::National::s50"
+    ]
+   },
+   {
+    "name": "region",
+    "text": "What did the New York Fed Beige Book for the weeks around Oct 19, 2012 report about retail and grocery spending, consumer demand, and weather effects in the 2nd District?",
+    "hits": [
+     "BB-2012-10-10::New_York::s1",
+     "BB-2012-10-10::National::s8",
+     "BB-2012-11-28::New_York::s2",
+     "BB-2012-11-28::National::s8",
+     "BB-2012-10-10::National::s3",
+     "BB-2012-10-10::New_York::s0",
+     "BB-2012-11-28::New_York::s0",
+     "BB-2012-11-28::New_York::s1",
+     "BB-2012-10-10::New_York::s3",
+     "BB-2012-10-10::New_York::s8"
+    ]
+   },
+   {
+    "name": "pharmacy",
+    "text": "What did Walmart report about pharmacy or prescription sales trends, or Rx pricing and volume, in its FY2013 Q3 results?",
+    "hits": [
+     "WMT-FY13Q3-CALL::National::s53",
+     "WMT-FY13Q3-10Q::National::s27",
+     "WMT-FY13Q3-RELEASE::National::s20",
+     "WMT-FY13Q3-10Q::National::s93",
+     "WMT-FY13Q3-CALL::National::s106",
+     "WMT-FY13Q3-RELEASE::National::s3",
+     "WMT-FY13Q3-CALL::National::s9",
+     "WMT-AR-FY2013::National::s155",
+     "WMT-FY13Q3-RELEASE::National::s14"
+    ]
+   },
+   {
+    "name": "wmt_grocery",
+    "text": "Walmart U.S. grocery food and consumables comp sales increased or decreased this quarter",
+    "fixed": true,
+    "hits": [
+     "WMT-FY13Q3-RELEASE::National::s18",
+     "WMT-FY13Q3-CALL::National::s51",
+     "WMT-FY13Q3-RELEASE::National::s17",
+     "WMT-FY13Q3-CALL::National::s78",
+     "WMT-FY13Q3-CALL::National::s102",
+     "WMT-FY13Q3-CALL::National::s33",
+     "WMT-FY13Q3-RELEASE::National::s1",
+     "WMT-FY13Q3-CALL::National::s24",
+     "WMT-FY13Q3-CALL::National::s49",
+     "WMT-FY13Q3-CALL::National::s43"
+    ]
+   },
+   {
+    "name": "fed_grocery",
+    "text": "Retail sales and consumer spending on grocery food and consumables",
+    "fixed": true,
+    "hits": [
+     "WMT-10K-FY2013::National::s58",
+     "WMT-FY13Q3-CALL::National::s51",
+     "BB-2012-10-10::National::s8",
+     "WMT-10K-FY2013::National::s31",
+     "WMT-FY13Q3-CALL::National::s102",
+     "BB-2012-11-28::New_York::s2",
+     "BB-2012-10-10::National::s3",
+     "BB-2012-11-28::National::s8",
+     "WMT-FY13Q3-CALL::National::s44"
+    ]
+   },
+   {
+    "name": "wmt_toys",
+    "text": "Walmart U.S. toys and layaway comp sales increased or decreased this quarter",
+    "fixed": true,
+    "hits": [
+     "WMT-FY13Q3-CALL::National::s24",
+     "WMT-FY13Q3-CALL::National::s43",
+     "WMT-FY13Q3-RELEASE::National::s17",
+     "WMT-FY13Q3-RELEASE::National::s18",
+     "WMT-FY13Q3-CALL::National::s18",
+     "WMT-FY13Q3-CALL::National::s33",
+     "WMT-FY13Q3-CALL::National::s56",
+     "WMT-FY13Q3-CALL::National::s49",
+     "WMT-FY13Q3-CALL::National::s50",
+     "WMT-FY13Q3-RELEASE::National::s1"
+    ]
+   },
+   {
+    "name": "fed_toys",
+    "text": "Retail sales and consumer spending on toys and layaway",
+    "fixed": true,
+    "hits": [
+     "WMT-FY13Q3-CALL::National::s56",
+     "WMT-FY13Q3-CALL::National::s18",
+     "BB-2012-10-10::National::s8",
+     "WMT-FY13Q3-CALL::National::s55",
+     "WMT-NEWS-2012-08-20-holiday_layaway_returns::National::s1",
+     "WMT-FY13Q3-CALL::National::s54",
+     "WMT-NEWS-2012-08-20-holiday_layaway_returns::National::s2",
+     "WMT-NEWS-2012-09-04-layaway_fee_rollback::National::s2",
+     "WMT-NEWS-2012-09-04-layaway_fee_rollback::National::s1",
+     "WMT-FY13Q3-CALL::National::s5"
+    ]
+   }
+  ],
+  "why": "The three largest dollar gaps (dept 92, 7, 38) are the ones to test, and toys is the only one where this store is well below its peers, so I'm searching for product, company, and regional explanations that fit that pattern.",
+  "llm": {
+   "model": "anthropic/claude-haiku-5.5",
+   "ms": 6044,
+   "tokens_in": 2847,
+   "tokens_out": 855
+  }
+ },
+ "rag": {
+  "passages": [
+   {
+    "id": "P1",
+    "source": "Walmart FY13 Q3 earnings call transcript",
+    "date": "Nov 15, 2012",
+    "district": "National",
+    "kind": "Walmart-level context",
+    "section": "And now I'll turn it over to Jeff for the financial details. Jeff\u2026",
+    "url": "https://stock.walmart.com/_assets/_8c8425b76a1d46bbbbc16466da2a6b9c/walmart/db/938/9439/transcript_management_call/Q3+2013+Earnings+Call.pdf",
+    "chunk_id": "WMT-FY13Q3-CALL::National::s56",
+    "queries": [
+     "fed_toys",
+     "toys",
+     "wmt_toys"
+    ],
+    "text": "The continued strong industry deflation led to a low single-digit negative comp for entertainment. Within wireless, a broader assortment resulted in double-digit comp sales growth, as customers continue to look at Walmart as a wireless destination. In media and gaming, we're well positioned for a very strong release schedule throughout the fourth quarter. Top releases like Halo and Call of Duty drove customers into our store over the last several weeks. Layaway drove a great deal of interest in toys, including toy construction, educational toys, ride-ons, and bicycles. We're well stocked in this season's must-have toys, and will be able to delight our younger customers all season long."
+   },
+   {
+    "id": "P2",
+    "source": "Walmart FY13 Q3 earnings call transcript",
+    "date": "Nov 15, 2012",
+    "district": "National",
+    "kind": "Walmart-level context",
+    "section": "And now I'll turn it over to Jeff for the financial details. Jeff\u2026",
+    "url": "https://stock.walmart.com/_assets/_8c8425b76a1d46bbbbc16466da2a6b9c/walmart/db/938/9439/transcript_management_call/Q3+2013+Earnings+Call.pdf",
+    "chunk_id": "WMT-FY13Q3-CALL::National::s51",
+    "queries": [
+     "fed_grocery",
+     "wmt_grocery"
+    ],
+    "text": "Our grocery business, which includes food and consumables, delivered a low single-digit positive comp. We continue to execute our strategic price investments, driving price separation versus our competition. Overall grocery inflation continued to moderate and was approximately 50 basis points, versus approximately 400 basis points last year. In food, our broad and localized assortment is resonating with the customer, as demonstrated by our continued strength in areas like dry grocery. In addition, strategic initiatives like our USDA steak program continue to produce encouraging results, with mid single-digit comp sales over the 39- week year to date period, exceeding the overall food comp by about 250 basis points. In the third quarter, our food business also delivered strong performance across the key seasonal events, including Labor Day, back-to- school, and Halloween."
+   },
+   {
+    "id": "P3",
+    "source": "Walmart FY13 Q3 earnings release",
+    "date": "Nov 15, 2012",
+    "district": "National",
+    "kind": "Walmart-level context",
+    "section": "Thirty-Nine Weeks Ended",
+    "url": "https://www.sec.gov/Archives/edgar/data/104169/000119312512471604/d440140dex991.htm",
+    "chunk_id": "WMT-FY13Q3-RELEASE::National::s18",
+    "queries": [
+     "wmt_grocery",
+     "wmt_toys"
+    ],
+    "text": "For the 4-5-4 period from Oct. 27, 2012 through Jan. 25, 2013, Walmart U.S. expects comp store sales to range from 1.0 percent to 3.0 percent. The Walmart U.S. 13-week comp for last year's fourth quarter rose 1.5 percent. For Sam's Club, comp traffic and ticket, excluding fuel, increased for both Business and Advantage members for the 13-week period ended Oct. 26. \"Sam's Club comp sales, while a solid 2.7 percent, fell short of our guidance. Business members in particular, continued to be pressured economically,\" said Rosalind Brewer, Sam's Club president and chief executive officer. \"Inflation was lower than last quarter and much less than a year ago. While lower costs are good for our members, deflation impacted comp sales more than expected."
+   },
+   {
+    "id": "P4",
+    "source": "Federal Reserve Beige Book, Nov 28, 2012",
+    "date": "Nov 28, 2012",
+    "district": "New York Fed District",
+    "kind": "Regional / macro context",
+    "section": "",
+    "url": "https://www.federalreserve.gov/monetarypolicy/beigebook/beigebook201211.htm",
+    "chunk_id": "BB-2012-11-28::New_York::s2",
+    "queries": [
+     "fed_grocery",
+     "region"
+    ],
+    "text": "Consumer Spending Retail sales are reported to have been ahead of plan in October but exceptionally weak in early November in the New York City area, mainly due to widespread power outages, store closings and accessibility problems for both customers and workers. With the holiday sales season coming up--and with many residents in the region needing to replace destroyed or damaged property--all the lost sales are expected to be made up in the weeks ahead. One major chain reports that it is hiring more holiday-season staff than in 2011. The pricing environment is described as stable. Auto dealers in upstate New York report some flattening out in sales in October, though used car sales reportedly remain fairly robust. There has also been some softening in business at dealers' service departments. Wholesale and retail credit conditions remain favorable."
+   },
+   {
+    "id": "P5",
+    "source": "Federal Reserve Beige Book, Nov 28, 2012",
+    "date": "Nov 28, 2012",
+    "district": "National",
+    "kind": "Regional / macro context",
+    "section": "Full Report",
+    "url": "https://www.federalreserve.gov/monetarypolicy/beigebook/beigebook201211.htm",
+    "chunk_id": "BB-2012-11-28::National::s8",
+    "queries": [
+     "fed_grocery",
+     "region"
+    ],
+    "text": "Consumer Spending and Tourism Consumer spending increased at a moderate pace in most Districts in recent weeks, with mixed reports from Dallas. In New York, sales were ahead of plan prior to Hurricane Sandy, and merchants expect to recoup sales lost during the storm as residents replace destroyed or damaged property. Philadelphia contacts reported slower growth since the last report. Apparel sales picked up in Boston, and Richmond indicated that home and garden stores reported stronger sales ahead of Hurricane Sandy. Durable goods sales varied across Districts. For example, Boston and Chicago noted an improvement in furniture, while sales in that category declined in Cleveland. Chicago reported flattening in electronics sales, whereas San Francisco contacts reported significant sales gains for consumer technology products."
+   },
+   {
+    "id": "P6",
+    "source": "Federal Reserve Beige Book, Oct 10, 2012",
+    "date": "Oct 10, 2012",
+    "district": "New York Fed District",
+    "kind": "Regional / macro context",
+    "section": "",
+    "url": "https://www.federalreserve.gov/monetarypolicy/beigebook/beigebook201210.htm",
+    "chunk_id": "BB-2012-10-10::New_York::s1",
+    "queries": [
+     "region"
+    ],
+    "text": "Consumer Spending Retailers report that sales activity has remained flat in recent weeks. A major retail chain reports that sales in the region were sluggish in August and especially in September, running well below comparable 2011 levels. Some of the weakness is attributed to unseasonably mild weather, which dampened sales of seasonal merchandise. A major mall in upstate New York describes sales activity as \"stagnant\", with sales flat to down slightly from a year ago in August and September. The pricing environment is described as quite promotional, and acquisition costs of goods are characterized as mostly stable to declining modestly. Auto dealers in upstate New York report steady sales activity. New vehicle sales were up 6-9 percent from a year earlier in August but are projected to be flat to up slightly in September. Sales of used cars have been mixed since the last report, while dealers' service departments note some slowing in business. Wholesale and retail credit conditions remain favorable."
+   }
+  ],
+  "ms": 3615,
+  "candidates": 43,
+  "filter": {
+   "start": "2012-09-28",
+   "end": "2012-10-19",
+   "districts": [
+    "National",
+    "New York"
+   ]
+  }
+ },
+ "rules": "You support a Walmart analyst who reviews store-weeks flagged by the ML model. The ML model defines the exception: its forecast, the store's threshold and the flagged departments are given and are NOT questioned. Never say the flag is wrong, that the forecast is the problem, or that no action is needed. Your only job: find evidence that supports or explains the flagged drops, and say plainly where none was found. Look at: Walmart overall that week (walmart_week, walmart_quarter), the same department at other stores and in the same region, this store's other departments (this_store), outside factors (holiday, fuel, temperature, unemployment), and the report passages. A drop shared by many stores or the region points to a wider cause (category, economy, weather, calendar); a drop only at this store points to something local (stock, staffing, execution, local competition). The ML model's own notes (ml_notes) may be mentioned as the ML model's notes. Write short, plain sentences for a store manager: no jargon, no ids or field names in the text (name the department and the report), dates like 'Aug 31, 2012'. Use ONLY the facts in the JSON. Copy every number exactly as written; do not calculate, round or convert. Quote a passage only by copying its words exactly inside quotation marks. Rules you must follow: Do not claim markdown causality. Do not treat modeled shortfalls as verified revenue losses. Do not infer department-level markdown activity from store-level fields. Do not equate anomaly scores with probabilities. Distinguish actual observations, derived fields and model estimates. Do not fabricate historical comparisons or retrieved documents. No verified anomaly ground-truth labels. Never say a cause is verified, confirmed or proven: these are possible reasons. Say 'below the ML forecast', never 'lost sales' or 'lost revenue'. Markdowns are recorded for the whole store; never say they caused or explain a department's drop. Reports describe Walmart or a Fed district as a whole, not this store. evidence_found: 'Strong' if the sales data or a report points at these departments or their category in this period; 'Some' if only general evidence (Walmart overall, the economy, weather, a holiday); 'Little' if nothing beyond the ML numbers. Give 2 to 6 findings. Each finding has a scope: 'walmart' (all stores that week or the quarter), 'department' (the same department at other stores), 'region', 'store' (this store's other departments), 'outside' (holiday, fuel, weather, unemployment), 'report' (a Walmart or Fed report; must cite a passage id like P1) or 'ml_note' (the ML model's own notes). Each finding lists the ids it uses (evidence ids like 'dept_92', 'walmart_week', or passage ids like 'P2'). Under departments, cover the departments with the largest gaps (at least the first one listed). next_steps are checks the store or analyst can make on the store side (stock and deliveries, staffing, pricing and displays, local events or competitors, data entry); never question, or ask anyone to review, the ML forecast, notes or signals. Use only ids that appear in the JSON (evidence ids, 'case', passage ids); an ml_note finding cites the department ids it is about (e.g. 'dept_92'). Reply with JSON only: {\"evidence_found\": \"Strong|Some|Little\", \"summary\": \"2-3 sentences\", \"findings\": [{\"title\": \"max 6 words\", \"scope\": \"...\", \"text\": \"1-2 sentences\", \"evidence\": [\"id\", ...]}], \"departments\": [{\"department\": \"Dept 92 Dry Grocery\", \"what_supports_it\": \"1-2 sentences\"}], \"not_found\": \"one sentence: what was looked for and not found\", \"next_steps\": [\"short action for the analyst\", ...], \"data_needed\": [\"what data would confirm a cause\"]}",
+ "top_depts": [
+  92,
+  7,
+  38
+ ]
+}

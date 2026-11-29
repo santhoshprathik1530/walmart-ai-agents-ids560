@@ -13,7 +13,9 @@ priority order and the status ("Analyst review required") come from the ML files
                         Walmart overall that week, this store's other departments, the same department at every store and
                         in the same region, outside factors (holiday, fuel, temperature, unemployment, markdowns, reported comps)
     orchestrator (LLM)  picks up to 3 departments to research (largest gaps first) and writes 2-4 report search questions
-    RAG (code)          retrievers.search, setup E (section chunks, hybrid, time + Fed district filter), merged to 6 passages
+    RAG (code)          retrievers.search, setup F (section chunks, hybrid, time + Fed district filter, cross-encoder
+                        rerank), the planner's questions plus fixed category questions in the reports' own words
+                        (CATEGORY_TERMS); boilerplate dropped, reports that cover the week first, 3 Walmart + 3 Fed slots
     reasoning (LLM)     what supports the flag: findings tagged by where they come from, per department, what was not found
     evaluation (code)   7 checks (evaluate.evaluate_v3); a failed check shows "Answer needs a check"
 Batch runs (main) pin one model (the first in LLM_MODEL), with no fallback. Writes data/agent_outputs_v3.json.
@@ -35,7 +37,26 @@ from .retrievers import allowed_districts
 OUT = DATA / f"agent_outputs_v3{SUF}.json"
 LIVE = DATA / f"agent_outputs_v3{SUF}_live.json"    # cases run from the dashboard (new uploads, "run again")
 UPLOADS = DATA / f"cases_v3_uploaded{SUF}"           # case files uploaded in the dashboard
-VARIANT, PER_QUERY, N_PASSAGES, MAX_PER_DOC, GRACE = "E", 6, 6, 2, 21
+VARIANT, PER_QUERY, N_PASSAGES, MAX_PER_DOC, GRACE = "F", 10, 6, 2, 21   # was E, 6 (retrieval fix 2026-11-29)
+WALMART_SLOTS, FED_SLOTS = 3, 3                      # passages kept per source family (Fed: district first, then National)
+OTHER_PERIOD = 0.5                                   # weight for a report whose period does not include the flagged week
+BOILERPLATE = re.compile(r"Media Relations|Investor Relations Contact|Exhibit 99|forward-looking statements|Safe Harbor|"
+                         r"\.htm\b|Pre-recorded conference|is a metric (?:that|which) indicates|percentage of net sales for the", re.I)
+
+# The words Walmart's reports and the Beige Books use for each merchandise unit / department (Walmart and the Fed talk
+# about categories, never about one store's department numbers). Used for the fixed category questions.
+UNIT_TERMS = {"Grocery": "grocery food and consumables", "Entertainment": "entertainment and electronics",
+              "Apparel": "apparel and clothing", "Health & Wellness": "health and wellness, pharmacy",
+              "Hardlines": "general merchandise", "Home": "home goods and furniture"}
+DEPT_TERMS = {"Stationery": "back-to-school and school supplies", "Toys": "toys and layaway",
+              "Lawn & Garden": "lawn and garden, seasonal", "Seasonal": "seasonal merchandise",
+              "Electronics": "consumer electronics and televisions", "Media & Gaming": "video games, music and movies",
+              "Wireless / Connection Center": "wireless phones", "Wireless Services": "wireless phones",
+              "Pharmacy (Rx)": "pharmacy prescriptions and generic drugs", "OTC Pharmacy": "over-the-counter health",
+              "Cosmetics": "beauty and cosmetics", "Health & Beauty Aids": "health and beauty",
+              "Automotive": "automotive and gasoline", "Liquor": "alcohol and beverages",
+              "DSD Grocery, Snacks & Beverages": "snacks and beverages", "Produce": "fresh produce",
+              "Meat": "fresh meat", "Dairy": "dairy", "Frozen Food": "frozen food", "Sporting Goods": "sporting goods"}
 NEEDS_CHECK = "Answer needs a check"                 # shown when the assistant's answer fails a code check
 EVIDENCE_FOUND = ("Strong", "Some", "Little")
 SCOPES = ("walmart", "department", "region", "store", "outside", "report", "ml_note")
@@ -196,7 +217,8 @@ PLAN_SYS = (
     "call transcripts, 10-Qs, 10-Ks, Walmart news releases and Federal Reserve Beige Books from the same weeks and region. "
     "1) Pick the 1-3 departments with the largest dollar gaps. 2) Write 2 to 4 short search questions about what could "
     "support the drops: the product category, Walmart's results that quarter, the region's economy or weather, fuel "
-    "prices, a holiday. Never use the store number. "
+    "prices, a holiday. Each question must ask something different (do not ask the same source the same thing twice). "
+    "Never use the store number. "
     'Reply with JSON only: {"focus": ["dept_<number>", ...], "queries": [{"name": "one word", "text": "question"}], '
     '"why": "one sentence"}')
 
@@ -233,21 +255,35 @@ def retrieve(f: dict, queries: list[dict]) -> dict:
     ctx = dict(start=w - pd.Timedelta(days=GRACE), end=w, districts=allowed_districts(f["case"]["fed_district"]))
     score: dict[str, float] = {}
     rows: dict[str, dict] = {}
+    wk = int(w.strftime("%Y%m%d"))
     for q in queries:
-        res = retrievers.search(q["text"], VARIANT, PER_QUERY, ctx)
+        res = [r for r in retrievers.search(q["text"], VARIANT, PER_QUERY, ctx) if not BOILERPLATE.search(r["text"])]
         q["hits"] = [r["id"] for r in res]
-        for r in res:                                         # reciprocal-rank fusion across the questions
-            score[r["id"]] = score.get(r["id"], 0) + 1 / (60 + r["rank"])
+        for i, r in enumerate(res):                           # reciprocal-rank fusion across the questions
+            score[r["id"]] = score.get(r["id"], 0) + 1 / (60 + i + 1)
             rows.setdefault(r["id"], dict(r, queries=[]))["queries"].append(q["name"])
+    for i, r in rows.items():                                 # a report about the flagged week beats an earlier one
+        if not (r["meta"]["period_start"] <= wk <= r["meta"]["period_end"]):
+            score[i] *= OTHER_PERIOD
     ranked = sorted(rows.values(), key=lambda r: score[r["id"]], reverse=True)
     chosen: list[dict] = []
 
     def take(r):
         if r and r not in chosen and sum(x["meta"]["doc_id"] == r["meta"]["doc_id"] for x in chosen) < MAX_PER_DOC:
             chosen.append(r)
-    take(next((r for r in ranked if r["meta"]["evidence_type"].startswith("Walmart")), None))
-    take(next((r for r in ranked if r["meta"]["doc_type"] == "beige_book" and r["meta"]["district"] in ctx["districts"]), None))
-    for r in ranked:
+    walmart = [r for r in ranked if r["meta"]["evidence_type"].startswith("Walmart")]
+    fed_here = [r for r in ranked if r["meta"]["doc_type"] == "beige_book" and r["meta"]["district"] in ctx["districts"]]
+    fed_all = [r for r in ranked if r["meta"]["doc_type"] == "beige_book" and r["meta"]["district"] == "National"]
+    for r in walmart:                                         # fixed slots so one source family cannot crowd out the other
+        if sum(x in walmart for x in chosen) >= WALMART_SLOTS:
+            break
+        take(r)
+    for pool in (fed_here[:1], fed_all[:1], fed_here[1:] + fed_all[1:]):
+        for r in pool:
+            if sum(x["meta"]["doc_type"] == "beige_book" for x in chosen) >= FED_SLOTS:
+                break
+            take(r)
+    for r in ranked:                                          # a family with too few hits leaves room for the other
         if len(chosen) >= N_PASSAGES:
             break
         take(r)
@@ -259,6 +295,38 @@ def retrieve(f: dict, queries: list[dict]) -> dict:
                      queries=sorted(set(r["queries"])), text=r["text"]) for i, r in enumerate(chosen)]
     return dict(passages=passages, ms=round((time.time() - t0) * 1000), candidates=len(rows),
                 filter=dict(start=str(ctx["start"].date()), end=str(ctx["end"].date()), districts=["National"] + ctx["districts"]))
+
+
+def category_queries(f: dict) -> list[dict]:
+    """Two fixed questions (one for Walmart's reports, one for the Fed) for each of the two largest-gap categories,
+    written in the words the reports use. No LLM, so every run asks the same thing for the same departments."""
+    d, _, _ = tables()
+    rows = d[d.CaseID == f.get("case_id", "")] if "case_id" in f else d.iloc[0:0]
+    seen, out = set(), []
+    for r in rows.sort_values("Shortfall", ascending=False).itertuples():
+        terms = DEPT_TERMS.get(r.DeptName) or UNIT_TERMS.get(r.Unit)
+        if not terms or terms in seen:
+            continue
+        seen.add(terms)
+        name = re.sub(r"[^a-z]", "", terms.split()[0].lower())[:12]
+        out += [dict(name=f"wmt_{name}", text=f"Walmart U.S. {terms} comp sales increased or decreased this quarter",
+                     fixed=True),
+                dict(name=f"fed_{name}", text=f"Retail sales and consumer spending on {terms}", fixed=True)]
+        if len(seen) == 2:
+            break
+    return out
+
+
+def merge_queries(planned: list[dict], fixed: list[dict]) -> list[dict]:
+    """The planner's questions minus near-duplicates (same words), then the fixed category questions."""
+    def words(t):
+        return set(retrievers.tokens(t))
+    keep: list[dict] = []
+    for q in planned:
+        w = words(q["text"])
+        if all(len(w & words(k["text"])) / max(1, len(w | words(k["text"]))) < 0.6 for k in keep):
+            keep.append(q)
+    return keep + fixed
 
 
 # ------------------------------------------------------------------------------------------ reasoning
@@ -344,6 +412,7 @@ def run_case(cid: str, progress=None) -> dict:
     out["plan"] = p
     if p.get("error"):
         return dict(out, error=p["error"], shown_status="Try again")
+    p["queries"] = merge_queries(p["queries"], category_queries(dict(f, case_id=cid)))
     say("Step 3 · Planned the searches: " + " | ".join(q["text"] for q in p["queries"]))
     r = retrieve(f, p["queries"])
     out["rag"] = r

@@ -1,0 +1,122 @@
+<!doctype html><html><head><meta charset=utf-8><style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=block');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;color:#111;background:#fff}
+.sec{background:#fff;padding:0 0 14px}
+.hdr{background:#23377a;color:#fff;font-weight:700;font-size:40px;letter-spacing:.5px;text-align:center;padding:6px 0 7px}
+.lead{font-weight:700;font-size:15px;line-height:1.3;margin:7px 4px 7px}
+.row{display:grid;grid-template-columns:140px 1fr;gap:10px;align-items:center;border:2px solid;border-radius:10px;padding:6px 10px;margin:0 0 6px}
+.rt{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.rt b{font-size:16.5px;line-height:1.15;font-weight:700}
+.rt .tag{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{text-align:left;font-weight:700;font-size:12.5px;border-bottom:2px solid #222;padding:2px 6px}
+td{padding:1.5px 6px;font-weight:600}
+td.n,th.n{text-align:right}
+tr.pick td{background:#bcd7ee;font-weight:800}
+.note{font-size:11.5px;line-height:1.28;margin-top:4px;color:#222}
+.note b{font-weight:800}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.chip{border:1.5px solid #333;border-radius:7px;background:#fff;text-align:center;padding:2px 6px}
+.chip b{display:block;font-size:13.5px;font-weight:700}
+.chip span{font-size:11px;color:#333}
+.chip.pick{background:#d4f0d0;border-color:#4a9a55}
+.flow{display:flex;align-items:stretch;gap:0}
+.box{border:1.5px solid;border-radius:8px;background:#fff;padding:5px 7px;text-align:center;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.box b{font-size:13px;line-height:1.15;font-weight:700}
+.box span{font-size:10.5px;line-height:1.2;color:#333}
+.arr{display:flex;align-items:center;justify-content:center;width:18px;color:#555;font-size:16px;font-weight:700}
+.varr{text-align:center;color:#555;font-size:16px;line-height:16px;font-weight:700}
+.badge{font-size:9px;font-weight:800;letter-spacing:.5px;border-radius:4px;padding:1px 5px;color:#fff;display:inline-block;margin-top:2px}
+.llm{background:#e0a100} .code{background:#1f5fbf} .ml{background:#25854a} .ppl{background:#6b7280}
+.lane{border:2px solid;border-radius:10px;padding:7px 8px 8px;margin-bottom:6px}
+.lt{font-size:12.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;margin-bottom:5px;display:flex;align-items:center;gap:6px}
+.sub{font-size:17px;font-weight:700;color:#23377a;margin:10px 2px 6px;display:flex;align-items:center;gap:8px}
+.sub:after{content:"";flex:1;height:2px;background:#23377a;opacity:.35}
+.legend{display:flex;gap:12px;font-size:11px;color:#333;margin:0 2px 6px;flex-wrap:wrap;align-items:center}
+</style></head><body><div class=sec style='width:785px'><div class=hdr>MODEL BUILDING</div><p class=lead>Three choices, each made by testing the options on the same held-out data.</p><div class=row style='background:#e8f1fc;border-color:#b7d0f2'><div class=rt>
+<svg data-icon="brain-circuit"
+  class="lucide lucide-brain-circuit"
+  xmlns="http://www.w3.org/2000/svg"
+  width="36"
+  height="36"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#111"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" />
+  <path d="M9 13a4.5 4.5 0 0 0 3-4" />
+  <path d="M6.003 5.125A3 3 0 0 0 6.401 6.5" />
+  <path d="M3.477 10.896a4 4 0 0 1 .585-.396" />
+  <path d="M6 18a4 4 0 0 1-1.967-.516" />
+  <path d="M12 13h4" />
+  <path d="M12 18h6a2 2 0 0 1 2 2v1" />
+  <path d="M12 8h8" />
+  <path d="M16 8V5a2 2 0 0 1 2-2" />
+  <circle cx="16" cy="13" r=".5" />
+  <circle cx="18" cy="3" r=".5" />
+  <circle cx="20" cy="21" r=".5" />
+  <circle cx="20" cy="8" r=".5" />
+</svg>
+<b>Forecasting Model</b><span class=tag style='color:#1f5fbf'>Step 1 · predict</span></div><div>
+<table><tr><th>Model tried</th><th class=n>WAPE</th><th class=n>MAE</th></tr>
+<tr class=pick><td>Extra Trees ✓</td><td class=n>7.86%</td><td class=n>$1,280</td></tr>
+<tr><td>XGBoost</td><td class=n>8.02%</td><td class=n>$1,306</td></tr>
+<tr><td>Random Forest</td><td class=n>8.27%</td><td class=n>$1,348</td></tr></table>
+<p class=note><b>Extra Trees selected:</b> lowest error of 10 models; gives the expected sales for every department-week.</p></div></div><div class=row style='background:#e8f5eb;border-color:#b3dcbc'><div class=rt>
+<svg data-icon="scan-search"
+  class="lucide lucide-scan-search"
+  xmlns="http://www.w3.org/2000/svg"
+  width="36"
+  height="36"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#111"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+  <circle cx="12" cy="12" r="3" />
+  <path d="m16 16-1.9-1.9" />
+</svg>
+<b>Exception Rule</b><span class=tag style='color:#25854a'>Step 2 · flag</span></div><div>
+<div class=chips>
+<div class='chip pick'><b>Extra Trees + Global MAD ✓</b><span>Flag ≥ $3,072 below forecast</span></div>
+<div class=chip><b>Isolation Forest A</b><span>Raw-feature anomaly detection</span></div>
+<div class=chip><b>Isolation Forest B</b><span>Residual-enhanced detection</span></div>
+<div class=chip><b>Hybrid ET + IF</b><span>Agreement-based screening</span></div></div>
+<p class=note><b>Global MAD selected:</b> targets sales drops in dollars; 127 store-weeks ranked for review. Isolation Forest kept as a second signal.</p></div></div><div class=row style='background:#fff5da;border-color:#efd38a'><div class=rt>
+<svg data-icon="file-search"
+  class="lucide lucide-file-search"
+  xmlns="http://www.w3.org/2000/svg"
+  width="36"
+  height="36"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#111"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M4.268 21a2 2 0 0 0 1.727 1H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3" />
+  <path d="m9 18-1.5-1.5" />
+  <circle cx="5" cy="14" r="3" />
+</svg>
+<b>Report Retrieval (RAG)</b><span class=tag style='color:#b07800'>Step 3 · search</span></div><div>
+<table><tr><th>Retrieval setup (chunking · search)</th><th class=n>Hit@5</th><th class=n>Correct*</th><th class=n>Time</th></tr>
+<tr><td>Fixed-size chunks · vector search</td><td class=n>21%</td><td class=n>53%</td><td class=n>148 ms</td></tr>
+<tr><td>Fixed-size chunks · keyword search (BM25)</td><td class=n>21%</td><td class=n>33%</td><td class=n>5 ms</td></tr>
+<tr><td>Fixed-size chunks · hybrid search</td><td class=n>35%</td><td class=n>44%</td><td class=n>130 ms</td></tr>
+<tr><td>Fixed-size chunks · vector search · filter (first version)</td><td class=n>35%</td><td class=n>64%</td><td class=n>119 ms</td></tr>
+<tr><td>Section-aware chunks · hybrid search</td><td class=n>68%</td><td class=n>74%</td><td class=n>146 ms</td></tr>
+<tr class=pick><td>Section-aware chunks · hybrid search · date + region filter ✓</td><td class=n>88%</td><td class=n>88%</td><td class=n>128 ms</td></tr>
+<tr><td>… plus reranker</td><td class=n>88%</td><td class=n>84%</td><td class=n>819 ms</td></tr></table>
+<p class=note><b>Hit@5</b> = right passage in the top 5, on 37 test questions. <b>*Correct</b> = answers graded correct by Claude Haiku. <b>Selected:</b> best Hit@5 and answers, 6× faster than adding a reranker.</p></div></div></div></body></html>

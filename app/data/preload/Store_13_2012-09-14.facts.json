@@ -1,0 +1,609 @@
+{
+ "facts": {
+  "case": {
+   "store": 13,
+   "store_type": "A",
+   "store_size": "219,622 sq ft",
+   "region": "Rocky Mountain (PADD 4)",
+   "fed_district": "Kansas City, Minneapolis or San Francisco Fed",
+   "week_ending": "Sep 14, 2012",
+   "walmart_quarter": "FY2013 Q3",
+   "holiday_week": "none",
+   "ml_priority_rank": "2 of 127",
+   "ml_status": "Needs analyst review (root cause not verified)",
+   "flagged_departments": 24,
+   "total_below_forecast": "$172,488 in the flagged departments (ML estimate, not a verified loss)",
+   "store_threshold": "Global MAD (one threshold for all stores)",
+   "detector": "Extra Trees forecast with a Global MAD threshold; flagged by: Extra Trees + Global MAD only"
+  },
+  "evidence": [
+   {
+    "id": "dept_3",
+    "kind": "ML flag",
+    "label": "Dept 3 Stationery (Hardlines unit; name high confidence)",
+    "actual": "$37,385",
+    "ml_forecast": "$74,704",
+    "below_forecast": "$37,320 (-50.0%)",
+    "same_department_all_stores": "43 of 44 other stores were below the ML forecast in this department that week (median -24.2%, all together -34.7%); this store -50.0%, number 7 from the bottom of 45",
+    "same_department_same_region": "Rocky Mountain (PADD 4) (region publicly inferred): 2 of 2 other stores below the ML forecast (Store 44 -20.6%; Store 17 -9.8%)"
+   },
+   {
+    "id": "dept_95",
+    "kind": "ML flag",
+    "label": "Dept 95 DSD Grocery, Snacks & Beverages (Grocery unit; name high confidence)",
+    "actual": "$140,258",
+    "ml_forecast": "$158,501",
+    "below_forecast": "$18,243 (-11.5%)",
+    "same_department_all_stores": "37 of 44 other stores were below the ML forecast in this department that week (median -6.3%, all together -6.2%); this store -11.5%, number 8 from the bottom of 45",
+    "same_department_same_region": "Rocky Mountain (PADD 4) (region publicly inferred): 0 of 2 other stores below the ML forecast (Store 44 +1.3%; Store 17 +11.0%)"
+   },
+   {
+    "id": "dept_9",
+    "kind": "ML flag",
+    "label": "Dept 9 Sporting Goods (Hardlines unit; name high confidence)",
+    "actual": "$30,038",
+    "ml_forecast": "$42,318",
+    "below_forecast": "$12,280 (-29.0%)",
+    "same_department_all_stores": "38 of 44 other stores were below the ML forecast in this department that week (median -13.3%, all together -11.9%); this store -29.0%, number 8 from the bottom of 45",
+    "same_department_same_region": "Rocky Mountain (PADD 4) (region publicly inferred): 2 of 2 other stores below the ML forecast (Store 44 -42.4%; Store 17 -2.8%)"
+   },
+   {
+    "id": "dept_24",
+    "kind": "ML flag",
+    "label": "Dept 24 Boyswear (Apparel unit; name medium confidence)",
+    "actual": "$7,859",
+    "ml_forecast": "$17,367",
+    "below_forecast": "$9,509 (-54.7%)",
+    "same_department_all_stores": "28 of 36 other stores were below the ML forecast in this department that week (median -18.9%, all together -21.4%); this store -54.7%, number 1 from the bottom of 37",
+    "same_department_same_region": "Rocky Mountain (PADD 4) (region publicly inferred): 1 of 1 other stores below the ML forecast (Store 17 -28.0%)"
+   },
+   {
+    "id": "dept_94",
+    "kind": "ML flag",
+    "label": "Dept 94 Produce (Grocery unit; name high confidence)",
+    "actual": "$72,851",
+    "ml_forecast": "$82,156",
+    "below_forecast": "$9,305 (-11.3%)",
+    "same_department_all_stores": "28 of 32 other stores were below the ML forecast in this department that week (median -5.9%, all together -5.3%); this store -11.3%, number 4 from the bottom of 33",
+    "same_department_same_region": "Rocky Mountain (PADD 4) (region publicly inferred): 1 of 1 other stores below the ML forecast (Store 44 -3.9%)"
+   },
+   {
+    "id": "dept_72",
+    "kind": "ML flag",
+    "label": "Dept 72 Electronics (Entertainment unit; name high confidence)",
+    "actual": "$60,158",
+    "ml_forecast": "$68,173",
+    "below_forecast": "$8,015 (-11.8%)",
+    "same_department_all_stores": "23 of 41 other stores were below the ML forecast in this department that week (median -2.0%, all together -0.1%); this store -11.8%, number 10 from the bottom of 42",
+    "same_department_same_region": "Rocky Mountain (PADD 4) (region publicly inferred): 0 of 2 other stores below the ML forecast (Store 44 +27.6%; Store 17 +35.9%)"
+   },
+   {
+    "id": "dept_23",
+    "kind": "ML flag",
+    "label": "Dept 23 Menswear (Apparel unit; name medium confidence)",
+    "actual": "$23,177",
+    "ml_forecast": "$30,377",
+    "below_forecast": "$7,200 (-23.7%)",
+    "same_department_all_stores": "31 of 40 other stores were below the ML forecast in this department that week (median -10.4%, all together -9.5%); this store -23.7%, number 5 from the bottom of 41",
+    "same_department_same_region": "Rocky Mountain (PADD 4) (region publicly inferred): 1 of 2 other stores below the ML forecast (Store 44 -17.8%; Store 17 +4.9%)"
+   },
+   {
+    "id": "dept_2",
+    "kind": "ML flag",
+    "label": "Dept 2 Health & Beauty Aids (Grocery unit; name high confidence)",
+    "actual": "$76,116",
+    "ml_forecast": "$82,474",
+    "below_forecast": "$6,358 (-7.7%)",
+    "same_department_all_stores": "40 of 44 other stores were below the ML forecast in this department that week (median -6.9%, all together -8.0%); this store -7.7%, number 21 from the bottom of 45",
+    "same_department_same_region": "Rocky Mountain (PADD 4) (region publicly inferred): 0 of 2 other stores below the ML forecast (Store 44 +7.3%; Store 17 +9.8%)"
+   },
+   {
+    "id": "dept_33",
+    "kind": "ML flag",
+    "label": "Dept 33 Girlswear (Apparel unit; name medium confidence)",
+    "actual": "$9,298",
+    "ml_forecast": "$15,560",
+    "below_forecast": "$6,262 (-40.2%)",
+    "same_department_all_stores": "33 of 36 other stores were below the ML forecast in this department that week (median -20.9%, all together -22.3%); this store -40.2%, number 5 from the bottom of 37",
+    "same_department_same_region": "Rocky Mountain (PADD 4) (region publicly inferred): 1 of 1 other stores below the ML forecast (Store 17 -3.6%)"
+   },
+   {
+    "id": "dept_4",
+    "kind": "ML flag",
+    "label": "Dept 4 Paper Goods (Grocery unit; name high confidence)",
+    "actual": "$43,957",
+    "ml_forecast": "$48,818",
+    "below_forecast": "$4,861 (-10.0%)",
+    "same_department_all_stores": "42 of 44 other stores were below the ML forecast in this department that week (median -8.6%, all together -8.4%); this store -10.0%, number 19 from the bottom of 45",
+    "same_department_same_region": "Rocky Mountain (PADD 4) (region publicly inferred): 2 of 2 other stores below the ML forecast (Store 17 -11.8%; Store 44 -1.9%)"
+   },
+   {
+    "id": "dept_91",
+    "kind": "ML flag",
+    "label": "Dept 91 Frozen Food (Grocery unit; name high confidence)",
+    "actual": "$83,100",
+    "ml_forecast": "$87,686",
+    "below_forecast": "$4,586 (-5.2%)",
+    "same_department_all_stores": "30 of 44 other stores were below the ML forecast in this department that week (median -2.0%, all together -1.2%); this store -5.2%, number 14 from the bottom of 45",
+    "same_department_same_region": "Rocky Mountain (PADD 4) (region publicly inferred): 1 of 2 other stores below the ML forecast (Store 44 -3.8%; Store 17 +13.7%)"
+   },
+   {
+    "id": "dept_58",
+    "kind": "ML flag",
+    "label": "Dept 58 Wireless Services (Entertainment unit; name medium confidence)",
+    "actual": "$6,840",
+    "ml_forecast": "$11,114",
+    "below_forecast": "$4,274 (-38.5%)",
+    "same_department_all_stores": "13 of 23 other stores were below the ML forecast in this department that week (median -16.3%, all together -8.4%); this store -38.5%, number 6 from the bottom of 24",
+    "same_department_same_region": "Rocky Mountain (PADD 4) (region publicly inferred): 1 of 1 other stores below the ML forecast (Store 17 -28.8%)"
+   },
+   {
+    "id": "dept_25",
+    "kind": "ML flag",
+    "label": "Dept 25 Shoes (Apparel unit; name medium confidence)",
+    "actual": "$12,415",
+    "ml_forecast": "$16,613",
+    "below_forecast": "$4,197 (-25.3%)",
+    "same_department_all_stores": "34 of 42 other stores were below the ML forecast in this department that week (median -7.6%, all together -7.3%); this store -25.3%, number 5 from the bottom of 43",
+    "same_department_same_region": "Rocky Mountain (PADD 4) (region publicly inferred): 2 of 2 other stores below the ML forecast (Store 44 -7.8%; Store 17 -5.5%)"
+   },
+   {
+    "id": "dept_34",
+    "kind": "ML flag",
+    "label": "Dept 34 Ladieswear (Apparel unit; name medium confidence)",
+    "actual": "$17,737",
+    "ml_forecast": "$21,718",
+    "below_forecast": "$3,980 (-18.3%)",
+    "same_department_all_stores": "27 of 36 other stores were below the ML forecast in this department that week (median -7.0%, all together -7.7%); this store -18.3%, number 7 from the bottom of 37",
+    "same_department_same_region": "Rocky Mountain (PADD 4) (region publicly inferred): 1 of 1 other stores below the ML forecast (Store 17 -15.5%)"
+   },
+   {
+    "id": "dept_31",
+    "kind": "ML flag",
+    "label": "Dept 31 Accessories (Apparel unit; name medium confidence)",
+    "actual": "$3,867",
+    "ml_forecast": "$7,805",
+    "below_forecast": "$3,938 (-50.5%)",
+    "same_department_all_stores": "31 of 43 other stores were below the ML forecast in this department that week (median -24.6%, all together -34.4%); this store -50.5%, number 7 from the bottom of 44",
+    "same_department_same_region": "Rocky Mountain (PADD 4) (region publicly inferred): 1 of 1 other stores below the ML forecast (Store 17 -33.7%)"
+   },
+   {
+    "id": "dept_14",
+    "kind": "ML flag",
+    "label": "Dept 14 Housewares / Kitchen (Home unit; name medium confidence)",
+    "actual": "$23,913",
+    "ml_forecast": "$27,837",
+    "below_forecast": "$3,924 (-14.1%)",
+    "same_department_all_stores": "30 of 44 other stores were below the ML forecast in this department that week (median -9.1%, all together -8.3%); this store -14.1%, number 17 from the bottom of 45",
+    "same_department_same_region": "Rocky Mountain (PADD 4) (region publicly inferred): 1 of 2 other stores below the ML forecast (Store 44 -8.5%; Store 17 +3.4%)"
+   },
+   {
+    "id": "dept_74",
+    "kind": "ML flag",
+    "label": "Dept 74 Home Management / Storage (Home unit; name medium confidence)",
+    "actual": "$34,120",
+    "ml_forecast": "$37,944",
+    "below_forecast": "$3,824 (-10.1%)",
+    "same_department_all_stores": "42 of 44 other stores were below the ML forecast in this department that week (median -16.9%, all together -16.4%); this store -10.1%, number 33 from the bottom of 45",
+    "same_department_same_region": "Rocky Mountain (PADD 4) (region publicly inferred): 2 of 2 other stores below the ML forecast (Store 44 -17.8%; Store 17 -10.3%)"
+   },
+   {
+    "id": "dept_82",
+    "kind": "ML flag",
+    "label": "Dept 82 Impulse Merchandise (Grocery unit; name medium confidence)",
+    "actual": "$29,904",
+    "ml_forecast": "$33,718",
+    "below_forecast": "$3,813 (-11.3%)",
+    "same_department_all_stores": "34 of 44 other stores were below the ML forecast in this department that week (median -5.2%, all together -5.9%); this store -11.3%, number 8 from the bottom of 45",
+    "same_department_same_region": "Rocky Mountain (PADD 4) (region publicly inferred): 1 of 2 other stores below the ML forecast (Store 44 -5.9%; Store 17 +16.0%)"
+   },
+   {
+    "id": "dept_92",
+    "kind": "ML flag",
+    "label": "Dept 92 Dry Grocery (Grocery unit; name high confidence)",
+    "actual": "$176,190",
+    "ml_forecast": "$179,864",
+    "below_forecast": "$3,674 (-2.0%)",
+    "same_department_all_stores": "24 of 44 other stores were below the ML forecast in this department that week (median -0.9%, all together -0.6%); this store -2.0%, number 19 from the bottom of 45",
+    "same_department_same_region": "Rocky Mountain (PADD 4) (region publicly inferred): 0 of 2 other stores below the ML forecast (Store 44 +6.0%; Store 17 +22.0%)"
+   },
+   {
+    "id": "dept_17",
+    "kind": "ML flag",
+    "label": "Dept 17 Home Furnishings / Decor (Home unit; name medium confidence)",
+    "actual": "$15,844",
+    "ml_forecast": "$19,506",
+    "below_forecast": "$3,662 (-18.8%)",
+    "same_department_all_stores": "32 of 43 other stores were below the ML forecast in this department that week (median -6.3%, all together -7.0%); this store -18.8%, number 4 from the bottom of 44",
+    "same_department_same_region": "Rocky Mountain (PADD 4) (region publicly inferred): 0 of 2 other stores below the ML forecast (Store 17 +4.3%; Store 44 +7.8%)"
+   },
+   {
+    "id": "dept_16",
+    "kind": "ML flag",
+    "label": "Dept 16 Lawn & Garden (Home unit; name high confidence)",
+    "actual": "$11,121",
+    "ml_forecast": "$14,566",
+    "below_forecast": "$3,445 (-23.7%)",
+    "same_department_all_stores": "42 of 44 other stores were below the ML forecast in this department that week (median -29.4%, all together -29.9%); this store -23.7%, number 31 from the bottom of 45",
+    "same_department_same_region": "Rocky Mountain (PADD 4) (region publicly inferred): 1 of 2 other stores below the ML forecast (Store 44 -28.1%; Store 17 +4.1%)"
+   },
+   {
+    "id": "dept_90",
+    "kind": "ML flag",
+    "label": "Dept 90 Dairy (Grocery unit; name high confidence)",
+    "actual": "$121,947",
+    "ml_forecast": "$125,297",
+    "below_forecast": "$3,350 (-2.7%)",
+    "same_department_all_stores": "29 of 44 other stores were below the ML forecast in this department that week (median -1.8%, all together -1.2%); this store -2.7%, number 21 from the bottom of 45",
+    "same_department_same_region": "Rocky Mountain (PADD 4) (region publicly inferred): 0 of 2 other stores below the ML forecast (Store 44 +1.1%; Store 17 +12.6%)"
+   },
+   {
+    "id": "dept_13",
+    "kind": "ML flag",
+    "label": "Dept 13 Household Chemicals (Grocery unit; name high confidence)",
+    "actual": "$50,882",
+    "ml_forecast": "$54,144",
+    "below_forecast": "$3,261 (-6.0%)",
+    "same_department_all_stores": "40 of 44 other stores were below the ML forecast in this department that week (median -5.1%, all together -6.1%); this store -6.0%, number 19 from the bottom of 45",
+    "same_department_same_region": "Rocky Mountain (PADD 4) (region publicly inferred): 2 of 2 other stores below the ML forecast (Store 17 -4.5%; Store 44 -3.8%)"
+   },
+   {
+    "id": "dept_79",
+    "kind": "ML flag",
+    "label": "Dept 79 Infant Consumables (Grocery unit; name high confidence)",
+    "actual": "$51,836",
+    "ml_forecast": "$55,044",
+    "below_forecast": "$3,208 (-5.8%)",
+    "same_department_all_stores": "34 of 44 other stores were below the ML forecast in this department that week (median -4.9%, all together -5.4%); this store -5.8%, number 22 from the bottom of 45",
+    "same_department_same_region": "Rocky Mountain (PADD 4) (region publicly inferred): 2 of 2 other stores below the ML forecast (Store 17 -13.3%; Store 44 -8.8%)"
+   },
+   {
+    "id": "this_store",
+    "kind": "ML forecast",
+    "label": "All of Store 13's departments that week",
+    "value": "53 of 70 departments below the ML forecast; the store as a whole $1,918,420 vs $2,106,252 forecast (-8.9%)"
+   },
+   {
+    "id": "walmart_week",
+    "kind": "ML forecast",
+    "label": "All 45 stores that week",
+    "value": "$44,169,616 vs $46,628,419 forecast (-5.3%); 36 of 45 stores below the forecast; number 1 from the bottom of the 15 test weeks (median week -0.4%)"
+   },
+   {
+    "id": "outside",
+    "kind": "data",
+    "label": "Outside factors that week (vs the median of the 4 weeks before)",
+    "value": "holiday: none; local fuel price $3.75/gal vs $3.60; temperature 69\u00b0F vs 78\u00b0F; unemployment 5.8% vs 5.8%"
+   },
+   {
+    "id": "markdowns",
+    "kind": "data",
+    "label": "Markdowns recorded for the whole store this week",
+    "value": "$25,022 across 4 fields. Store-level only: cannot be tied to a department."
+   },
+   {
+    "id": "walmart_quarter",
+    "kind": "report",
+    "label": "Walmart U.S. comparable sales reported for FY2013 Q3",
+    "value": "+1.5%"
+   }
+  ],
+  "passages": [
+   {
+    "id": "P1",
+    "source": "Federal Reserve Beige Book, Oct 10, 2012",
+    "date": "Oct 10, 2012",
+    "district": "National",
+    "kind": "Regional / macro context",
+    "text": "Consumer Spending and Tourism Consumer spending was mixed but generally reported to be flat to up slightly over the latest reporting period. Retail sales were said to have improved modestly in the Cleveland, Richmond, Atlanta, Minneapolis, and San Francisco Districts, while sales were characterized as flat to softer in the New York and Kansas City Districts. In general, retail sales were reported to be running only modestly ahead of a year ago. A number of reports noted various factors affecting sales, such as rising gasoline prices, political uncertainty, concerns about the \"fiscal cliff\" and weather. Atlanta and San Francisco noted that discounters have been outperforming traditional department stores. Cleveland reported that back-to-school merchandise sold well, while Chicago said that such sales were below expectations. Boston noted a pickup in furniture sales, Richmond cited brisk sales at building supplies stores, and San Francisco reported stronger demand at restaurants and food-service establishments."
+   },
+   {
+    "id": "P2",
+    "source": "Walmart FY13 Q3 earnings release",
+    "date": "Nov 15, 2012",
+    "district": "National",
+    "kind": "Walmart-level context",
+    "text": "During the 13-week period, the Walmart U.S. comp was driven by an increase in average ticket of 1.4 percent. Traffic was positive by 0.1 percent. All three geographic regions had positive comp sales. \"We again delivered strong sales across the business, adding $2.3 billion in revenue. Comp sales increased 1.5 percent this quarter, as we lapped a 1.3 percent comp last year,\" said Bill Simon, Walmart U.S. president and chief executive officer. \"We're excited about the fourth quarter. November sales started ahead of plan. Our Black Friday plans are innovative and designed to drive additional traffic in our stores. We expect strong performance through Thanksgiving weekend.\""
+   },
+   {
+    "id": "P3",
+    "source": "Walmart FY13 Q3 earnings call transcript",
+    "date": "Nov 15, 2012",
+    "district": "National",
+    "kind": "Walmart-level context",
+    "text": "Walmart U.S. posted a comp sales increase of 1.5 percent, and delivered approximately $2.3 billion in net sales growth. Back to school activities drove sales early in the quarter, and the mid-September launch of layaway was important in helping customers. Operating income outpaced net sales growth for the quarter and was a key driver of our overall company profit. Bill and his team are executing very innovative plans to drive traffic and to help America's families have a great holiday season. That's what our customers expect and we will deliver. We announced our extended Black Friday program, and customers are already working on their shopping lists."
+   },
+   {
+    "id": "P4",
+    "source": "Federal Reserve Beige Book, Oct 10, 2012",
+    "date": "Oct 10, 2012",
+    "district": "Kansas City Fed District",
+    "kind": "Regional / macro context",
+    "text": "Consumer Spending Consumer spending slowed modestly and contacts were less optimistic about future sales in the months ahead. Retail sales declined slightly from the previous survey, but remained above year-ago levels. Several contacts cited political uncertainty and rising gasoline prices as key reasons for the slowdown. Expectations for future sales also eased somewhat, while store inventories were largely unchanged. Growth in auto sales was less robust than previous months, and expectations for future sales weakened slightly. However, several auto dealers in Oklahoma noted higher sales due to strong energy activity in their areas. Contacts said sales were strongest for mid-sized family sedans and crossover SUVs, while sales of full-size trucks and SUVs remained weak."
+   },
+   {
+    "id": "P5",
+    "source": "Walmart FY13 Q3 earnings release",
+    "date": "Nov 15, 2012",
+    "district": "National",
+    "kind": "Walmart-level context",
+    "text": "The company updated its full year earnings guidance, narrowing the range by five cents to $4.88 to $4.93. The top of the range remains unchanged from the guidance provided last quarter, when the company tightened the range and increased it by a penny. Net sales were $113.2 billion, a 3.4 percent increase over last year. Currency exchange rate fluctuations negatively impacted net sales by approximately $1.7 billion. Without the currency impact 1 , net sales would have been $114.9 billion, a 4.9 percent increase. Walmart U.S. comparable (\"comp\") store sales increased 1.5 percent in the 13-week period ended Oct. 26, 2012. Sam's Club comp sales, without fuel, increased 2.7 percent for the same 13-week period."
+   },
+   {
+    "id": "P6",
+    "source": "Federal Reserve Beige Book, Aug 29, 2012",
+    "date": "Aug 29, 2012",
+    "district": "Kansas City Fed District",
+    "kind": "Regional / macro context",
+    "text": "Consumer Spending Consumer spending continued to increase in July and early August and was expected to rise further over the next three months. Retailers reported higher sales, though gains were a bit less than expected. Home furnishings, clothing and back-to-school items sold well, while sales of high-end jewelry were weaker. Auto sales increased sharply as more incentives were offered and access to credit improved slightly. Demand for small and mid-sized crossovers, SUVs and cars was strong, while demand for larger SUVs and minivans remained weak. Most auto dealers expected sales to strengthen further in the months ahead. Restaurant sales increased, and several contacts expected higher menu prices in coming months in response to rising food costs. After strong gains in June, hotel occupancy fell slightly in July and early August, but average room rates continued to rise. In terms of tourism, the number of visitors at local attractions grew slightly, and modest gains were expected in the months ahead."
+   }
+  ]
+ },
+ "plan": {
+  "focus": [
+   "dept_3",
+   "dept_95",
+   "dept_9"
+  ],
+  "queries": [
+   {
+    "name": "stationery",
+    "text": "What did Walmart and other retailers report about back-to-school stationery and office supply sales in August to September 2012?",
+    "hits": [
+     "WMT-NEWS-2012-07-18-back_to_school_survey::National::s3",
+     "BB-2012-08-29::National::s9",
+     "WMT-NEWS-2012-07-18-back_to_school_survey::National::s2",
+     "WMT-NEWS-2012-07-18-back_to_school_survey::National::s1",
+     "BB-2012-08-29::Kansas_City::s1",
+     "WMT-NEWS-2012-07-18-back_to_school_survey::National::s6",
+     "WMT-FY13Q3-CALL::National::s24",
+     "WMT-NEWS-2012-07-18-back_to_school_survey::National::s5",
+     "BB-2012-10-10::National::s8",
+     "WMT-NEWS-2012-07-18-back_to_school_survey::National::s0"
+    ]
+   },
+   {
+    "name": "walmart",
+    "text": "What did Walmart's FY2013 Q3 earnings release and call say about U.S. comparable sales, Hardlines, and Grocery performance?",
+    "hits": [
+     "WMT-FY13Q3-RELEASE::National::s14",
+     "WMT-FY13Q3-RELEASE::National::s1",
+     "WMT-FY13Q3-RELEASE::National::s17",
+     "WMT-FY13Q3-CALL::National::s75",
+     "WMT-FY13Q3-CALL::National::s99",
+     "WMT-FY13Q3-CALL::National::s54",
+     "WMT-FY13Q3-CALL::National::s78",
+     "WMT-FY13Q3-CALL::National::s59"
+    ]
+   },
+   {
+    "name": "region",
+    "text": "What do the Beige Books from September 2012 say about consumer spending, weather, and retail activity in the Rocky Mountain and nearby districts?",
+    "hits": [
+     "BB-2012-10-10::National::s8",
+     "BB-2012-10-10::San_Francisco::s0",
+     "BB-2012-08-29::National::s4",
+     "BB-2012-08-29::National::s8",
+     "BB-2012-10-10::Minneapolis::s1",
+     "BB-2012-10-10::Kansas_City::s1",
+     "BB-2012-10-10::Kansas_City::s0",
+     "BB-2012-10-10::National::s3",
+     "BB-2012-10-10::Minneapolis::s0",
+     "BB-2012-08-29::Minneapolis::s0"
+    ]
+   },
+   {
+    "name": "fuel",
+    "text": "How did the rise in gasoline prices in September 2012 affect discretionary retail spending in the Mountain West?",
+    "hits": [
+     "BB-2012-10-10::Kansas_City::s1",
+     "BB-2012-10-10::National::s8",
+     "BB-2012-10-10::Kansas_City::s11",
+     "BB-2012-10-10::Minneapolis::s10",
+     "BB-2012-10-10::Kansas_City::s9",
+     "BB-2012-08-29::San_Francisco::s1",
+     "BB-2012-10-10::Kansas_City::s2",
+     "BB-2012-08-29::Kansas_City::s1",
+     "BB-2012-10-10::San_Francisco::s1",
+     "BB-2012-08-29::National::s30"
+    ]
+   },
+   {
+    "name": "wmt_backtoschool",
+    "text": "Walmart U.S. back-to-school and school supplies comp sales increased or decreased this quarter",
+    "fixed": true,
+    "hits": [
+     "WMT-FY13Q3-CALL::National::s24",
+     "WMT-FY13Q3-RELEASE::National::s18",
+     "WMT-FY13Q3-RELEASE::National::s17",
+     "WMT-FY13Q3-CALL::National::s33",
+     "WMT-FY13Q3-CALL::National::s49",
+     "WMT-FY13Q3-RELEASE::National::s1",
+     "WMT-NEWS-2012-07-18-back_to_school_survey::National::s3",
+     "WMT-FY13Q3-CALL::National::s45",
+     "WMT-FY13Q3-CALL::National::s43",
+     "WMT-NEWS-2012-07-18-back_to_school_survey::National::s2"
+    ]
+   },
+   {
+    "name": "fed_backtoschool",
+    "text": "Retail sales and consumer spending on back-to-school and school supplies",
+    "fixed": true,
+    "hits": [
+     "BB-2012-10-10::National::s8",
+     "BB-2012-08-29::National::s9",
+     "BB-2012-08-29::Kansas_City::s1",
+     "BB-2012-08-29::Minneapolis::s1",
+     "WMT-NEWS-2012-07-18-back_to_school_survey::National::s2",
+     "WMT-NEWS-2012-07-18-back_to_school_survey::National::s3",
+     "WMT-NEWS-2012-07-18-back_to_school_survey::National::s6",
+     "WMT-NEWS-2012-07-18-back_to_school_survey::National::s1",
+     "WMT-NEWS-2012-07-18-back_to_school_survey::National::s0",
+     "WMT-NEWS-2012-07-18-back_to_school_survey::National::s5"
+    ]
+   },
+   {
+    "name": "wmt_snacks",
+    "text": "Walmart U.S. snacks and beverages comp sales increased or decreased this quarter",
+    "fixed": true,
+    "hits": [
+     "WMT-FY13Q3-RELEASE::National::s18",
+     "WMT-FY13Q3-RELEASE::National::s17",
+     "WMT-FY13Q3-CALL::National::s102",
+     "WMT-FY13Q3-CALL::National::s33",
+     "WMT-FY13Q3-CALL::National::s24",
+     "WMT-FY13Q3-RELEASE::National::s1",
+     "WMT-FY13Q3-CALL::National::s49",
+     "WMT-FY13Q3-CALL::National::s43",
+     "WMT-FY13Q3-CALL::National::s72",
+     "WMT-FY13Q3-CALL::National::s88"
+    ]
+   },
+   {
+    "name": "fed_snacks",
+    "text": "Retail sales and consumer spending on snacks and beverages",
+    "fixed": true,
+    "hits": [
+     "BB-2012-10-10::National::s8",
+     "BB-2012-10-10::San_Francisco::s3",
+     "WMT-FY13Q3-CALL::National::s102",
+     "BB-2012-08-29::Kansas_City::s1",
+     "BB-2012-08-29::National::s8",
+     "WMT-10K-FY2013::National::s58",
+     "BB-2012-10-10::Kansas_City::s1",
+     "BB-2012-10-10::National::s3",
+     "BB-2012-08-29::Minneapolis::s1",
+     "BB-2012-10-10::Minneapolis::s1"
+    ]
+   }
+  ],
+  "why": "The three departments with the largest dollar gaps are Stationery ($37,320), DSD Grocery Snacks & Beverages ($18,243), and Sporting Goods ($12,280), and the queries target their likely drivers: back-to-school timing, Walmart's quarter, regional demand and weather, and fuel prices.",
+  "llm": {
+   "model": "anthropic/claude-haiku-5.5",
+   "ms": 3775,
+   "tokens_in": 4074,
+   "tokens_out": 756
+  }
+ },
+ "rag": {
+  "passages": [
+   {
+    "id": "P1",
+    "source": "Federal Reserve Beige Book, Oct 10, 2012",
+    "date": "Oct 10, 2012",
+    "district": "National",
+    "kind": "Regional / macro context",
+    "section": "Full Report",
+    "url": "https://www.federalreserve.gov/monetarypolicy/beigebook/beigebook201210.htm",
+    "chunk_id": "BB-2012-10-10::National::s8",
+    "queries": [
+     "fed_backtoschool",
+     "fed_snacks",
+     "fuel",
+     "region",
+     "stationery"
+    ],
+    "text": "Consumer Spending and Tourism Consumer spending was mixed but generally reported to be flat to up slightly over the latest reporting period. Retail sales were said to have improved modestly in the Cleveland, Richmond, Atlanta, Minneapolis, and San Francisco Districts, while sales were characterized as flat to softer in the New York and Kansas City Districts. In general, retail sales were reported to be running only modestly ahead of a year ago. A number of reports noted various factors affecting sales, such as rising gasoline prices, political uncertainty, concerns about the \"fiscal cliff\" and weather. Atlanta and San Francisco noted that discounters have been outperforming traditional department stores. Cleveland reported that back-to-school merchandise sold well, while Chicago said that such sales were below expectations. Boston noted a pickup in furniture sales, Richmond cited brisk sales at building supplies stores, and San Francisco reported stronger demand at restaurants and food-service establishments."
+   },
+   {
+    "id": "P2",
+    "source": "Walmart FY13 Q3 earnings release",
+    "date": "Nov 15, 2012",
+    "district": "National",
+    "kind": "Walmart-level context",
+    "section": "Thirty-Nine Weeks Ended",
+    "url": "https://www.sec.gov/Archives/edgar/data/104169/000119312512471604/d440140dex991.htm",
+    "chunk_id": "WMT-FY13Q3-RELEASE::National::s17",
+    "queries": [
+     "walmart",
+     "wmt_backtoschool",
+     "wmt_snacks"
+    ],
+    "text": "During the 13-week period, the Walmart U.S. comp was driven by an increase in average ticket of 1.4 percent. Traffic was positive by 0.1 percent. All three geographic regions had positive comp sales. \"We again delivered strong sales across the business, adding $2.3 billion in revenue. Comp sales increased 1.5 percent this quarter, as we lapped a 1.3 percent comp last year,\" said Bill Simon, Walmart U.S. president and chief executive officer. \"We're excited about the fourth quarter. November sales started ahead of plan. Our Black Friday plans are innovative and designed to drive additional traffic in our stores. We expect strong performance through Thanksgiving weekend.\""
+   },
+   {
+    "id": "P3",
+    "source": "Walmart FY13 Q3 earnings call transcript",
+    "date": "Nov 15, 2012",
+    "district": "National",
+    "kind": "Walmart-level context",
+    "section": "So, let's get on to our results. Mike Duke will kick off the news for the third quarter. M",
+    "url": "https://stock.walmart.com/_assets/_8c8425b76a1d46bbbbc16466da2a6b9c/walmart/db/938/9439/transcript_management_call/Q3+2013+Earnings+Call.pdf",
+    "chunk_id": "WMT-FY13Q3-CALL::National::s24",
+    "queries": [
+     "stationery",
+     "wmt_backtoschool",
+     "wmt_snacks"
+    ],
+    "text": "Walmart U.S. posted a comp sales increase of 1.5 percent, and delivered approximately $2.3 billion in net sales growth. Back to school activities drove sales early in the quarter, and the mid-September launch of layaway was important in helping customers. Operating income outpaced net sales growth for the quarter and was a key driver of our overall company profit. Bill and his team are executing very innovative plans to drive traffic and to help America's families have a great holiday season. That's what our customers expect and we will deliver. We announced our extended Black Friday program, and customers are already working on their shopping lists."
+   },
+   {
+    "id": "P4",
+    "source": "Federal Reserve Beige Book, Oct 10, 2012",
+    "date": "Oct 10, 2012",
+    "district": "Kansas City Fed District",
+    "kind": "Regional / macro context",
+    "section": "",
+    "url": "https://www.federalreserve.gov/monetarypolicy/beigebook/beigebook201210.htm",
+    "chunk_id": "BB-2012-10-10::Kansas_City::s1",
+    "queries": [
+     "fed_snacks",
+     "fuel",
+     "region"
+    ],
+    "text": "Consumer Spending Consumer spending slowed modestly and contacts were less optimistic about future sales in the months ahead. Retail sales declined slightly from the previous survey, but remained above year-ago levels. Several contacts cited political uncertainty and rising gasoline prices as key reasons for the slowdown. Expectations for future sales also eased somewhat, while store inventories were largely unchanged. Growth in auto sales was less robust than previous months, and expectations for future sales weakened slightly. However, several auto dealers in Oklahoma noted higher sales due to strong energy activity in their areas. Contacts said sales were strongest for mid-sized family sedans and crossover SUVs, while sales of full-size trucks and SUVs remained weak."
+   },
+   {
+    "id": "P5",
+    "source": "Walmart FY13 Q3 earnings release",
+    "date": "Nov 15, 2012",
+    "district": "National",
+    "kind": "Walmart-level context",
+    "section": "Press Release",
+    "url": "https://www.sec.gov/Archives/edgar/data/104169/000119312512471604/d440140dex991.htm",
+    "chunk_id": "WMT-FY13Q3-RELEASE::National::s1",
+    "queries": [
+     "walmart",
+     "wmt_backtoschool",
+     "wmt_snacks"
+    ],
+    "text": "The company updated its full year earnings guidance, narrowing the range by five cents to $4.88 to $4.93. The top of the range remains unchanged from the guidance provided last quarter, when the company tightened the range and increased it by a penny. Net sales were $113.2 billion, a 3.4 percent increase over last year. Currency exchange rate fluctuations negatively impacted net sales by approximately $1.7 billion. Without the currency impact 1 , net sales would have been $114.9 billion, a 4.9 percent increase. Walmart U.S. comparable (\"comp\") store sales increased 1.5 percent in the 13-week period ended Oct. 26, 2012. Sam's Club comp sales, without fuel, increased 2.7 percent for the same 13-week period."
+   },
+   {
+    "id": "P6",
+    "source": "Federal Reserve Beige Book, Aug 29, 2012",
+    "date": "Aug 29, 2012",
+    "district": "Kansas City Fed District",
+    "kind": "Regional / macro context",
+    "section": "",
+    "url": "https://www.federalreserve.gov/monetarypolicy/beigebook/beigebook201208.htm",
+    "chunk_id": "BB-2012-08-29::Kansas_City::s1",
+    "queries": [
+     "fed_backtoschool",
+     "fed_snacks",
+     "fuel",
+     "stationery"
+    ],
+    "text": "Consumer Spending Consumer spending continued to increase in July and early August and was expected to rise further over the next three months. Retailers reported higher sales, though gains were a bit less than expected. Home furnishings, clothing and back-to-school items sold well, while sales of high-end jewelry were weaker. Auto sales increased sharply as more incentives were offered and access to credit improved slightly. Demand for small and mid-sized crossovers, SUVs and cars was strong, while demand for larger SUVs and minivans remained weak. Most auto dealers expected sales to strengthen further in the months ahead. Restaurant sales increased, and several contacts expected higher menu prices in coming months in response to rising food costs. After strong gains in June, hotel occupancy fell slightly in July and early August, but average room rates continued to rise. In terms of tourism, the number of visitors at local attractions grew slightly, and modest gains were expected in the months ahead."
+   }
+  ],
+  "ms": 6045,
+  "candidates": 45,
+  "filter": {
+   "start": "2012-08-24",
+   "end": "2012-09-14",
+   "districts": [
+    "National",
+    "Minneapolis",
+    "Kansas City",
+    "San Francisco"
+   ]
+  }
+ },
+ "rules": "You support a Walmart analyst who reviews store-weeks flagged by the ML model. The ML model defines the exception: its forecast, the store's threshold and the flagged departments are given and are NOT questioned. Never say the flag is wrong, that the forecast is the problem, or that no action is needed. Your only job: find evidence that supports or explains the flagged drops, and say plainly where none was found. Look at: Walmart overall that week (walmart_week, walmart_quarter), the same department at other stores and in the same region, this store's other departments (this_store), outside factors (holiday, fuel, temperature, unemployment), and the report passages. A drop shared by many stores or the region points to a wider cause (category, economy, weather, calendar); a drop only at this store points to something local (stock, staffing, execution, local competition). The ML model's own notes (ml_notes) may be mentioned as the ML model's notes. Write short, plain sentences for a store manager: no jargon, no ids or field names in the text (name the department and the report), dates like 'Aug 31, 2012'. Use ONLY the facts in the JSON. Copy every number exactly as written; do not calculate, round or convert. Quote a passage only by copying its words exactly inside quotation marks. Rules you must follow: Do not claim markdown causality. Do not treat modeled shortfalls as verified revenue losses. Do not infer department-level markdown activity from store-level fields. Do not equate anomaly scores with probabilities. Distinguish actual observations, derived fields and model estimates. Do not fabricate historical comparisons or retrieved documents. No verified anomaly ground-truth labels. Never say a cause is verified, confirmed or proven: these are possible reasons. Say 'below the ML forecast', never 'lost sales' or 'lost revenue'. Markdowns are recorded for the whole store; never say they caused or explain a department's drop. Reports describe Walmart or a Fed district as a whole, not this store. evidence_found: 'Strong' if the sales data or a report points at these departments or their category in this period; 'Some' if only general evidence (Walmart overall, the economy, weather, a holiday); 'Little' if nothing beyond the ML numbers. Give 2 to 6 findings. Each finding has a scope: 'walmart' (all stores that week or the quarter), 'department' (the same department at other stores), 'region', 'store' (this store's other departments), 'outside' (holiday, fuel, weather, unemployment), 'report' (a Walmart or Fed report; must cite a passage id like P1) or 'ml_note' (the ML model's own notes). Each finding lists the ids it uses (evidence ids like 'dept_92', 'walmart_week', or passage ids like 'P2'). Under departments, cover the departments with the largest gaps (at least the first one listed). next_steps are checks the store or analyst can make on the store side (stock and deliveries, staffing, pricing and displays, local events or competitors, data entry); never question, or ask anyone to review, the ML forecast, notes or signals. Use only ids that appear in the JSON (evidence ids, 'case', passage ids); an ml_note finding cites the department ids it is about (e.g. 'dept_92'). Reply with JSON only: {\"evidence_found\": \"Strong|Some|Little\", \"summary\": \"2-3 sentences\", \"findings\": [{\"title\": \"max 6 words\", \"scope\": \"...\", \"text\": \"1-2 sentences\", \"evidence\": [\"id\", ...]}], \"departments\": [{\"department\": \"Dept 92 Dry Grocery\", \"what_supports_it\": \"1-2 sentences\"}], \"not_found\": \"one sentence: what was looked for and not found\", \"next_steps\": [\"short action for the analyst\", ...], \"data_needed\": [\"what data would confirm a cause\"]}",
+ "top_depts": [
+  3,
+  95,
+  9
+ ]
+}

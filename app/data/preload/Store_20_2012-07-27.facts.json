@@ -1,0 +1,537 @@
+{
+ "facts": {
+  "case": {
+   "store": 20,
+   "store_type": "A",
+   "store_size": "203,742 sq ft",
+   "region": "Central Atlantic (PADD 1B)",
+   "fed_district": "New York, Philadelphia or Richmond Fed",
+   "week_ending": "Jul 27, 2012",
+   "walmart_quarter": "FY2013 Q2",
+   "holiday_week": "none",
+   "ml_priority_rank": "20 of 127",
+   "ml_status": "Needs analyst review (root cause not verified)",
+   "flagged_departments": 17,
+   "total_below_forecast": "$91,476 in the flagged departments (ML estimate, not a verified loss)",
+   "store_threshold": "Global MAD (one threshold for all stores)",
+   "detector": "Extra Trees forecast with a Global MAD threshold; flagged by: Extra Trees + Global MAD only"
+  },
+  "evidence": [
+   {
+    "id": "dept_95",
+    "kind": "ML flag",
+    "label": "Dept 95 DSD Grocery, Snacks & Beverages (Grocery unit; name high confidence)",
+    "actual": "$146,492",
+    "ml_forecast": "$159,285",
+    "below_forecast": "$12,793 (-8.0%)",
+    "same_department_all_stores": "39 of 44 other stores were below the ML forecast in this department that week (median -5.3%, all together -5.7%); this store -8.0%, number 11 from the bottom of 45",
+    "same_department_same_region": "Central Atlantic (PADD 1B) (region publicly inferred): 4 of 4 other stores below the ML forecast (Store 25 -10.1%; Store 45 -9.4%; Store 35 -9.2%; Store 14 -9.2%)"
+   },
+   {
+    "id": "dept_92",
+    "kind": "ML flag",
+    "label": "Dept 92 Dry Grocery (Grocery unit; name high confidence)",
+    "actual": "$149,301",
+    "ml_forecast": "$157,609",
+    "below_forecast": "$8,307 (-5.3%)",
+    "same_department_all_stores": "33 of 44 other stores were below the ML forecast in this department that week (median -3.5%, all together -3.5%); this store -5.3%, number 14 from the bottom of 45",
+    "same_department_same_region": "Central Atlantic (PADD 1B) (region publicly inferred): 4 of 4 other stores below the ML forecast (Store 14 -12.3%; Store 45 -8.8%; Store 35 -4.1%; Store 25 -3.6%)"
+   },
+   {
+    "id": "dept_3",
+    "kind": "ML flag",
+    "label": "Dept 3 Stationery (Hardlines unit; name high confidence)",
+    "actual": "$21,624",
+    "ml_forecast": "$29,084",
+    "below_forecast": "$7,460 (-25.7%)",
+    "same_department_all_stores": "25 of 44 other stores were below the ML forecast in this department that week (median -2.6%, all together +0.7%); this store -25.7%, number 2 from the bottom of 45",
+    "same_department_same_region": "Central Atlantic (PADD 1B) (region publicly inferred): 3 of 4 other stores below the ML forecast (Store 14 -18.8%; Store 45 -14.2%; Store 25 -12.2%; Store 35 +1.5%)"
+   },
+   {
+    "id": "dept_93",
+    "kind": "ML flag",
+    "label": "Dept 93 Meat (Grocery unit; name high confidence)",
+    "actual": "$49,435",
+    "ml_forecast": "$56,641",
+    "below_forecast": "$7,206 (-12.7%)",
+    "same_department_all_stores": "36 of 41 other stores were below the ML forecast in this department that week (median -10.1%, all together -9.6%); this store -12.7%, number 14 from the bottom of 42",
+    "same_department_same_region": "Central Atlantic (PADD 1B) (region publicly inferred): 3 of 4 other stores below the ML forecast (Store 35 -29.8%; Store 45 -21.4%; Store 14 -17.7%; Store 25 +11.9%)"
+   },
+   {
+    "id": "dept_38",
+    "kind": "ML flag",
+    "label": "Dept 38 Pharmacy (Rx) (Health & Wellness unit; name high confidence)",
+    "actual": "$111,447",
+    "ml_forecast": "$117,465",
+    "below_forecast": "$6,018 (-5.1%)",
+    "same_department_all_stores": "27 of 44 other stores were below the ML forecast in this department that week (median -1.6%, all together -2.0%); this store -5.1%, number 13 from the bottom of 45",
+    "same_department_same_region": "Central Atlantic (PADD 1B) (region publicly inferred): 2 of 4 other stores below the ML forecast (Store 35 -9.3%; Store 45 -3.8%; Store 14 +10.1%; Store 25 +12.4%)"
+   },
+   {
+    "id": "dept_94",
+    "kind": "ML flag",
+    "label": "Dept 94 Produce (Grocery unit; name high confidence)",
+    "actual": "$66,719",
+    "ml_forecast": "$72,201",
+    "below_forecast": "$5,482 (-7.6%)",
+    "same_department_all_stores": "31 of 39 other stores were below the ML forecast in this department that week (median -5.1%, all together -4.0%); this store -7.6%, number 16 from the bottom of 40",
+    "same_department_same_region": "Central Atlantic (PADD 1B) (region publicly inferred): 2 of 3 other stores below the ML forecast (Store 14 -10.8%; Store 25 -3.7%; Store 45 +20.5%)"
+   },
+   {
+    "id": "dept_9",
+    "kind": "ML flag",
+    "label": "Dept 9 Sporting Goods (Hardlines unit; name high confidence)",
+    "actual": "$37,515",
+    "ml_forecast": "$42,771",
+    "below_forecast": "$5,255 (-12.3%)",
+    "same_department_all_stores": "31 of 44 other stores were below the ML forecast in this department that week (median -6.6%, all together -4.8%); this store -12.3%, number 12 from the bottom of 45",
+    "same_department_same_region": "Central Atlantic (PADD 1B) (region publicly inferred): 4 of 4 other stores below the ML forecast (Store 45 -12.5%; Store 35 -10.3%; Store 14 -8.5%; Store 25 -3.8%)"
+   },
+   {
+    "id": "dept_87",
+    "kind": "ML flag",
+    "label": "Dept 87 Wireless / Connection Center (Entertainment unit; name medium confidence)",
+    "actual": "$46,626",
+    "ml_forecast": "$51,689",
+    "below_forecast": "$5,063 (-9.8%)",
+    "same_department_all_stores": "29 of 44 other stores were below the ML forecast in this department that week (median -5.1%, all together -4.4%); this store -9.8%, number 14 from the bottom of 45",
+    "same_department_same_region": "Central Atlantic (PADD 1B) (region publicly inferred): 4 of 4 other stores below the ML forecast (Store 45 -14.3%; Store 14 -9.4%; Store 25 -6.8%; Store 35 -5.3%)"
+   },
+   {
+    "id": "dept_16",
+    "kind": "ML flag",
+    "label": "Dept 16 Lawn & Garden (Home unit; name high confidence)",
+    "actual": "$29,595",
+    "ml_forecast": "$33,986",
+    "below_forecast": "$4,391 (-12.9%)",
+    "same_department_all_stores": "39 of 44 other stores were below the ML forecast in this department that week (median -12.2%, all together -10.2%); this store -12.9%, number 22 from the bottom of 45",
+    "same_department_same_region": "Central Atlantic (PADD 1B) (region publicly inferred): 3 of 4 other stores below the ML forecast (Store 35 -37.4%; Store 25 -12.9%; Store 14 -5.9%; Store 45 +2.3%)"
+   },
+   {
+    "id": "dept_2",
+    "kind": "ML flag",
+    "label": "Dept 2 Health & Beauty Aids (Grocery unit; name high confidence)",
+    "actual": "$77,902",
+    "ml_forecast": "$81,916",
+    "below_forecast": "$4,014 (-4.9%)",
+    "same_department_all_stores": "36 of 44 other stores were below the ML forecast in this department that week (median -3.3%, all together -3.4%); this store -4.9%, number 17 from the bottom of 45",
+    "same_department_same_region": "Central Atlantic (PADD 1B) (region publicly inferred): 4 of 4 other stores below the ML forecast (Store 14 -6.6%; Store 25 -5.7%; Store 35 -3.3%; Store 45 -1.3%)"
+   },
+   {
+    "id": "dept_79",
+    "kind": "ML flag",
+    "label": "Dept 79 Infant Consumables (Grocery unit; name high confidence)",
+    "actual": "$33,800",
+    "ml_forecast": "$37,769",
+    "below_forecast": "$3,968 (-10.5%)",
+    "same_department_all_stores": "36 of 44 other stores were below the ML forecast in this department that week (median -7.0%, all together -6.5%); this store -10.5%, number 11 from the bottom of 45",
+    "same_department_same_region": "Central Atlantic (PADD 1B) (region publicly inferred): 2 of 4 other stores below the ML forecast (Store 35 -16.6%; Store 25 -9.5%; Store 14 +1.3%; Store 45 +8.4%)"
+   },
+   {
+    "id": "dept_7",
+    "kind": "ML flag",
+    "label": "Dept 7 Toys (Entertainment unit; name high confidence)",
+    "actual": "$31,375",
+    "ml_forecast": "$35,321",
+    "below_forecast": "$3,946 (-11.2%)",
+    "same_department_all_stores": "40 of 44 other stores were below the ML forecast in this department that week (median -12.3%, all together -11.5%); this store -11.2%, number 24 from the bottom of 45",
+    "same_department_same_region": "Central Atlantic (PADD 1B) (region publicly inferred): 3 of 4 other stores below the ML forecast (Store 25 -23.8%; Store 45 -9.4%; Store 14 -8.5%; Store 35 +5.9%)"
+   },
+   {
+    "id": "dept_40",
+    "kind": "ML flag",
+    "label": "Dept 40 OTC Pharmacy (Health & Wellness unit; name high confidence)",
+    "actual": "$82,146",
+    "ml_forecast": "$86,038",
+    "below_forecast": "$3,892 (-4.5%)",
+    "same_department_all_stores": "29 of 44 other stores were below the ML forecast in this department that week (median -1.6%, all together -2.1%); this store -4.5%, number 13 from the bottom of 45",
+    "same_department_same_region": "Central Atlantic (PADD 1B) (region publicly inferred): 4 of 4 other stores below the ML forecast (Store 14 -4.9%; Store 45 -4.7%; Store 35 -1.7%; Store 25 -1.3%)"
+   },
+   {
+    "id": "dept_46",
+    "kind": "ML flag",
+    "label": "Dept 46 Cosmetics (Grocery unit; name medium confidence)",
+    "actual": "$32,329",
+    "ml_forecast": "$35,944",
+    "below_forecast": "$3,615 (-10.1%)",
+    "same_department_all_stores": "39 of 44 other stores were below the ML forecast in this department that week (median -7.6%, all together -8.8%); this store -10.1%, number 16 from the bottom of 45",
+    "same_department_same_region": "Central Atlantic (PADD 1B) (region publicly inferred): 4 of 4 other stores below the ML forecast (Store 25 -12.4%; Store 14 -10.4%; Store 45 -9.6%; Store 35 -2.3%)"
+   },
+   {
+    "id": "dept_97",
+    "kind": "ML flag",
+    "label": "Dept 97 Packaged Deli (Grocery unit; name high confidence)",
+    "actual": "$23,767",
+    "ml_forecast": "$27,251",
+    "below_forecast": "$3,484 (-12.8%)",
+    "same_department_all_stores": "39 of 43 other stores were below the ML forecast in this department that week (median -6.2%, all together -6.7%); this store -12.8%, number 7 from the bottom of 44",
+    "same_department_same_region": "Central Atlantic (PADD 1B) (region publicly inferred): 4 of 4 other stores below the ML forecast (Store 45 -15.0%; Store 14 -11.0%; Store 25 -8.2%; Store 35 -2.8%)"
+   },
+   {
+    "id": "dept_23",
+    "kind": "ML flag",
+    "label": "Dept 23 Menswear (Apparel unit; name medium confidence)",
+    "actual": "$32,457",
+    "ml_forecast": "$35,824",
+    "below_forecast": "$3,367 (-9.4%)",
+    "same_department_all_stores": "28 of 40 other stores were below the ML forecast in this department that week (median -4.8%, all together -6.5%); this store -9.4%, number 15 from the bottom of 41",
+    "same_department_same_region": "Central Atlantic (PADD 1B) (region publicly inferred): 4 of 4 other stores below the ML forecast (Store 14 -17.7%; Store 35 -12.0%; Store 45 -10.4%; Store 25 -4.4%)"
+   },
+   {
+    "id": "dept_90",
+    "kind": "ML flag",
+    "label": "Dept 90 Dairy (Grocery unit; name high confidence)",
+    "actual": "$88,433",
+    "ml_forecast": "$91,648",
+    "below_forecast": "$3,215 (-3.5%)",
+    "same_department_all_stores": "31 of 44 other stores were below the ML forecast in this department that week (median -2.7%, all together -3.2%); this store -3.5%, number 19 from the bottom of 45",
+    "same_department_same_region": "Central Atlantic (PADD 1B) (region publicly inferred): 4 of 4 other stores below the ML forecast (Store 14 -8.4%; Store 45 -4.8%; Store 35 -3.2%; Store 25 -0.9%)"
+   },
+   {
+    "id": "this_store",
+    "kind": "ML forecast",
+    "label": "All of Store 20's departments that week",
+    "value": "52 of 68 departments below the ML forecast; the store as a whole $1,911,127 vs $2,026,605 forecast (-5.7%)"
+   },
+   {
+    "id": "walmart_week",
+    "kind": "ML forecast",
+    "label": "All 45 stores that week",
+    "value": "$44,084,063 vs $46,419,912 forecast (-5.0%); 43 of 45 stores below the forecast; number 2 from the bottom of the 15 test weeks (median week -0.4%)"
+   },
+   {
+    "id": "outside",
+    "kind": "data",
+    "label": "Outside factors that week (vs the median of the 4 weeks before)",
+    "value": "holiday: none; local fuel price $3.65/gal vs $3.51; temperature 75\u00b0F vs 77\u00b0F; unemployment 7.3% vs 7.3%"
+   },
+   {
+    "id": "markdowns",
+    "kind": "data",
+    "label": "Markdowns recorded for the whole store this week",
+    "value": "$26,651 across 5 fields. Store-level only: cannot be tied to a department."
+   },
+   {
+    "id": "walmart_quarter",
+    "kind": "report",
+    "label": "Walmart U.S. comparable sales reported for FY2013 Q2",
+    "value": "+2.2%"
+   }
+  ],
+  "passages": [
+   {
+    "id": "P1",
+    "source": "Walmart FY13 Q2 earnings call transcript",
+    "date": "Aug 16, 2012",
+    "district": "National",
+    "kind": "Walmart-level context",
+    "text": "Grocery, which includes food and consumables, delivered a low single-digit positive comp for the quarter. Our focus on winning key seasonal events paid off as we saw very strong food sales around the Fourth of July holiday. Another big success this quarter has been our USDA Choice steak program. The program has helped drive sales to the entire meat department, which outperformed the overall food business by approximately 300 basis points in the second quarter. The unmatched combination of quality and value has resonated with a large number of our customers, including many who had not previously shopped our meat department."
+   },
+   {
+    "id": "P2",
+    "source": "Walmart FY13 Q2 earnings release",
+    "date": "Aug 16, 2012",
+    "district": "National",
+    "kind": "Walmart-level context",
+    "text": "During the 13-week period, both comp ticket and traffic rose for Walmart U.S., and both grocery and general merchandise had positive comp sales. \"Our comp sales momentum continued through the second quarter, with July being one of our strongest months. All three geographic business units and all store formats had positive comp sales. Customers are responding to our continued focus on providing the right assortment at everyday low prices and are shopping the entire store,\" said Bill Simon, Walmart U.S. president and chief executive officer. \"We have a powerful strategy and I'm confident in our ability to deliver sustained strong financial performance.\" For the 4-5-4 period from July 28 through October 26, Walmart U.S. expects comparable store sales to range from 1.0 percent to 3.0 percent."
+   },
+   {
+    "id": "P3",
+    "source": "Federal Reserve Beige Book, Aug 29, 2012",
+    "date": "Aug 29, 2012",
+    "district": "National",
+    "kind": "Regional / macro context",
+    "text": "Consumer Spending and Tourism Most Districts reported that retail spending in July and early August was up compared with the previous Beige Book. New York and San Francisco noted strengthening sales compared with a softer May and June, although in San Francisco's case, the rise was only \"a bit further.\" Philadelphia, Richmond, Minneapolis, and Kansas City reported stronger retail sales, while Cleveland, Chicago, St. Louis, and Dallas all said that sales were up \"slightly.\" In the Atlanta District, most retail contacts reported slower sales, while Boston's retail contacts provided a mixed assessment."
+   },
+   {
+    "id": "P4",
+    "source": "Walmart FY13 Q2 10-Q",
+    "date": "Sep 6, 2012",
+    "district": "National",
+    "kind": "Walmart-level context",
+    "text": "Net sales for the Walmart U.S. segment increased 3.8% and 4.8% during the three and six months ended July 31, 2012, respectively, when compared to the same periods in the previous year. The increases in net sales were primarily due to increases in comparable store sales of 1.9% and 3.1% as a result of improved ticket and traffic for the three and six months ended July 31, 2012, respectively, combined with year-over-year growth in retail square feet of 1.9%. Our focus on expanded merchandise assortment and price leadership drove our sales performance. Gross profit rate declined 20 and 22 basis points during the three and six months ended July 31, 2012, respectively, compared to the same periods in the previous year."
+   },
+   {
+    "id": "P5",
+    "source": "Federal Reserve Beige Book, Aug 29, 2012",
+    "date": "Aug 29, 2012",
+    "district": "New York Fed District",
+    "kind": "Regional / macro context",
+    "text": "Consumer Spending Retailers report that sales activity has firmed somewhat since the last report. Two major retail chains report that sales in the region were on plan in July and ahead of plan in early August. Similarly a major retail mall in upstate New York reports some firming in sales, as well as shopper traffic, in July and early August, following lackluster business in May and June. Retail prices continue to be described as steady--including apparel prices, which had previously been expected to drift down with the retreat in cotton prices earlier this year. Stores in New York City have performed on par or modestly better than those in the rest of the region. Inventories are generally said to be at or slightly above desired levels."
+   },
+   {
+    "id": "P6",
+    "source": "Federal Reserve Beige Book, Jul 18, 2012",
+    "date": "Jul 18, 2012",
+    "district": "New York Fed District",
+    "kind": "Regional / macro context",
+    "text": "Consumer Spending Retailers report that sales activity has been somewhat softer since the last report. One major retail chain indicates that sales were down noticeably from a year earlier, with home goods sales especially weak. Another major chain reports that sales slowed in June and were running somewhat below plan but still up marginally from a year earlier; however, some improvement was noted during the first few days of July. Retail contacts in upstate New York report that sales were mixed in May but picked up in June, again buoyed by Canadian shoppers. Retail prices continue to be described as steady. Inventories are generally said to be at or slightly above desired levels."
+   }
+  ]
+ },
+ "plan": {
+  "focus": [
+   "dept_95",
+   "dept_92",
+   "dept_3"
+  ],
+  "queries": [
+   {
+    "name": "snacks",
+    "text": "What did Walmart say about snacks, beverages, and dry grocery demand in its FY2013 Q2 earnings release or call (July 2012)?",
+    "hits": [
+     "WMT-FY13Q2-CALL::National::s102",
+     "WMT-FY13Q2-RELEASE::National::s17",
+     "WMT-FY13Q2-CALL::National::s52",
+     "WMT-FY13Q2-CALL::National::s78",
+     "WMT-FY13Q2-CALL::National::s45",
+     "WMT-FY13Q2-CALL::National::s62",
+     "WMT-FY13Q2-RELEASE::National::s5",
+     "WMT-FY13Q2-RELEASE::National::s8",
+     "WMT-FY13Q2-CALL::National::s81"
+    ]
+   },
+   {
+    "name": "quarter",
+    "text": "What comparable-sales or consumer-demand trends did Walmart report for the quarter ending July 31, 2012?",
+    "hits": [
+     "WMT-FY13Q2-10Q::National::s126",
+     "WMT-FY13Q2-10Q::National::s100",
+     "WMT-FY13Q2-10Q::National::s129",
+     "WMT-FY13Q2-RELEASE::National::s1",
+     "WMT-FY13Q2-RELEASE::National::s3",
+     "WMT-FY13Q2-10Q::National::s120",
+     "WMT-FY13Q2-10Q::National::s134",
+     "WMT-FY13Q2-RELEASE::National::s17",
+     "WMT-FY13Q2-CALL::National::s78",
+     "WMT-FY13Q2-10Q::National::s102"
+    ]
+   },
+   {
+    "name": "fuel",
+    "text": "What do Beige Books or regional reports from the Philadelphia, New York, or Richmond Fed say about consumer spending and gasoline prices in late July 2012?",
+    "hits": [
+     "BB-2012-08-29::National::s8",
+     "BB-2012-08-29::New_York::s1",
+     "BB-2012-07-18::National::s14",
+     "BB-2012-07-18::National::s26",
+     "BB-2012-07-18::New_York::s1",
+     "BB-2012-08-29::National::s3",
+     "BB-2012-08-29::National::s30",
+     "BB-2012-07-18::National::s8",
+     "BB-2012-07-18::National::s6",
+     "BB-2012-08-29::Philadelphia::s11"
+    ]
+   },
+   {
+    "name": "stationery",
+    "text": "What do Walmart releases or Beige Books say about back-to-school or office-supply demand in summer 2012?",
+    "hits": [
+     "WMT-NEWS-2012-07-18-back_to_school_survey::National::s1",
+     "WMT-NEWS-2012-07-18-back_to_school_survey::National::s2",
+     "BB-2012-08-29::National::s9",
+     "WMT-NEWS-2012-07-18-back_to_school_survey::National::s3",
+     "BB-2012-08-29::Richmond::s10",
+     "WMT-NEWS-2012-07-18-back_to_school_survey::National::s6",
+     "WMT-NEWS-2012-07-18-back_to_school_survey::National::s0",
+     "BB-2012-07-18::Philadelphia::s4",
+     "WMT-NEWS-2012-07-18-back_to_school_survey::National::s5",
+     "WMT-NEWS-2012-07-18-back_to_school_survey::National::s4"
+    ]
+   },
+   {
+    "name": "wmt_snacks",
+    "text": "Walmart U.S. snacks and beverages comp sales increased or decreased this quarter",
+    "fixed": true,
+    "hits": [
+     "WMT-FY13Q2-CALL::National::s23",
+     "WMT-FY13Q2-CALL::National::s34",
+     "WMT-FY13Q2-RELEASE::National::s18",
+     "WMT-FY13Q2-RELEASE::National::s17",
+     "WMT-FY13Q2-RELEASE::National::s19",
+     "WMT-FY13Q2-10Q::National::s126",
+     "WMT-FY13Q2-CALL::National::s52",
+     "WMT-FY13Q2-CALL::National::s44",
+     "WMT-FY13Q2-CALL::National::s85",
+     "WMT-FY13Q2-CALL::National::s68"
+    ]
+   },
+   {
+    "name": "fed_snacks",
+    "text": "Retail sales and consumer spending on snacks and beverages",
+    "fixed": true,
+    "hits": [
+     "BB-2012-07-18::National::s8",
+     "WMT-10K-FY2013::National::s58",
+     "BB-2012-08-29::National::s8",
+     "BB-2012-07-18::New_York::s1",
+     "BB-2012-08-29::New_York::s1",
+     "BB-2012-08-29::National::s9",
+     "WMT-10K-FY2013::National::s31",
+     "BB-2012-07-18::Richmond::s5",
+     "WMT-10K-FY2013::National::s12",
+     "WMT-AR-FY2013::National::s123"
+    ]
+   },
+   {
+    "name": "wmt_grocery",
+    "text": "Walmart U.S. grocery food and consumables comp sales increased or decreased this quarter",
+    "fixed": true,
+    "hits": [
+     "WMT-FY13Q2-CALL::National::s52",
+     "WMT-FY13Q2-CALL::National::s80",
+     "WMT-FY13Q2-CALL::National::s23",
+     "WMT-FY13Q2-RELEASE::National::s17",
+     "WMT-FY13Q2-CALL::National::s34",
+     "WMT-FY13Q2-CALL::National::s85",
+     "WMT-FY13Q2-10Q::National::s126",
+     "WMT-FY13Q2-CALL::National::s53",
+     "WMT-FY13Q2-CALL::National::s88",
+     "WMT-FY13Q2-CALL::National::s68"
+    ]
+   },
+   {
+    "name": "fed_grocery",
+    "text": "Retail sales and consumer spending on grocery food and consumables",
+    "fixed": true,
+    "hits": [
+     "WMT-10K-FY2013::National::s58",
+     "WMT-FY13Q2-CALL::National::s52",
+     "WMT-10K-FY2013::National::s31",
+     "WMT-FY13Q2-CALL::National::s102",
+     "BB-2012-07-18::Richmond::s5",
+     "BB-2012-07-18::National::s8",
+     "WMT-FY13Q2-CALL::National::s88",
+     "BB-2012-07-18::New_York::s1",
+     "BB-2012-08-29::National::s8"
+    ]
+   }
+  ],
+  "why": "Dept 95, 92, and 3 have the largest dollar gaps ($12.8k, $8.3k, $7.5k), so these queries target category, quarter, regional spending, and back-to-school explanations for those drops, though dept 3 was flat across the other stores and may need a store-specific explanation.",
+  "llm": {
+   "model": "anthropic/claude-haiku-5.5",
+   "ms": 5281,
+   "tokens_in": 3136,
+   "tokens_out": 1042
+  }
+ },
+ "rag": {
+  "passages": [
+   {
+    "id": "P1",
+    "source": "Walmart FY13 Q2 earnings call transcript",
+    "date": "Aug 16, 2012",
+    "district": "National",
+    "kind": "Walmart-level context",
+    "section": "Now, let's turn it over to our operating segments. We'll start with Walmart U.S. Bill \u2026",
+    "url": "https://stock.walmart.com/_assets/_8c8425b76a1d46bbbbc16466da2a6b9c/walmart/db/938/9438/transcript_management_call/Q2+2013+Earnings+Call.pdf",
+    "chunk_id": "WMT-FY13Q2-CALL::National::s52",
+    "queries": [
+     "fed_grocery",
+     "snacks",
+     "wmt_grocery",
+     "wmt_snacks"
+    ],
+    "text": "Grocery, which includes food and consumables, delivered a low single-digit positive comp for the quarter. Our focus on winning key seasonal events paid off as we saw very strong food sales around the Fourth of July holiday. Another big success this quarter has been our USDA Choice steak program. The program has helped drive sales to the entire meat department, which outperformed the overall food business by approximately 300 basis points in the second quarter. The unmatched combination of quality and value has resonated with a large number of our customers, including many who had not previously shopped our meat department."
+   },
+   {
+    "id": "P2",
+    "source": "Walmart FY13 Q2 earnings release",
+    "date": "Aug 16, 2012",
+    "district": "National",
+    "kind": "Walmart-level context",
+    "section": "Sam's Club",
+    "url": "https://www.sec.gov/Archives/edgar/data/104169/000119312512358182/d397942dex991.htm",
+    "chunk_id": "WMT-FY13Q2-RELEASE::National::s17",
+    "queries": [
+     "quarter",
+     "snacks",
+     "wmt_grocery",
+     "wmt_snacks"
+    ],
+    "text": "During the 13-week period, both comp ticket and traffic rose for Walmart U.S., and both grocery and general merchandise had positive comp sales. \"Our comp sales momentum continued through the second quarter, with July being one of our strongest months. All three geographic business units and all store formats had positive comp sales. Customers are responding to our continued focus on providing the right assortment at everyday low prices and are shopping the entire store,\" said Bill Simon, Walmart U.S. president and chief executive officer. \"We have a powerful strategy and I'm confident in our ability to deliver sustained strong financial performance.\" For the 4-5-4 period from July 28 through October 26, Walmart U.S. expects comparable store sales to range from 1.0 percent to 3.0 percent."
+   },
+   {
+    "id": "P3",
+    "source": "Federal Reserve Beige Book, Aug 29, 2012",
+    "date": "Aug 29, 2012",
+    "district": "National",
+    "kind": "Regional / macro context",
+    "section": "Full Report",
+    "url": "https://www.federalreserve.gov/monetarypolicy/beigebook/beigebook201208.htm",
+    "chunk_id": "BB-2012-08-29::National::s8",
+    "queries": [
+     "fed_grocery",
+     "fed_snacks",
+     "fuel"
+    ],
+    "text": "Consumer Spending and Tourism Most Districts reported that retail spending in July and early August was up compared with the previous Beige Book. New York and San Francisco noted strengthening sales compared with a softer May and June, although in San Francisco's case, the rise was only \"a bit further.\" Philadelphia, Richmond, Minneapolis, and Kansas City reported stronger retail sales, while Cleveland, Chicago, St. Louis, and Dallas all said that sales were up \"slightly.\" In the Atlanta District, most retail contacts reported slower sales, while Boston's retail contacts provided a mixed assessment."
+   },
+   {
+    "id": "P4",
+    "source": "Walmart FY13 Q2 10-Q",
+    "date": "Sep 6, 2012",
+    "district": "National",
+    "kind": "Walmart-level context",
+    "section": "Retail square feet",
+    "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416912000014/wmt731201210-q.htm",
+    "chunk_id": "WMT-FY13Q2-10Q::National::s126",
+    "queries": [
+     "quarter",
+     "wmt_grocery",
+     "wmt_snacks"
+    ],
+    "text": "Net sales for the Walmart U.S. segment increased 3.8% and 4.8% during the three and six months ended July 31, 2012, respectively, when compared to the same periods in the previous year. The increases in net sales were primarily due to increases in comparable store sales of 1.9% and 3.1% as a result of improved ticket and traffic for the three and six months ended July 31, 2012, respectively, combined with year-over-year growth in retail square feet of 1.9%. Our focus on expanded merchandise assortment and price leadership drove our sales performance. Gross profit rate declined 20 and 22 basis points during the three and six months ended July 31, 2012, respectively, compared to the same periods in the previous year."
+   },
+   {
+    "id": "P5",
+    "source": "Federal Reserve Beige Book, Aug 29, 2012",
+    "date": "Aug 29, 2012",
+    "district": "New York Fed District",
+    "kind": "Regional / macro context",
+    "section": "",
+    "url": "https://www.federalreserve.gov/monetarypolicy/beigebook/beigebook201208.htm",
+    "chunk_id": "BB-2012-08-29::New_York::s1",
+    "queries": [
+     "fed_snacks",
+     "fuel"
+    ],
+    "text": "Consumer Spending Retailers report that sales activity has firmed somewhat since the last report. Two major retail chains report that sales in the region were on plan in July and ahead of plan in early August. Similarly a major retail mall in upstate New York reports some firming in sales, as well as shopper traffic, in July and early August, following lackluster business in May and June. Retail prices continue to be described as steady--including apparel prices, which had previously been expected to drift down with the retreat in cotton prices earlier this year. Stores in New York City have performed on par or modestly better than those in the rest of the region. Inventories are generally said to be at or slightly above desired levels."
+   },
+   {
+    "id": "P6",
+    "source": "Federal Reserve Beige Book, Jul 18, 2012",
+    "date": "Jul 18, 2012",
+    "district": "New York Fed District",
+    "kind": "Regional / macro context",
+    "section": "",
+    "url": "https://www.federalreserve.gov/monetarypolicy/beigebook/beigebook201207.htm",
+    "chunk_id": "BB-2012-07-18::New_York::s1",
+    "queries": [
+     "fed_grocery",
+     "fed_snacks",
+     "fuel"
+    ],
+    "text": "Consumer Spending Retailers report that sales activity has been somewhat softer since the last report. One major retail chain indicates that sales were down noticeably from a year earlier, with home goods sales especially weak. Another major chain reports that sales slowed in June and were running somewhat below plan but still up marginally from a year earlier; however, some improvement was noted during the first few days of July. Retail contacts in upstate New York report that sales were mixed in May but picked up in June, again buoyed by Canadian shoppers. Retail prices continue to be described as steady. Inventories are generally said to be at or slightly above desired levels."
+   }
+  ],
+  "ms": 5887,
+  "candidates": 52,
+  "filter": {
+   "start": "2012-07-06",
+   "end": "2012-07-27",
+   "districts": [
+    "National",
+    "New York",
+    "Philadelphia",
+    "Richmond"
+   ]
+  }
+ },
+ "rules": "You support a Walmart analyst who reviews store-weeks flagged by the ML model. The ML model defines the exception: its forecast, the store's threshold and the flagged departments are given and are NOT questioned. Never say the flag is wrong, that the forecast is the problem, or that no action is needed. Your only job: find evidence that supports or explains the flagged drops, and say plainly where none was found. Look at: Walmart overall that week (walmart_week, walmart_quarter), the same department at other stores and in the same region, this store's other departments (this_store), outside factors (holiday, fuel, temperature, unemployment), and the report passages. A drop shared by many stores or the region points to a wider cause (category, economy, weather, calendar); a drop only at this store points to something local (stock, staffing, execution, local competition). The ML model's own notes (ml_notes) may be mentioned as the ML model's notes. Write short, plain sentences for a store manager: no jargon, no ids or field names in the text (name the department and the report), dates like 'Aug 31, 2012'. Use ONLY the facts in the JSON. Copy every number exactly as written; do not calculate, round or convert. Quote a passage only by copying its words exactly inside quotation marks. Rules you must follow: Do not claim markdown causality. Do not treat modeled shortfalls as verified revenue losses. Do not infer department-level markdown activity from store-level fields. Do not equate anomaly scores with probabilities. Distinguish actual observations, derived fields and model estimates. Do not fabricate historical comparisons or retrieved documents. No verified anomaly ground-truth labels. Never say a cause is verified, confirmed or proven: these are possible reasons. Say 'below the ML forecast', never 'lost sales' or 'lost revenue'. Markdowns are recorded for the whole store; never say they caused or explain a department's drop. Reports describe Walmart or a Fed district as a whole, not this store. evidence_found: 'Strong' if the sales data or a report points at these departments or their category in this period; 'Some' if only general evidence (Walmart overall, the economy, weather, a holiday); 'Little' if nothing beyond the ML numbers. Give 2 to 6 findings. Each finding has a scope: 'walmart' (all stores that week or the quarter), 'department' (the same department at other stores), 'region', 'store' (this store's other departments), 'outside' (holiday, fuel, weather, unemployment), 'report' (a Walmart or Fed report; must cite a passage id like P1) or 'ml_note' (the ML model's own notes). Each finding lists the ids it uses (evidence ids like 'dept_92', 'walmart_week', or passage ids like 'P2'). Under departments, cover the departments with the largest gaps (at least the first one listed). next_steps are checks the store or analyst can make on the store side (stock and deliveries, staffing, pricing and displays, local events or competitors, data entry); never question, or ask anyone to review, the ML forecast, notes or signals. Use only ids that appear in the JSON (evidence ids, 'case', passage ids); an ml_note finding cites the department ids it is about (e.g. 'dept_92'). Reply with JSON only: {\"evidence_found\": \"Strong|Some|Little\", \"summary\": \"2-3 sentences\", \"findings\": [{\"title\": \"max 6 words\", \"scope\": \"...\", \"text\": \"1-2 sentences\", \"evidence\": [\"id\", ...]}], \"departments\": [{\"department\": \"Dept 92 Dry Grocery\", \"what_supports_it\": \"1-2 sentences\"}], \"not_found\": \"one sentence: what was looked for and not found\", \"next_steps\": [\"short action for the analyst\", ...], \"data_needed\": [\"what data would confirm a cause\"]}",
+ "top_depts": [
+  95,
+  92,
+  3
+ ]
+}

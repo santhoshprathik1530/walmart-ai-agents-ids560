@@ -1,0 +1,26 @@
+{"evidence_found": "Strong",
+ "summary": "Store 13 was below the ML forecast in 53 of 70 departments the week ending Sep 14, 2012, the chain's weakest test week, when 36 of 45 stores were below. Stationery, Sporting Goods and Boyswear fell at most stores too, while Electronics and Snacks & Beverages fell here but not at the other Rocky Mountain stores. The Kansas City Fed reported that consumer spending \"slowed modestly\", with contacts citing rising gasoline prices.",
+ "findings": [
+  {"title": "Chain-wide shortfall that week", "scope": "walmart", "text": "All 45 stores together were $44,169,616 against a forecast of $46,628,419 (-5.3%), and 36 of 45 stores were below the forecast. It was the weakest of the 15 test weeks.", "evidence": ["walmart_week"]},
+  {"title": "Seasonal departments fell everywhere", "scope": "department", "text": "Stationery was below the ML forecast at 43 of 44 other stores and Sporting Goods at 38 of 44, so these drops were widely shared.", "evidence": ["dept_3", "dept_9"]},
+  {"title": "Kansas City Fed: spending slowed", "scope": "report", "text": "The Kansas City Fed's Oct 10, 2012 Beige Book, which covers this week, said \"Consumer spending slowed modestly\" and that contacts \"cited political uncertainty and rising gasoline prices as key reasons for the slowdown.\" It describes the district as a whole, not this store.", "evidence": ["P4"]},
+  {"title": "Fuel was a little higher", "scope": "outside", "text": "Local fuel was $3.75/gal against $3.60 in the 4 weeks before, and there was no holiday that week.", "evidence": ["outside"]},
+  {"title": "Some drops are local", "scope": "store", "text": "Electronics (-11.8%) and Snacks & Beverages (-11.5%) were below the ML forecast here while 0 of 2 other Rocky Mountain stores were below in either department.", "evidence": ["dept_72", "dept_95"]},
+  {"title": "Back-to-school lift came early", "scope": "report", "text": "Walmart's Q3 call said \"Back to school activities drove sales early in the quarter\", so by mid-September that lift may have been fading. This is about Walmart U.S. as a whole.", "evidence": ["P3"]}
+ ],
+ "departments": [
+  {"department": "Dept 3 Stationery", "what_supports_it": "Store 13 was $37,320 below the ML forecast (-50.0%); 43 of 44 other stores and 2 of 2 other Rocky Mountain stores were also below, so the drop is widely shared."},
+  {"department": "Dept 95 DSD Grocery, Snacks & Beverages", "what_supports_it": "Store 13 was $18,243 below the ML forecast (-11.5%). 37 of 44 other stores were also below, but 0 of 2 other Rocky Mountain stores were, so the region does not share it."},
+  {"department": "Dept 9 Sporting Goods", "what_supports_it": "Store 13 was $12,280 below the ML forecast (-29.0%); 38 of 44 other stores and 2 of 2 Rocky Mountain stores were also below."},
+  {"department": "Dept 24 Boyswear", "what_supports_it": "Store 13 was $9,509 below the ML forecast (-54.7%), the lowest of 37 stores; 28 of 36 other stores were also below."},
+  {"department": "Dept 72 Electronics", "what_supports_it": "Store 13 was $8,015 below the ML forecast (-11.8%) while all stores together were -0.1% and 0 of 2 Rocky Mountain stores were below, which points to something local."}
+ ],
+ "not_found": "No report or data point names Store 13, its stock, staffing or local events, and nothing explains why Electronics and Snacks & Beverages fell here but not at the nearby stores.",
+ "next_steps": [
+  "Check Electronics and Snacks & Beverages for out-of-stocks, late deliveries or display changes in the week ending Sep 14, 2012.",
+  "Compare Stationery, Sporting Goods and Boyswear stock on hand with what sold that week.",
+  "Ask the store about local events or competitor openings that week.",
+  "Check that the week's department sales were entered correctly at Store 13."
+ ],
+ "data_needed": ["Stock and delivery records for Electronics and Snacks & Beverages that week.", "Staffing schedules for the week ending Sep 14, 2012.", "Local competitor activity near Store 13."]
+}

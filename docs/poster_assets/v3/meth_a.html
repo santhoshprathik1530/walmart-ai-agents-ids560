@@ -1,0 +1,421 @@
+<!doctype html><html><head><meta charset=utf-8><style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=block');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;color:#111;background:#fff}
+.sec{background:#fff;padding:0 0 14px}
+.hdr{background:#23377a;color:#fff;font-weight:700;font-size:40px;letter-spacing:.5px;text-align:center;padding:6px 0 7px}
+.lead{font-weight:700;font-size:15px;line-height:1.3;margin:7px 4px 7px}
+.row{display:grid;grid-template-columns:140px 1fr;gap:10px;align-items:center;border:2px solid;border-radius:10px;padding:6px 10px;margin:0 0 6px}
+.rt{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.rt b{font-size:16.5px;line-height:1.15;font-weight:700}
+.rt .tag{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{text-align:left;font-weight:700;font-size:12.5px;border-bottom:2px solid #222;padding:2px 6px}
+td{padding:1.5px 6px;font-weight:600}
+td.n,th.n{text-align:right}
+tr.pick td{background:#bcd7ee;font-weight:800}
+.note{font-size:11.5px;line-height:1.28;margin-top:4px;color:#222}
+.note b{font-weight:800}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.chip{border:1.5px solid #333;border-radius:7px;background:#fff;text-align:center;padding:2px 6px}
+.chip b{display:block;font-size:13.5px;font-weight:700}
+.chip span{font-size:11px;color:#333}
+.chip.pick{background:#d4f0d0;border-color:#4a9a55}
+.flow{display:flex;align-items:stretch;gap:0}
+.box{border:1.5px solid;border-radius:8px;background:#fff;padding:5px 7px;text-align:center;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.box b{font-size:13px;line-height:1.15;font-weight:700}
+.box span{font-size:10.5px;line-height:1.2;color:#333}
+.arr{display:flex;align-items:center;justify-content:center;width:18px;color:#555;font-size:16px;font-weight:700}
+.varr{text-align:center;color:#555;font-size:16px;line-height:16px;font-weight:700}
+.badge{font-size:9px;font-weight:800;letter-spacing:.5px;border-radius:4px;padding:1px 5px;color:#fff;display:inline-block;margin-top:2px}
+.llm{background:#e0a100} .code{background:#1f5fbf} .ml{background:#25854a} .ppl{background:#6b7280}
+.lane{border:2px solid;border-radius:10px;padding:7px 8px 8px;margin-bottom:6px}
+.lt{font-size:12.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;margin-bottom:5px;display:flex;align-items:center;gap:6px}
+.sub{font-size:17px;font-weight:700;color:#23377a;margin:10px 2px 6px;display:flex;align-items:center;gap:8px}
+.sub:after{content:"";flex:1;height:2px;background:#23377a;opacity:.35}
+.legend{display:flex;gap:12px;font-size:11px;color:#333;margin:0 2px 6px;flex-wrap:wrap;align-items:center}
+</style></head><body><div class=sec style='width:820px'><div class=hdr>METHODOLOGY AND FRAMEWORK</div><div id=c><div class=sub>System architecture: from a sales drop to checked evidence</div><div class=legend><b style='color:#111'>Who does each step:</b><span><span class='badge ml'>ML MODEL</span></span><span><span class='badge code'>CODE</span></span><span><span class='badge llm'>LLM</span></span><span><span class='badge ppl'>PEOPLE</span></span></div><div style='display:flex;gap:10px'><div style='flex:1'><div class=box style='border-color:#d5dbe4;'>
+<svg
+  class="lucide lucide-database"
+  xmlns="http://www.w3.org/2000/svg"
+  width="26"
+  height="26"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#4b5563"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <ellipse cx="12" cy="5" rx="9" ry="3" />
+  <path d="M3 5V19A9 3 0 0 0 21 19V5" />
+  <path d="M3 12A9 3 0 0 0 21 12" />
+</svg>
+<b>Walmart sales data</b><span>421,570 rows · 45 stores · 81 depts</span></div></div><div style='flex:1'><div class=box style='border-color:#d5dbe4;'>
+<svg
+  class="lucide lucide-newspaper"
+  xmlns="http://www.w3.org/2000/svg"
+  width="26"
+  height="26"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#4b5563"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
+  <path d="M18 14h-8" />
+  <path d="M15 18h-5" />
+  <path d="M10 6h8v4h-8V6Z" />
+</svg>
+<b>68 public reports</b><span>Walmart releases, calls, 10-K · Fed Beige Book · NRF · EIA</span></div></div></div><div style='display:flex'><div class=varr style='flex:1'>↓</div><div class=varr style='flex:1'>↓</div></div><div style='display:flex;gap:10px'><div style='flex:1'><div class=lane style='background:#e8f1fc;border-color:#b7d0f2;'><div class=lt style='color:#1f5fbf'>
+<svg
+  class="lucide lucide-trending-down"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#1f5fbf"
+  stroke-width="2.2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <polyline points="22 17 13.5 8.5 8.5 13.5 2 7" />
+  <polyline points="16 17 22 17 22 11" />
+</svg>
+Find the exceptions</div><div style='display:flex;flex-direction:column;gap:3px'><div class=box style='border-color:#b7d0f2;'>
+<svg
+  class="lucide lucide-table"
+  xmlns="http://www.w3.org/2000/svg"
+  width="26"
+  height="26"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#1f5fbf"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 3v18" />
+  <rect width="18" height="18" x="3" y="3" rx="2" />
+  <path d="M3 9h18" />
+  <path d="M3 15h18" />
+</svg>
+<b>Feature engineering</b><span>lags, moving averages, holidays</span><span class='badge code'>CODE</span></div><div class=varr>↓</div><div class=box style='border-color:#b7d0f2;'>
+<svg
+  class="lucide lucide-brain-circuit"
+  xmlns="http://www.w3.org/2000/svg"
+  width="26"
+  height="26"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#1f5fbf"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" />
+  <path d="M9 13a4.5 4.5 0 0 0 3-4" />
+  <path d="M6.003 5.125A3 3 0 0 0 6.401 6.5" />
+  <path d="M3.477 10.896a4 4 0 0 1 .585-.396" />
+  <path d="M6 18a4 4 0 0 1-1.967-.516" />
+  <path d="M12 13h4" />
+  <path d="M12 18h6a2 2 0 0 1 2 2v1" />
+  <path d="M12 8h8" />
+  <path d="M16 8V5a2 2 0 0 1 2-2" />
+  <circle cx="16" cy="13" r=".5" />
+  <circle cx="18" cy="3" r=".5" />
+  <circle cx="20" cy="21" r=".5" />
+  <circle cx="20" cy="8" r=".5" />
+</svg>
+<b>Extra Trees forecast</b><span>expected sales per dept-week</span><span class='badge ml'>ML MODEL</span></div><div class=varr>↓</div><div class=box style='border-color:#b7d0f2;'>
+<svg
+  class="lucide lucide-triangle-alert"
+  xmlns="http://www.w3.org/2000/svg"
+  width="26"
+  height="26"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#1f5fbf"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" />
+</svg>
+<b>Global MAD flag</b><span>≥ $3,072 below forecast</span><span class='badge ml'>ML MODEL</span></div><div class=varr>↓</div><div class=box style='border-color:#b7d0f2;'>
+<svg
+  class="lucide lucide-list-ordered"
+  xmlns="http://www.w3.org/2000/svg"
+  width="26"
+  height="26"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#1f5fbf"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10 12h11" />
+  <path d="M10 18h11" />
+  <path d="M10 6h11" />
+  <path d="M4 10h2" />
+  <path d="M4 6h1v4" />
+  <path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1" />
+</svg>
+<b>Rank store-weeks</b><span>127 cases, biggest $ gap first</span><span class='badge code'>CODE</span></div></div></div></div><div style='flex:1'><div class=lane style='background:#fff5da;border-color:#efd38a;'><div class=lt style='color:#b07800'>
+<svg
+  class="lucide lucide-layers"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#b07800"
+  stroke-width="2.2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" />
+  <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" />
+  <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" />
+</svg>
+Build the knowledge base</div><div style='display:flex;flex-direction:column;gap:3px'><div class=box style='border-color:#efd38a;'>
+<svg
+  class="lucide lucide-file-text"
+  xmlns="http://www.w3.org/2000/svg"
+  width="26"
+  height="26"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#b07800"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</svg>
+<b>Section-aware chunks</b><span>split reports by heading</span><span class='badge code'>CODE</span></div><div class=varr>↓</div><div class=box style='border-color:#efd38a;'>
+<svg
+  class="lucide lucide-sparkles"
+  xmlns="http://www.w3.org/2000/svg"
+  width="26"
+  height="26"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#b07800"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+  <path d="M20 3v4" />
+  <path d="M22 5h-4" />
+  <path d="M4 17v2" />
+  <path d="M5 18H3" />
+</svg>
+<b>Embeddings</b><span>MiniLM model</span><span class='badge ml'>ML MODEL</span></div><div class=varr>↓</div><div class=box style='border-color:#efd38a;'>
+<svg
+  class="lucide lucide-database"
+  xmlns="http://www.w3.org/2000/svg"
+  width="26"
+  height="26"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#b07800"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <ellipse cx="12" cy="5" rx="9" ry="3" />
+  <path d="M3 5V19A9 3 0 0 0 21 19V5" />
+  <path d="M3 12A9 3 0 0 0 21 12" />
+</svg>
+<b>Vector + keyword index</b><span>ChromaDB + BM25</span><span class='badge code'>CODE</span></div><div class=varr>↓</div><div class=box style='border-color:#efd38a;'>
+<svg
+  class="lucide lucide-filter"
+  xmlns="http://www.w3.org/2000/svg"
+  width="26"
+  height="26"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#b07800"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+</svg>
+<b>Date + region filter</b><span>same quarter, same Fed district</span><span class='badge code'>CODE</span></div></div></div></div></div><div style='display:flex'><div class=varr style='flex:1'>↓ flagged store-week</div><div class=varr style='flex:1'>↓ report passages</div></div><div class=lane style='background:#f1ebfb;border-color:#cfbdf0;'><div class=lt style='color:#6a47c4'>
+<svg
+  class="lucide lucide-bot"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#6a47c4"
+  stroke-width="2.2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 8V4H8" />
+  <rect width="16" height="12" x="4" y="8" rx="2" />
+  <path d="M2 14h2" />
+  <path d="M20 14h2" />
+  <path d="M15 13v2" />
+  <path d="M9 13v2" />
+</svg>
+AI investigation agent (one run per flagged store-week)</div><div class=flow><div class=box style='border-color:#cfbdf0;'>
+<svg
+  class="lucide lucide-split"
+  xmlns="http://www.w3.org/2000/svg"
+  width="26"
+  height="26"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#6a47c4"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M16 3h5v5" />
+  <path d="M8 3H3v5" />
+  <path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3" />
+  <path d="m15 9 6-6" />
+</svg>
+<b>Orchestrator</b><span>picks checks, writes searches</span><span class='badge llm'>LLM</span></div><div class=arr>→</div><div style='flex:1.15;display:flex;flex-direction:column;gap:4px'><div class=box style='border-color:#cfbdf0;'>
+<svg
+  class="lucide lucide-calculator"
+  xmlns="http://www.w3.org/2000/svg"
+  width="26"
+  height="26"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#6a47c4"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="16" height="20" x="4" y="2" rx="2" />
+  <line x1="8" x2="16" y1="6" y2="6" />
+  <line x1="16" x2="16" y1="14" y2="18" />
+  <path d="M16 10h.01" />
+  <path d="M12 10h.01" />
+  <path d="M8 10h.01" />
+  <path d="M12 14h.01" />
+  <path d="M8 14h.01" />
+  <path d="M12 18h.01" />
+  <path d="M8 18h.01" />
+</svg>
+<b>Evidence</b><span>compares with other stores, region, depts</span><span class='badge code'>CODE</span></div><div class=box style='border-color:#cfbdf0;'>
+<svg
+  class="lucide lucide-search"
+  xmlns="http://www.w3.org/2000/svg"
+  width="26"
+  height="26"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#6a47c4"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg>
+<b>RAG search</b><span>hybrid search over the reports</span><span class='badge code'>CODE</span></div></div><div class=arr>→</div><div class=box style='border-color:#cfbdf0;'>
+<svg
+  class="lucide lucide-message-square-text"
+  xmlns="http://www.w3.org/2000/svg"
+  width="26"
+  height="26"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#6a47c4"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+  <path d="M13 8H7" />
+  <path d="M17 12H7" />
+</svg>
+<b>Reasoning</b><span>writes possible factors from evidence only</span><span class='badge llm'>LLM</span></div><div class=arr>→</div><div class=box style='border-color:#cfbdf0;'>
+<svg
+  class="lucide lucide-shield-check"
+  xmlns="http://www.w3.org/2000/svg"
+  width="26"
+  height="26"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#6a47c4"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" />
+</svg>
+<b>7 checks</b><span>numbers, dates, sources</span><span class='badge code'>CODE</span></div></div></div><div class=varr>↓</div><div class=lane style='background:#e8f5eb;border-color:#b3dcbc;'><div class=lt style='color:#25854a'>
+<svg
+  class="lucide lucide-layout-dashboard"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#25854a"
+  stroke-width="2.2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="7" height="9" x="3" y="3" rx="1" />
+  <rect width="7" height="5" x="14" y="3" rx="1" />
+  <rect width="7" height="9" x="14" y="12" rx="1" />
+  <rect width="7" height="5" x="3" y="16" rx="1" />
+</svg>
+Deliver</div><div class=flow><div class=box style='border-color:#b3dcbc;'>
+<svg
+  class="lucide lucide-layout-dashboard"
+  xmlns="http://www.w3.org/2000/svg"
+  width="26"
+  height="26"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#25854a"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="7" height="9" x="3" y="3" rx="1" />
+  <rect width="7" height="5" x="14" y="3" rx="1" />
+  <rect width="7" height="9" x="14" y="12" rx="1" />
+  <rect width="7" height="5" x="3" y="16" rx="1" />
+</svg>
+<b>Streamlit dashboard</b><span>ranked list · answer · sources · chat</span><span class='badge code'>CODE</span></div><div class=arr>→</div><div class=box style='border-color:#b3dcbc;'>
+<svg
+  class="lucide lucide-user-check"
+  xmlns="http://www.w3.org/2000/svg"
+  width="26"
+  height="26"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#25854a"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+  <circle cx="9" cy="7" r="4" />
+  <polyline points="16 11 18 13 22 9" />
+</svg>
+<b>Store analyst decides</b><span>confirms or dismisses each case</span><span class='badge ppl'>PEOPLE</span></div></div></div><div class=sub>Example: one flagged store-week</div><div class=flow style='gap:0'><div class=box style='border-color:#b7d0f2;'><b>Store 27 · Sep 14 2012</b><span>$240K below forecast · rank 1</span></div><div class=arr>→</div><div class=box style='border-color:#efd38a;'><b>6 report passages</b><span>NY Fed Beige Book, Walmart Q3</span></div><div class=arr>→</div><div class=box style='border-color:#cfbdf0;'><b>Broad drop</b><span>Electronics looks local</span></div><div class=arr>→</div><div class=box style='border-color:#b3dcbc;'><b>7 / 7 checks</b><span>evidence: Strong</span></div></div></div></div><script>document.fonts.ready.then(()=>{const c=document.getElementById('c');let z=1;for(let i=0;i<8;i++){c.style.zoom=z;c.style.width=(820/z)+'px';const h=c.getBoundingClientRect().height;z=Math.min(1.35,z*(1335)/h);}c.style.zoom=z;c.style.width=(820/z)+'px';document.title='z='+z.toFixed(3);});</script></body></html>

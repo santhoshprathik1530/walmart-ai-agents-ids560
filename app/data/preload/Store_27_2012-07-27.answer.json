@@ -1,0 +1,24 @@
+{"evidence_found": "Some",
+ "summary": "Store 27 was below the ML forecast in 61 of 68 departments the week ending Jul 27, 2012, a week when 43 of 45 stores were below. The 3 other New York stores fell in most of the same departments, including Snacks & Beverages, Hardware and Frozen Food. The New York Fed reported softer sales in the region in June, with \"home goods sales especially weak\", but no report points at this store.",
+ "findings": [
+  {"title": "Almost every store was below", "scope": "walmart", "text": "All 45 stores together were $44,084,063 against a forecast of $46,419,912 (-5.0%), and 43 of 45 stores were below the forecast. It was the second-weakest of the 15 test weeks.", "evidence": ["walmart_week"]},
+  {"title": "New York stores fell too", "scope": "region", "text": "All 3 other New York stores were also below the ML forecast in Snacks & Beverages, Hardware, Frozen Food, Cosmetics, Dry Grocery and Lawn & Garden.", "evidence": ["dept_95", "dept_11", "dept_91", "dept_46", "dept_92", "dept_16"]},
+  {"title": "New York Fed: softer summer", "scope": "report", "text": "The New York Fed's Jul 18, 2012 Beige Book, published before this week, said one major chain's sales were down from a year earlier, \"with home goods sales especially weak.\" It describes the district as a whole, not this store.", "evidence": ["P6"]},
+  {"title": "Walmart: July was strong overall", "scope": "report", "text": "Walmart's Q2 release called July \"one of our strongest months\" for Walmart U.S., so this week's drop is not visible in the company-wide results.", "evidence": ["P3"]},
+  {"title": "Store fell further than the chain", "scope": "store", "text": "Store 27 as a whole was $1,625,040 against $1,789,837 forecast (-9.2%), compared with -5.0% for all stores together.", "evidence": ["this_store", "walmart_week"]}
+ ],
+ "departments": [
+  {"department": "Dept 95 DSD Grocery, Snacks & Beverages", "what_supports_it": "Store 27 was $15,059 below the ML forecast (-11.5%), the lowest of 45 stores; 39 of 44 other stores and 3 of 3 other New York stores were also below."},
+  {"department": "Dept 11 Hardware", "what_supports_it": "Store 27 was $12,499 below the ML forecast (-45.3%); 31 of 44 other stores and all 3 New York stores were also below, two of them by more than 40%."},
+  {"department": "Dept 91 Frozen Food", "what_supports_it": "Store 27 was $8,415 below the ML forecast (-14.0%), number 2 from the bottom of 45; 37 of 44 other stores and 3 of 3 New York stores were also below."},
+  {"department": "Dept 93 Meat", "what_supports_it": "Store 27 was $8,317 below the ML forecast (-13.9%); 36 of 41 other stores and 2 of 3 New York stores were also below."}
+ ],
+ "not_found": "No report or data point names Store 27, its stock, staffing or local events, and Walmart's own results describe July as strong, so nothing in the reports explains this week.",
+ "next_steps": [
+  "Compare Snacks & Beverages and Frozen Food deliveries with what sold in the week ending Jul 27, 2012.",
+  "Check Hardware stock on hand and any display resets that week.",
+  "Review staffing in the grocery departments that week.",
+  "Ask the store about local events or competitor openings near Store 27 that week."
+ ],
+ "data_needed": ["Grocery delivery and stock records for the week ending Jul 27, 2012.", "Staffing schedules for that week.", "Local competitor activity near Store 27."]
+}

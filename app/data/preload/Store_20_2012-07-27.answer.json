@@ -1,0 +1,24 @@
+{"evidence_found": "Some",
+ "summary": "Store 20 was below the ML forecast in 52 of 68 departments the week ending Jul 27, 2012, a week when 43 of 45 stores were below. Its largest drops, in Snacks & Beverages and Dry Grocery, were shared by all 4 other Central Atlantic stores. Stationery fell here and at 3 of 4 nearby stores while most stores elsewhere did not, so it looks regional.",
+ "findings": [
+  {"title": "Almost every store was below", "scope": "walmart", "text": "All 45 stores together were $44,084,063 against a forecast of $46,419,912 (-5.0%), and 43 of 45 stores were below the forecast. It was the second-weakest of the 15 test weeks.", "evidence": ["walmart_week"]},
+  {"title": "Central Atlantic grocery fell too", "scope": "region", "text": "All 4 other Central Atlantic stores were also below the ML forecast in Snacks & Beverages and Dry Grocery, and 3 of 4 in Meat and Stationery.", "evidence": ["dept_95", "dept_92", "dept_93", "dept_3"]},
+  {"title": "Walmart: July was strong", "scope": "report", "text": "Walmart's Q2 release called July \"one of our strongest months\" for Walmart U.S., so this week's drop is not visible in the company-wide results.", "evidence": ["P2"]},
+  {"title": "Walmart: meat outperformed", "scope": "report", "text": "Walmart's Q2 call said the meat department \"outperformed the overall food business by approximately 300 basis points\", so the Meat drop here runs against the company trend.", "evidence": ["P1"]},
+  {"title": "Fuel was higher", "scope": "outside", "text": "Local fuel was $3.65/gal against $3.51 in the 4 weeks before, and there was no holiday that week.", "evidence": ["outside"]}
+ ],
+ "departments": [
+  {"department": "Dept 95 DSD Grocery, Snacks & Beverages", "what_supports_it": "Store 20 was $12,793 below the ML forecast (-8.0%); 39 of 44 other stores and 4 of 4 Central Atlantic stores were also below, so the drop is widely shared."},
+  {"department": "Dept 92 Dry Grocery", "what_supports_it": "Store 20 was $8,307 below the ML forecast (-5.3%); 33 of 44 other stores and 4 of 4 Central Atlantic stores were also below."},
+  {"department": "Dept 3 Stationery", "what_supports_it": "Store 20 was $7,460 below the ML forecast (-25.7%), number 2 from the bottom of 45; 3 of 4 Central Atlantic stores were also below while all stores together were +0.7%, so this looks regional."},
+  {"department": "Dept 93 Meat", "what_supports_it": "Store 20 was $7,206 below the ML forecast (-12.7%); 36 of 41 other stores and 3 of 4 Central Atlantic stores were also below."}
+ ],
+ "not_found": "No report or data point names Store 20, its grocery deliveries or local events, and Walmart's results describe July as strong.",
+ "next_steps": [
+  "Compare Snacks & Beverages and Dry Grocery deliveries with what sold in the week ending Jul 27, 2012.",
+  "Check Stationery stock and back-to-school displays that week.",
+  "Review staffing in the grocery departments that week.",
+  "Ask the store about local events or competitor openings that week."
+ ],
+ "data_needed": ["Grocery delivery and stock records for that week.", "Back-to-school display set dates.", "Local competitor activity near Store 20."]
+}

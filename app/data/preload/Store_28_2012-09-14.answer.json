@@ -1,0 +1,24 @@
+{"evidence_found": "Strong",
+ "summary": "Store 28 was below the ML forecast in 59 of 69 departments the week ending Sep 14, 2012, the chain's weakest test week. Snacks & Beverages and Stationery fell at most stores and most West Coast stores too, and the San Francisco Fed reported that grocery spending \"was soft\". Electronics, Frozen Food and Pharmacy fell more here than at most stores.",
+ "findings": [
+  {"title": "Chain-wide shortfall that week", "scope": "walmart", "text": "All 45 stores together were $44,169,616 against a forecast of $46,628,419 (-5.3%), and 36 of 45 stores were below the forecast. It was the weakest of the 15 test weeks.", "evidence": ["walmart_week"]},
+  {"title": "West Coast stores fell too", "scope": "region", "text": "All 5 other West Coast stores were also below the ML forecast in Stationery, and 4 of 5 in Snacks & Beverages.", "evidence": ["dept_3", "dept_95"]},
+  {"title": "San Francisco Fed: grocery soft", "scope": "report", "text": "The San Francisco Fed's Oct 10, 2012 Beige Book, which covers this week, said \"At grocery stores, consumer spending was soft as shoppers continued to shift their purchasing decisions in favor of cheaper products.\" It describes the district as a whole, not this store.", "evidence": ["P2"]},
+  {"title": "Pharmacy and Frozen Food are local", "scope": "store", "text": "Pharmacy was -9.9% while all stores together were +5.1% and 1 of 5 West Coast stores was below; Frozen Food was -11.7%, number 3 from the bottom of 45.", "evidence": ["dept_38", "dept_91"]},
+  {"title": "Cooler week", "scope": "outside", "text": "Temperature was 84°F against 89°F in the 4 weeks before and local fuel was $4.13/gal against $4.07; there was no holiday.", "evidence": ["outside"]}
+ ],
+ "departments": [
+  {"department": "Dept 95 DSD Grocery, Snacks & Beverages", "what_supports_it": "Store 28 was $15,878 below the ML forecast (-16.2%), number 2 from the bottom of 45; 37 of 44 other stores and 4 of 5 West Coast stores were also below, and the San Francisco Fed described grocery spending as soft."},
+  {"department": "Dept 72 Electronics", "what_supports_it": "Store 28 was $7,778 below the ML forecast (-20.4%), number 5 from the bottom of 42, while all stores together were -0.1%; 2 of 3 West Coast stores were also below, by less."},
+  {"department": "Dept 91 Frozen Food", "what_supports_it": "Store 28 was $6,634 below the ML forecast (-11.7%), number 3 from the bottom of 45, while all stores together were -1.1%."},
+  {"department": "Dept 38 Pharmacy", "what_supports_it": "Store 28 was $4,827 below the ML forecast (-9.9%) while all stores together were +5.1% and only 1 of 5 West Coast stores was below. This points to something local."}
+ ],
+ "not_found": "No report or data point names Store 28, its pharmacy, frozen or electronics stock, or local events.",
+ "next_steps": [
+  "Check Pharmacy prescription counts, staffing and any closed hours in the week ending Sep 14, 2012.",
+  "Check Frozen Food and Electronics for out-of-stocks or equipment problems that week.",
+  "Compare Snacks & Beverages deliveries with what sold that week.",
+  "Ask the store about local events or competitor openings that week."
+ ],
+ "data_needed": ["Pharmacy prescription counts and staffing for that week.", "Frozen Food and Electronics stock and equipment records.", "Local competitor activity near Store 28."]
+}

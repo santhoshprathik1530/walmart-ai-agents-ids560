@@ -1,0 +1,25 @@
+{"evidence_found": "Strong",
+ "summary": "Store 21 was below the ML forecast in 50 of 63 departments in Labor Day week, ending Sep 7, 2012, while the chain as a whole was close to its forecast (-0.3%). Its largest drops were back-to-school departments, Stationery, Boyswear, Girlswear and Accessories, which fell at every other Texas store too, so the timing of the season is the main shared pattern. Health & Beauty Aids fell more here than at most stores.",
+ "findings": [
+  {"title": "Chain was near forecast", "scope": "walmart", "text": "All 45 stores together were $48,296,614 against a forecast of $48,462,259 (-0.3%), and 28 of 45 stores were below, while Store 21 as a whole was -15.9%.", "evidence": ["walmart_week", "this_store"]},
+  {"title": "Back-to-school fell across Texas", "scope": "region", "text": "Every other Texas store was also below the ML forecast in Stationery and Accessories (13 of 13) and in Boyswear and Girlswear (10 of 10).", "evidence": ["dept_3", "dept_31", "dept_24", "dept_33"]},
+  {"title": "Labor Day week", "scope": "outside", "text": "The week ending Sep 7, 2012 included Labor Day, a calendar change that can shift back-to-school shopping between weeks.", "evidence": ["outside"]},
+  {"title": "Back-to-school lift came early", "scope": "report", "text": "Walmart's Q3 call said \"Back to school activities drove sales early in the quarter\", which fits back-to-school departments falling after the season peaked. This is about Walmart U.S. as a whole.", "evidence": ["P1"]},
+  {"title": "Dallas Fed: apparel was strong", "scope": "report", "text": "The Dallas Fed's Aug 29, 2012 Beige Book, published before this week, said \"Particular strength was seen in sales of accessories, cosmetics and women's and children's apparel.\" It describes the district as a whole, not this store.", "evidence": ["P6"]},
+  {"title": "Health & Beauty Aids is local", "scope": "store", "text": "Health & Beauty Aids was -11.0%, number 2 from the bottom of 45, while all stores together were -0.6%.", "evidence": ["dept_2"]}
+ ],
+ "departments": [
+  {"department": "Dept 3 Stationery", "what_supports_it": "Store 21 was $26,234 below the ML forecast (-48.7%); 36 of 44 other stores and 13 of 13 Texas stores were also below, many by more than half, so the drop is widely shared."},
+  {"department": "Dept 23 Menswear", "what_supports_it": "Store 21 was $11,077 below the ML forecast (-27.6%); 31 of 40 other stores and 10 of 11 Texas stores were also below."},
+  {"department": "Dept 24 Boyswear", "what_supports_it": "Store 21 was $10,298 below the ML forecast (-55.9%); 28 of 36 other stores and 10 of 10 Texas stores were also below."},
+  {"department": "Dept 2 Health & Beauty Aids", "what_supports_it": "Store 21 was $5,519 below the ML forecast (-11.0%), number 2 from the bottom of 45, while all stores together were -0.6%, which points to something local."}
+ ],
+ "not_found": "No report or data point names Store 21, its stock or staffing, and nothing in the data says why the store as a whole fell so much further than the chain.",
+ "next_steps": [
+  "Compare Stationery, Boyswear and Girlswear stock on hand with what sold in Labor Day week.",
+  "Check Health & Beauty Aids shelves for gaps or resets that week.",
+  "Review staffing over the Labor Day weekend.",
+  "Ask the store about local events or competitor openings that week."
+ ],
+ "data_needed": ["Back-to-school stock records for the week ending Sep 7, 2012.", "Labor Day weekend staffing schedules.", "Local competitor activity near Store 21."]
+}

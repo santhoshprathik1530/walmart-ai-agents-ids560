@@ -1,0 +1,24 @@
+{"evidence_found": "Some",
+ "summary": "Store 14 was below the ML forecast in 53 of 67 departments the week ending Jul 27, 2012, a week when 43 of 45 stores were below. Its drops were mostly in grocery, and all 4 other Central Atlantic stores were also below in Dry Grocery, Snacks & Beverages, Dairy and Frozen Food. Walmart called July \"one of our strongest months\", so the reports do not show a company-wide slowdown.",
+ "findings": [
+  {"title": "Almost every store was below", "scope": "walmart", "text": "All 45 stores together were $44,084,063 against a forecast of $46,419,912 (-5.0%), and 43 of 45 stores were below the forecast. It was the second-weakest of the 15 test weeks.", "evidence": ["walmart_week"]},
+  {"title": "Central Atlantic grocery fell too", "scope": "region", "text": "All 4 other Central Atlantic stores were also below the ML forecast in Dry Grocery, Snacks & Beverages, Dairy and Frozen Food.", "evidence": ["dept_92", "dept_95", "dept_90", "dept_91"]},
+  {"title": "Walmart: July was strong", "scope": "report", "text": "Walmart's Q2 release called July \"one of our strongest months\" for Walmart U.S., so this week's drop is not visible in the company-wide results.", "evidence": ["P3"]},
+  {"title": "Walmart: meat outperformed", "scope": "report", "text": "Walmart's Q2 call said the meat department \"outperformed the overall food business by approximately 300 basis points\", so this store's Meat drop runs against the company trend.", "evidence": ["P1"]},
+  {"title": "Store fell further than most", "scope": "store", "text": "Dry Grocery was -12.3%, the lowest of 45 stores, and Dairy -8.4%, number 2 from the bottom, while all stores together were -3.2% and -2.9%.", "evidence": ["dept_92", "dept_90"]}
+ ],
+ "departments": [
+  {"department": "Dept 92 Dry Grocery", "what_supports_it": "Store 14 was $18,206 below the ML forecast (-12.3%), the lowest of 45 stores; 33 of 44 other stores and 4 of 4 Central Atlantic stores were also below, but by less."},
+  {"department": "Dept 95 DSD Grocery, Snacks & Beverages", "what_supports_it": "Store 14 was $11,123 below the ML forecast (-9.2%); 39 of 44 other stores and 4 of 4 Central Atlantic stores were also below."},
+  {"department": "Dept 93 Meat", "what_supports_it": "Store 14 was $9,594 below the ML forecast (-17.7%); 36 of 41 other stores and 3 of 4 Central Atlantic stores were also below."},
+  {"department": "Dept 90 Dairy", "what_supports_it": "Store 14 was $7,140 below the ML forecast (-8.4%), number 2 from the bottom of 45; 4 of 4 Central Atlantic stores were also below."}
+ ],
+ "not_found": "No report or data point names Store 14, its grocery deliveries or local events, and Walmart's results describe July as strong.",
+ "next_steps": [
+  "Compare Dry Grocery, Dairy and Meat deliveries with what sold in the week ending Jul 27, 2012.",
+  "Check grocery shelves for out-of-stocks that week.",
+  "Review staffing in the grocery departments that week.",
+  "Ask the store about local events or competitor openings that week."
+ ],
+ "data_needed": ["Grocery delivery and stock records for that week.", "Staffing schedules for that week.", "Local competitor activity near Store 14."]
+}

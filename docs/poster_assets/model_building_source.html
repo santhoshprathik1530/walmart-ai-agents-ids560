@@ -1,0 +1,96 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Model Building</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:786px;height:600px;background:#fff;font-family:Arial,"Helvetica Neue",sans-serif;color:#1F2937;overflow:hidden}
+:root{--navy:#1E2F6B;--blue:#0053E2;--grey:#6B7280;--line:#D9DEE5;--soft:#EEF3FC}
+.p{display:grid;grid-template-columns:1fr 296px;column-gap:16px;padding:7px 4px 8px;border-bottom:1.5px solid var(--line)}
+.p:last-child{border-bottom:none}
+h3{grid-column:1/3;font-size:18px;color:var(--navy);font-weight:800;margin-bottom:5px;display:flex;align-items:center;gap:8px}
+h3 .n{width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-size:14px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.k{font-size:12.5px;font-weight:700;color:var(--grey);text-transform:uppercase;letter-spacing:.6px;margin-bottom:3px}
+.t{font-size:14.5px;line-height:1.35}
+.g{color:var(--grey)}
+.pick{border-left:4px solid var(--blue);background:var(--soft);padding:6px 10px;border-radius:0 6px 6px 0}
+.pick .name{font-size:18px;font-weight:800;color:var(--blue);line-height:1.15}
+.pick .m{font-size:14px;line-height:1.38;margin-top:3px}
+.pick .m b{color:var(--navy)}
+.bars{display:grid;grid-template-columns:196px 1fr 44px;row-gap:3px;align-items:center;font-size:13.5px}
+.bars .bar{height:12px;background:#C7CDD6;border-radius:2px}
+.bars .on{background:var(--blue)}
+.bars .lbl.on2{font-weight:800;color:var(--blue);background:none}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums}
+.note{grid-column:1/3;font-size:13.5px;color:var(--grey);margin-top:6px;line-height:1.3}
+.note b{color:#1F2937}
+.mt{display:grid;grid-template-columns:1fr auto;font-size:13.5px;line-height:1.3;margin-top:2px;column-gap:8px}
+.mt span:nth-child(even){text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.mt .hi{color:var(--blue);font-weight:800}
+.star{color:var(--blue)}
+.rt{display:grid;grid-template-columns:272px 1fr 36px;font-size:13px;align-items:center;row-gap:2px}
+.rt .ck{font-weight:600}.rt .sel .ck{font-weight:800}
+.rt span{padding:1px 3px;white-space:nowrap}
+.rt .th{font-size:11.5px;font-weight:700;color:#6B7280;border-bottom:1.5px solid #C7CDD6;white-space:normal;line-height:1.1;padding-bottom:2px;align-self:stretch;display:flex;align-items:flex-end}
+.rt .th.ctr{justify-content:center}
+.rt .ctr{text-align:center}.rt .num{text-align:right;font-variant-numeric:tabular-nums}
+.rt .sel{background:#EEF3FC;color:#0053E2;font-weight:800}
+.rt i.hb{display:block;height:12px;border-radius:2px;background:#C7CDD6}.rt i.hb.on{background:#0053E2}
+.kg{display:grid;grid-template-columns:118px 1fr 38px;column-gap:6px;row-gap:2px;align-items:center;margin-top:4px;font-size:12.8px}
+.kt{height:11px;background:#fff;border-radius:2px;border:1px solid #D9DEE5;position:relative}
+.kb{position:absolute;left:0;top:0;bottom:0;background:#9AA5B4;border-radius:2px}.kb.on{background:#0053E2}
+.kv{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.kh{color:#0053E2;font-weight:800}
+.spd{margin-top:5px;font-size:13px;background:#fff;border:1.5px solid #0053E2;border-radius:5px;padding:3px 6px;color:#1F2937}.spd b{color:#0053E2}
+.ksc{font-size:11.5px;color:#6B7280;margin-top:3px}
+</style></head><body>
+
+<!-- 1 · FORECASTING -->
+<div class="p">
+ <h3><span class="n">1</span>Forecasting model: predict what each department should sell</h3>
+ <div>
+  <div class="k">What we tried · 10 models</div>
+  <div class="t">Moving averages (4, 8, 12 weeks), Ridge, Random Forest, Gradient Boosting, HistGradientBoosting, LightGBM, XGBoost, Extra Trees; tested on weeks they never saw.</div>
+  <div class="t g" style="margin-top:3px;font-size:13.5px">Next best: XGBoost 8.02%. Simple 8-week average: 11.72%.</div>
+ </div>
+ <div class="pick">
+  <div class="name">Chosen: Extra Trees</div>
+  <div class="m">Misses actual sales by <b>7.86%</b> (WAPE)<br><b>$1,280</b> average miss per dept-week (MAE)<br>Lowest error in all <b>3</b> validation periods</div>
+ </div>
+</div>
+
+<!-- 2 · EXCEPTION RULE -->
+<div class="p">
+ <h3><span class="n">2</span>Exception rule: decide when a drop is unusual</h3>
+ <div>
+  <div class="k">Threshold study · share of department-weeks flagged</div>
+  <div class="bars">
+   <span>Fixed 10% below forecast</span><div class="bar" style="width:100%"></div><span class="v">26.4%</span>
+   <span>Top 10% of past errors (P90)</span><div class="bar" style="width:30%"></div><span class="v">7.9%</span>
+   <span>Top 5% of past errors (P95)</span><div class="bar" style="width:15.4%"></div><span class="v">4.1%</span>
+   <span class="lbl on2">Global MAD ✓</span><div class="bar on" style="width:39%"></div><span class="v" style="color:#0053E2;font-weight:800">10.3%</span>
+   <span>MAD per store type</span><div class="bar" style="width:39.1%"></div><span class="v">10.3%</span>
+  </div>
+ </div>
+ <div class="pick">
+  <div class="name">Chosen: Global MAD</div>
+  <div class="m">Final rule: flag a department at <b>$3,072+</b> below forecast (median − 3 × MAD, 94,243 past errors) → <b>127</b> store-weeks<br>Study: <b>61% fewer</b> flags than fixed 10%<br>Store-type MAD: same top 20</div>
+ </div>
+ <div class="note">Isolation Forest was also tested. Requiring it to agree cut the top-20 gap from <b>$2.91M to $1.27M</b>, so it is a supporting signal only.</div>
+</div>
+
+<!-- 3 · RETRIEVAL -->
+<div class="p">
+ <h3><span class="n">3</span>Retrieval setup (RAG): find the report passage behind a drop</h3>
+ <div>
+  <div class="k">What we tried · 7 RAG setups</div>
+  <div class="rt">
+   <span class="th">Setup (chunking · retrieval)</span><span class="th" style="grid-column:span 2">Hit@5 (34 test questions)</span>
+   <span class="r"><b class="ck">Fixed-size</b> · BM25</span><span class="r"><i class="hb" style="width:24%"></i></span><span class="r num">21%</span><span class="r"><b class="ck">Fixed-size</b> · Dense</span><span class="r"><i class="hb" style="width:24%"></i></span><span class="r num">21%</span><span class="r"><b class="ck">Fixed-size</b> · Dense + filter</span><span class="r"><i class="hb" style="width:40%"></i></span><span class="r num">35%</span><span class="r"><b class="ck">Fixed-size</b> · Hybrid</span><span class="r"><i class="hb" style="width:40%"></i></span><span class="r num">35%</span><span class="r"><b class="ck">Section-aware</b> · Hybrid</span><span class="r"><i class="hb" style="width:77%"></i></span><span class="r num">68%</span><span class="sel"><b class="ck">Section-aware</b> · Hybrid + filter ✓</span><span class="sel"><i class="hb on" style="width:100%"></i></span><span class="sel num">88%</span><span class="r"><b class="ck">Section-aware</b> · Hybrid + filter + reranker</span><span class="r"><i class="hb" style="width:100%"></i></span><span class="r num">88%</span>
+  </div>
+  <div class="t g" style="margin-top:4px;font-size:12.5px;line-height:1.3">Hit@5 = right passage in the top 5 · Dense = vector · BM25 = keyword · Hybrid = both · Filter = report date + Fed district · Reranker = 2nd model re-sorts</div>
+ </div>
+ <div class="pick">
+  <div class="name" style="font-size:14px;line-height:1.2;white-space:nowrap">Chosen: Section-aware · Hybrid + filter</div>
+  <div class="kg"><span class="kl kh">Hit@5 (in top 5)</span><span class="kt"><i style="width:88%" class="kb on"></i></span><span class="kv kh">88%</span><span class="kl">Hit@1 (ranked 1st)</span><span class="kt"><i style="width:44%" class="kb"></i></span><span class="kv">44%</span><span class="kl">MRR@10 (rank)</span><span class="kt"><i style="width:60%" class="kb"></i></span><span class="kv">0.60</span><span class="kl">nDCG@10 (rank)</span><span class="kt"><i style="width:68%" class="kb"></i></span><span class="kv">0.68</span><span class="kl kh">Correct (Haiku)</span><span class="kt"><i style="width:88%" class="kb on"></i></span><span class="kv kh">88%</span><span class="kl kh">Correct (Sonnet)</span><span class="kt"><i style="width:87%" class="kb on"></i></span><span class="kv kh">87%</span><span class="kl">Faithful</span><span class="kt"><i style="width:100%" class="kb"></i></span><span class="kv">100%</span><span class="kl">RAGAS correct.</span><span class="kt"><i style="width:68%" class="kb"></i></span><span class="kv">0.68</span></div>
+  <div class="spd"><b>128 ms</b> per search vs 819 ms with reranker</div>
+ </div>
+ </div>
+</div>
+</body></html>

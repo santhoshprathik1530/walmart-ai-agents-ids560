@@ -1,0 +1,24 @@
+{"evidence_found": "Strong",
+ "summary": "Store 24 was below the ML forecast in 57 of 71 departments the week ending Sep 14, 2012, the chain's weakest test week, and the other New York stores fell in nearly all of the same departments. The New York Fed reported that a major retail chain's sales in the region were \"sluggish in August and especially in September\" and that mild weather dampened seasonal sales. OTC Pharmacy fell more here than at most stores.",
+ "findings": [
+  {"title": "Chain-wide shortfall that week", "scope": "walmart", "text": "All 45 stores together were $44,169,616 against a forecast of $46,628,419 (-5.3%), and 36 of 45 stores were below the forecast. It was the weakest of the 15 test weeks.", "evidence": ["walmart_week"]},
+  {"title": "New York stores fell too", "scope": "region", "text": "All 3 other New York stores were also below the ML forecast in Stationery, Snacks & Beverages, Menswear, Health & Beauty Aids and Boyswear.", "evidence": ["dept_3", "dept_95", "dept_23", "dept_2", "dept_24"]},
+  {"title": "New York Fed: September was sluggish", "scope": "report", "text": "The New York Fed's Oct 10, 2012 Beige Book, which covers this week, said a major retail chain's sales in the region were \"sluggish in August and especially in September\" and that \"unseasonably mild weather\" dampened sales of seasonal merchandise. It describes the district as a whole, not this store.", "evidence": ["P3"]},
+  {"title": "Back-to-school lift came early", "scope": "report", "text": "Walmart's Q3 call said \"Back to school activities drove sales early in the quarter\", so by mid-September that lift may have been fading. This is about Walmart U.S. as a whole.", "evidence": ["P2"]},
+  {"title": "OTC Pharmacy fell more here", "scope": "store", "text": "OTC Pharmacy was -9.6%, number 4 from the bottom of 45 stores, while all stores together were -0.4%.", "evidence": ["dept_40"]}
+ ],
+ "departments": [
+  {"department": "Dept 3 Stationery", "what_supports_it": "Store 24 was $19,608 below the ML forecast (-54.9%), number 3 from the bottom of 45; 43 of 44 other stores and 3 of 3 New York stores were also below, so the drop is widely shared."},
+  {"department": "Dept 95 DSD Grocery, Snacks & Beverages", "what_supports_it": "Store 24 was $9,317 below the ML forecast (-9.0%); 37 of 44 other stores and 3 of 3 New York stores were also below."},
+  {"department": "Dept 23 Menswear", "what_supports_it": "Store 24 was $7,281 below the ML forecast (-25.5%), number 4 from the bottom of 41; 31 of 40 other stores and 3 of 3 New York stores were also below."},
+  {"department": "Dept 2 Health & Beauty Aids", "what_supports_it": "Store 24 was $6,885 below the ML forecast (-15.8%), number 2 from the bottom of 45; 40 of 44 other stores and 3 of 3 New York stores were also below."}
+ ],
+ "not_found": "No report or data point names Store 24, its stock or staffing, so nothing in the data says why its drops were deeper than at most stores.",
+ "next_steps": [
+  "Compare Stationery and Boyswear stock on hand with what sold in the week ending Sep 14, 2012.",
+  "Check OTC Pharmacy for out-of-stocks or shelf resets that week.",
+  "Review staffing in the departments with the largest gaps that week.",
+  "Ask the store about local events or competitor openings that week."
+ ],
+ "data_needed": ["Stock records for Stationery, Boyswear and OTC Pharmacy that week.", "Staffing schedules for that week.", "Local competitor activity near Store 24."]
+}

@@ -1,0 +1,24 @@
+{"evidence_found": "Strong",
+ "summary": "Store 18 was below the ML forecast in 55 of 67 departments the week ending Jul 27, 2012, a week when 43 of 45 stores were below. Hardware and Snacks & Beverages fell at all 5 other New England stores too, but Pharmacy fell far more here (-24.7%) than at most stores. Walmart said generic drug conversions held back prescription sales that quarter, which may be part of the Pharmacy picture.",
+ "findings": [
+  {"title": "Almost every store was below", "scope": "walmart", "text": "All 45 stores together were $44,084,063 against a forecast of $46,419,912 (-5.0%), and 43 of 45 stores were below the forecast. It was the second-weakest of the 15 test weeks.", "evidence": ["walmart_week"]},
+  {"title": "New England stores fell too", "scope": "region", "text": "All 5 other New England stores were also below the ML forecast in Hardware and Snacks & Beverages, and 4 of 5 in Menswear, Health & Beauty Aids and Dry Grocery.", "evidence": ["dept_11", "dept_95", "dept_23", "dept_2", "dept_92"]},
+  {"title": "Walmart: generic drug conversions", "scope": "report", "text": "Walmart's Q2 call said its \"prescription business experienced an increase in brand-to-generic conversion\" and that \"this has had an impact on top line sales\". This is about Walmart U.S. as a whole.", "evidence": ["P2"]},
+  {"title": "Pharmacy drop is mostly local", "scope": "store", "text": "Pharmacy was $15,716 below the ML forecast (-24.7%), number 2 from the bottom of 45, while all stores together were -1.6%.", "evidence": ["dept_38"]},
+  {"title": "Fuel was higher", "scope": "outside", "text": "Local fuel was $3.70/gal against $3.57 in the 4 weeks before, and there was no holiday that week.", "evidence": ["outside"]}
+ ],
+ "departments": [
+  {"department": "Dept 11 Hardware", "what_supports_it": "Store 18 was $19,266 below the ML forecast (-61.6%), number 2 from the bottom of 45; 31 of 44 other stores and 5 of 5 New England stores were also below, so part of the drop is shared, though it was deeper here."},
+  {"department": "Dept 38 Pharmacy", "what_supports_it": "Store 18 was $15,716 below the ML forecast (-24.7%) while all stores together were -1.6%. Walmart noted generic conversions weighed on prescription sales, but the drop here is much larger than elsewhere."},
+  {"department": "Dept 23 Menswear", "what_supports_it": "Store 18 was $8,317 below the ML forecast (-20.6%), number 2 from the bottom of 41; 4 of 5 New England stores were also below."},
+  {"department": "Dept 58 Wireless Services", "what_supports_it": "Store 18 was $7,406 below the ML forecast (-69.3%); 2 of 3 New England stores were also below, two of them by more than half."}
+ ],
+ "not_found": "No report or data point names Store 18, its pharmacy or hardware stock, or local events, so nothing in the data says why Pharmacy fell so much more here.",
+ "next_steps": [
+  "Check Pharmacy prescription counts, staffing and any closed hours in the week ending Jul 27, 2012.",
+  "Compare Hardware stock on hand and deliveries with what sold that week.",
+  "Ask the store about local events or competitor pharmacy openings that week.",
+  "Check that the week's department sales were entered correctly at Store 18."
+ ],
+ "data_needed": ["Pharmacy prescription counts and staffing for that week.", "Hardware stock and delivery records.", "Local competitor activity near Store 18."]
+}

@@ -1,0 +1,24 @@
+{"evidence_found": "Some",
+ "summary": "Store 10 was below the ML forecast in 55 of 68 departments the week ending Aug 31, 2012, while the chain was -2.6%. Most of its largest drops were not shared: Stationery, Electronics, Health & Beauty Aids and Household Chemicals were near or above forecast at most stores, so this week looks mostly local. Infant Consumables and Dry Grocery are the exception, falling at all 5 other West Coast stores too.",
+ "findings": [
+  {"title": "Chain was only slightly below", "scope": "walmart", "text": "All 45 stores together were $47,131,887 against a forecast of $48,409,634 (-2.6%), while Store 10 as a whole was -8.7%.", "evidence": ["walmart_week", "this_store"]},
+  {"title": "Largest drops are local", "scope": "store", "text": "Stationery (-39.0%), Electronics (-14.3%) and Health & Beauty Aids (-13.0%) fell here while all stores together were +2.8%, +1.9% and -0.8% in those departments.", "evidence": ["dept_3", "dept_72", "dept_2"]},
+  {"title": "West Coast grocery fell too", "scope": "region", "text": "All 5 other West Coast stores were also below the ML forecast in Infant Consumables and Dry Grocery.", "evidence": ["dept_79", "dept_92"]},
+  {"title": "San Francisco Fed: grocery soft", "scope": "report", "text": "The San Francisco Fed's Oct 10, 2012 Beige Book said \"At grocery stores, consumer spending was soft as shoppers continued to shift their purchasing decisions in favor of cheaper products.\" It describes the district as a whole, not this store.", "evidence": ["P4"]},
+  {"title": "Weather and fuel were steady", "scope": "outside", "text": "There was no holiday, temperature was 87°F as in the 4 weeks before, and local fuel was $3.89/gal against $3.91.", "evidence": ["outside"]}
+ ],
+ "departments": [
+  {"department": "Dept 3 Stationery", "what_supports_it": "Store 10 was $17,434 below the ML forecast (-39.0%) while only 14 of 44 other stores were below and all stores together were +2.8%, so this drop is local to the store."},
+  {"department": "Dept 72 Electronics", "what_supports_it": "Store 10 was $16,085 below the ML forecast (-14.3%), number 5 from the bottom of 42, while all stores together were +1.9% and 1 of 3 West Coast stores was below."},
+  {"department": "Dept 2 Health & Beauty Aids", "what_supports_it": "Store 10 was $14,292 below the ML forecast (-13.0%), the lowest of 45 stores, while all stores together were -0.8%."},
+  {"department": "Dept 79 Infant Consumables", "what_supports_it": "Store 10 was $11,559 below the ML forecast (-27.1%), the lowest of 45 stores; 37 of 44 other stores and 5 of 5 West Coast stores were also below, so part of this drop is shared."}
+ ],
+ "not_found": "No report or data point names Store 10, its stock, staffing or local events, and no report explains why Stationery, Electronics and Health & Beauty Aids fell here while most stores did not.",
+ "next_steps": [
+  "Check Stationery, Electronics and Health & Beauty Aids for out-of-stocks, missing items or display changes in the week ending Aug 31, 2012.",
+  "Compare Infant Consumables deliveries with what sold that week.",
+  "Review staffing and any closed areas of the store that week.",
+  "Ask the store about local events or competitor openings that week."
+ ],
+ "data_needed": ["Stock and delivery records for Stationery, Electronics and Health & Beauty Aids that week.", "Staffing schedules for that week.", "Local competitor activity near Store 10."]
+}

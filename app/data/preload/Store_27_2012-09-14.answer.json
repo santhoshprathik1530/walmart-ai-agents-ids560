@@ -1,0 +1,26 @@
+{"evidence_found": "Strong",
+ "summary": "Store 27 was below the ML forecast in 60 of 69 departments the week ending Sep 14, 2012, and most stores in the chain and the 3 other New York stores fell in most of the same departments. The New York Fed reported that a major retail chain's sales in the region were \"sluggish in August and especially in September\". Electronics is the exception: it fell here while the other New York stores did not.",
+ "findings": [
+  {"title": "Chain-wide shortfall that week", "scope": "walmart", "text": "All 45 stores together were $44,169,616 against a forecast of $46,628,419 (-5.3%), and 36 of 45 stores were below the forecast. It was the weakest of the 15 test weeks.", "evidence": ["walmart_week"]},
+  {"title": "New York stores fell too", "scope": "region", "text": "The 3 other New York stores were also below the ML forecast in Stationery, Lawn & Garden, Cosmetics, Liquor and Boyswear, so much of this drop was shared across the region.", "evidence": ["dept_3", "dept_16", "dept_46", "dept_96", "dept_24"]},
+  {"title": "New York Fed: September was sluggish", "scope": "report", "text": "The New York Fed's Oct 10, 2012 Beige Book, which covers this week, said a major retail chain's sales in the region were \"sluggish in August and especially in September\" and that \"unseasonably mild weather\" dampened sales of seasonal merchandise. It describes the district as a whole, not this store.", "evidence": ["P5"]},
+  {"title": "Back-to-school lift came early", "scope": "report", "text": "Walmart's Q3 call said \"Back to school activities drove sales early in the quarter\", so by mid-September that seasonal lift may have been fading. This is about Walmart U.S. as a whole.", "evidence": ["P2"]},
+  {"title": "Electronics drop is local", "scope": "store", "text": "Electronics was $15,397 below the ML forecast (-28.4%) here, while all stores together were +0.3% and 0 of 3 other New York stores were below the forecast.", "evidence": ["dept_72"]},
+  {"title": "Store fell further than the chain", "scope": "store", "text": "Store 27 as a whole was $1,511,915 against $1,751,935 forecast (-13.7%), a larger drop than the chain's -5.3%.", "evidence": ["this_store", "walmart_week"]}
+ ],
+ "departments": [
+  {"department": "Dept 3 Stationery", "what_supports_it": "Store 27 was $34,988 below the ML forecast (-59.2%), the lowest of 45 stores, and 43 of 44 other stores and all 3 other New York stores were also below. This fits the end of the back-to-school season that Walmart said lifted sales early in the quarter."},
+  {"department": "Dept 95 DSD Grocery, Snacks & Beverages", "what_supports_it": "Store 27 was $17,446 below the ML forecast (-14.0%); 37 of 44 other stores and 3 of 3 other New York stores were also below, so the drop is shared."},
+  {"department": "Dept 72 Electronics", "what_supports_it": "Store 27 was $15,397 below the ML forecast (-28.4%), while all stores together were +0.3% and no other New York store was below. This points to something local at this store."},
+  {"department": "Dept 16 Lawn & Garden", "what_supports_it": "Store 27 was $7,947 below the ML forecast (-44.6%); 42 of 44 other stores and 3 of 3 New York stores were also below. The New York Fed said mild weather \"dampened sales of seasonal merchandise\"."},
+  {"department": "Dept 2 Health & Beauty Aids", "what_supports_it": "Store 27 was $12,051 below the ML forecast (-14.4%); 40 of 44 other stores and 3 of 3 other New York stores were also below."}
+ ],
+ "not_found": "No report or data point names Store 27, its stock, staffing or local events, so nothing in the data says why Electronics fell here alone.",
+ "next_steps": [
+  "Check Electronics for out-of-stocks, missing items or display changes in the week ending Sep 14, 2012.",
+  "Compare Stationery and Lawn & Garden stock on hand with what sold that week to see whether seasonal items had already been cleared.",
+  "Review staffing in the departments with the largest gaps that week.",
+  "Ask the store about local events or competitor openings near Store 27 that week."
+ ],
+ "data_needed": ["Electronics stock and delivery records for the week ending Sep 14, 2012.", "Staffing schedules for that week.", "Department-level promotion and display records."]
+}

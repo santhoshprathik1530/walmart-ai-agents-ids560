@@ -1,0 +1,583 @@
+{
+ "facts": {
+  "case": {
+   "store": 23,
+   "store_type": "B",
+   "store_size": "114,533 sq ft",
+   "region": "New England (PADD 1A)",
+   "fed_district": "Boston Fed (1st District)",
+   "week_ending": "Sep 14, 2012",
+   "walmart_quarter": "FY2013 Q3",
+   "holiday_week": "none",
+   "ml_priority_rank": "9 of 127",
+   "ml_status": "Needs analyst review (root cause not verified)",
+   "flagged_departments": 22,
+   "total_below_forecast": "$124,521 in the flagged departments (ML estimate, not a verified loss)",
+   "store_threshold": "Global MAD (one threshold for all stores)",
+   "detector": "Extra Trees forecast with a Global MAD threshold; flagged by: Extra Trees + Global MAD, and Isolation Forest B"
+  },
+  "evidence": [
+   {
+    "id": "dept_2",
+    "kind": "ML flag",
+    "label": "Dept 2 Health & Beauty Aids (Grocery unit; name high confidence)",
+    "actual": "$68,404",
+    "ml_forecast": "$78,787",
+    "below_forecast": "$10,383 (-13.2%)",
+    "same_department_all_stores": "40 of 44 other stores were below the ML forecast in this department that week (median -6.9%, all together -7.7%); this store -13.2%, number 6 from the bottom of 45",
+    "same_department_same_region": "New England (PADD 1A) (region publicly inferred): 5 of 5 other stores below the ML forecast (Store 22 -12.1%; Store 40 -11.1%; Store 18 -8.9%; Store 29 -6.9%; Store 26 -6.1%)"
+   },
+   {
+    "id": "dept_74",
+    "kind": "ML flag",
+    "label": "Dept 74 Home Management / Storage (Home unit; name medium confidence)",
+    "actual": "$38,768",
+    "ml_forecast": "$47,527",
+    "below_forecast": "$8,759 (-18.4%)",
+    "same_department_all_stores": "42 of 44 other stores were below the ML forecast in this department that week (median -16.0%, all together -15.8%); this store -18.4%, number 16 from the bottom of 45",
+    "same_department_same_region": "New England (PADD 1A) (region publicly inferred): 5 of 5 other stores below the ML forecast (Store 22 -25.0%; Store 18 -24.7%; Store 29 -18.0%; Store 40 -13.7%; Store 26 -10.2%)"
+   },
+   {
+    "id": "dept_92",
+    "kind": "ML flag",
+    "label": "Dept 92 Dry Grocery (Grocery unit; name high confidence)",
+    "actual": "$67,507",
+    "ml_forecast": "$75,845",
+    "below_forecast": "$8,338 (-11.0%)",
+    "same_department_all_stores": "24 of 44 other stores were below the ML forecast in this department that week (median -0.9%, all together -0.5%); this store -11.0%, number 2 from the bottom of 45",
+    "same_department_same_region": "New England (PADD 1A) (region publicly inferred): 4 of 5 other stores below the ML forecast (Store 29 -10.2%; Store 40 -10.1%; Store 26 -9.8%; Store 22 -8.1%; Store 18 +0.6%)"
+   },
+   {
+    "id": "dept_95",
+    "kind": "ML flag",
+    "label": "Dept 95 DSD Grocery, Snacks & Beverages (Grocery unit; name high confidence)",
+    "actual": "$54,726",
+    "ml_forecast": "$62,637",
+    "below_forecast": "$7,911 (-12.6%)",
+    "same_department_all_stores": "37 of 44 other stores were below the ML forecast in this department that week (median -6.3%, all together -6.3%); this store -12.6%, number 5 from the bottom of 45",
+    "same_department_same_region": "New England (PADD 1A) (region publicly inferred): 5 of 5 other stores below the ML forecast (Store 26 -17.5%; Store 40 -11.7%; Store 22 -8.6%; Store 29 -7.4%; Store 18 -6.5%)"
+   },
+   {
+    "id": "dept_40",
+    "kind": "ML flag",
+    "label": "Dept 40 OTC Pharmacy (Health & Wellness unit; name high confidence)",
+    "actual": "$61,863",
+    "ml_forecast": "$69,437",
+    "below_forecast": "$7,574 (-10.9%)",
+    "same_department_all_stores": "22 of 44 other stores were below the ML forecast in this department that week (median +0.0%, all together -0.3%); this store -10.9%, number 3 from the bottom of 45",
+    "same_department_same_region": "New England (PADD 1A) (region publicly inferred): 5 of 5 other stores below the ML forecast (Store 22 -2.5%; Store 26 -1.3%; Store 18 -1.1%; Store 29 -0.6%; Store 40 -0.1%)"
+   },
+   {
+    "id": "dept_72",
+    "kind": "ML flag",
+    "label": "Dept 72 Electronics (Entertainment unit; name high confidence)",
+    "actual": "$61,600",
+    "ml_forecast": "$68,973",
+    "below_forecast": "$7,373 (-10.7%)",
+    "same_department_all_stores": "23 of 41 other stores were below the ML forecast in this department that week (median -2.0%, all together -0.2%); this store -10.7%, number 12 from the bottom of 42",
+    "same_department_same_region": "New England (PADD 1A) (region publicly inferred): 3 of 5 other stores below the ML forecast (Store 40 -11.4%; Store 22 -7.6%; Store 29 -2.0%; Store 18 +12.7%; Store 26 +20.8%)"
+   },
+   {
+    "id": "dept_87",
+    "kind": "ML flag",
+    "label": "Dept 87 Wireless / Connection Center (Entertainment unit; name medium confidence)",
+    "actual": "$33,136",
+    "ml_forecast": "$39,745",
+    "below_forecast": "$6,609 (-16.6%)",
+    "same_department_all_stores": "32 of 44 other stores were below the ML forecast in this department that week (median -7.6%, all together -7.8%); this store -16.6%, number 10 from the bottom of 45",
+    "same_department_same_region": "New England (PADD 1A) (region publicly inferred): 5 of 5 other stores below the ML forecast (Store 29 -20.5%; Store 22 -17.7%; Store 40 -15.4%; Store 26 -7.9%; Store 18 -3.7%)"
+   },
+   {
+    "id": "dept_46",
+    "kind": "ML flag",
+    "label": "Dept 46 Cosmetics (Grocery unit; name medium confidence)",
+    "actual": "$30,710",
+    "ml_forecast": "$36,864",
+    "below_forecast": "$6,153 (-16.7%)",
+    "same_department_all_stores": "35 of 44 other stores were below the ML forecast in this department that week (median -6.7%, all together -7.1%); this store -16.7%, number 4 from the bottom of 45",
+    "same_department_same_region": "New England (PADD 1A) (region publicly inferred): 5 of 5 other stores below the ML forecast (Store 40 -14.6%; Store 22 -11.0%; Store 29 -7.7%; Store 18 -7.1%; Store 26 -4.0%)"
+   },
+   {
+    "id": "dept_23",
+    "kind": "ML flag",
+    "label": "Dept 23 Menswear (Apparel unit; name medium confidence)",
+    "actual": "$41,918",
+    "ml_forecast": "$47,817",
+    "below_forecast": "$5,900 (-12.3%)",
+    "same_department_all_stores": "31 of 40 other stores were below the ML forecast in this department that week (median -10.4%, all together -9.9%); this store -12.3%, number 20 from the bottom of 41",
+    "same_department_same_region": "New England (PADD 1A) (region publicly inferred): 5 of 5 other stores below the ML forecast (Store 40 -23.2%; Store 18 -23.0%; Store 22 -15.8%; Store 26 -10.3%; Store 29 -2.6%)"
+   },
+   {
+    "id": "dept_7",
+    "kind": "ML flag",
+    "label": "Dept 7 Toys (Entertainment unit; name high confidence)",
+    "actual": "$26,238",
+    "ml_forecast": "$31,981",
+    "below_forecast": "$5,743 (-18.0%)",
+    "same_department_all_stores": "28 of 44 other stores were below the ML forecast in this department that week (median -5.8%, all together -3.9%); this store -18.0%, number 11 from the bottom of 45",
+    "same_department_same_region": "New England (PADD 1A) (region publicly inferred): 4 of 5 other stores below the ML forecast (Store 29 -32.2%; Store 40 -17.9%; Store 22 -4.1%; Store 26 -3.8%; Store 18 +9.9%)"
+   },
+   {
+    "id": "dept_14",
+    "kind": "ML flag",
+    "label": "Dept 14 Housewares / Kitchen (Home unit; name medium confidence)",
+    "actual": "$29,934",
+    "ml_forecast": "$35,518",
+    "below_forecast": "$5,583 (-15.7%)",
+    "same_department_all_stores": "30 of 44 other stores were below the ML forecast in this department that week (median -9.1%, all together -8.1%); this store -15.7%, number 12 from the bottom of 45",
+    "same_department_same_region": "New England (PADD 1A) (region publicly inferred): 4 of 5 other stores below the ML forecast (Store 40 -17.4%; Store 18 -16.2%; Store 22 -9.2%; Store 29 -2.2%; Store 26 +3.9%)"
+   },
+   {
+    "id": "dept_4",
+    "kind": "ML flag",
+    "label": "Dept 4 Paper Goods (Grocery unit; name high confidence)",
+    "actual": "$28,277",
+    "ml_forecast": "$33,777",
+    "below_forecast": "$5,500 (-16.3%)",
+    "same_department_all_stores": "42 of 44 other stores were below the ML forecast in this department that week (median -8.6%, all together -8.3%); this store -16.3%, number 1 from the bottom of 45",
+    "same_department_same_region": "New England (PADD 1A) (region publicly inferred): 5 of 5 other stores below the ML forecast (Store 40 -11.7%; Store 18 -9.8%; Store 29 -9.1%; Store 22 -6.2%; Store 26 -5.9%)"
+   },
+   {
+    "id": "dept_9",
+    "kind": "ML flag",
+    "label": "Dept 9 Sporting Goods (Hardlines unit; name high confidence)",
+    "actual": "$47,687",
+    "ml_forecast": "$53,180",
+    "below_forecast": "$5,493 (-10.3%)",
+    "same_department_all_stores": "38 of 44 other stores were below the ML forecast in this department that week (median -13.5%, all together -12.7%); this store -10.3%, number 29 from the bottom of 45",
+    "same_department_same_region": "New England (PADD 1A) (region publicly inferred): 5 of 5 other stores below the ML forecast (Store 29 -19.9%; Store 40 -13.6%; Store 18 -12.0%; Store 26 -11.9%; Store 22 -3.9%)"
+   },
+   {
+    "id": "dept_22",
+    "kind": "ML flag",
+    "label": "Dept 22 Bedding (Home unit; name medium confidence)",
+    "actual": "$24,656",
+    "ml_forecast": "$28,881",
+    "below_forecast": "$4,225 (-14.6%)",
+    "same_department_all_stores": "29 of 37 other stores were below the ML forecast in this department that week (median -11.7%, all together -10.3%); this store -14.6%, number 13 from the bottom of 38",
+    "same_department_same_region": "New England (PADD 1A) (region publicly inferred): 4 of 5 other stores below the ML forecast (Store 40 -19.0%; Store 22 -18.5%; Store 18 -13.8%; Store 26 -0.3%; Store 29 +1.9%)"
+   },
+   {
+    "id": "dept_3",
+    "kind": "ML flag",
+    "label": "Dept 3 Stationery (Hardlines unit; name high confidence)",
+    "actual": "$17,890",
+    "ml_forecast": "$21,971",
+    "below_forecast": "$4,081 (-18.6%)",
+    "same_department_all_stores": "43 of 44 other stores were below the ML forecast in this department that week (median -26.2%, all together -36.4%); this store -18.6%, number 33 from the bottom of 45",
+    "same_department_same_region": "New England (PADD 1A) (region publicly inferred): 5 of 5 other stores below the ML forecast (Store 29 -51.5%; Store 22 -49.2%; Store 26 -40.1%; Store 18 -27.7%; Store 40 -22.4%)"
+   },
+   {
+    "id": "dept_82",
+    "kind": "ML flag",
+    "label": "Dept 82 Impulse Merchandise (Grocery unit; name medium confidence)",
+    "actual": "$20,494",
+    "ml_forecast": "$24,541",
+    "below_forecast": "$4,046 (-16.5%)",
+    "same_department_all_stores": "34 of 44 other stores were below the ML forecast in this department that week (median -5.2%, all together -5.8%); this store -16.5%, number 3 from the bottom of 45",
+    "same_department_same_region": "New England (PADD 1A) (region publicly inferred): 5 of 5 other stores below the ML forecast (Store 18 -10.9%; Store 40 -9.5%; Store 26 -9.4%; Store 22 -8.3%; Store 29 -2.0%)"
+   },
+   {
+    "id": "dept_13",
+    "kind": "ML flag",
+    "label": "Dept 13 Household Chemicals (Grocery unit; name high confidence)",
+    "actual": "$39,905",
+    "ml_forecast": "$43,940",
+    "below_forecast": "$4,034 (-9.2%)",
+    "same_department_all_stores": "40 of 44 other stores were below the ML forecast in this department that week (median -5.1%, all together -6.0%); this store -9.2%, number 13 from the bottom of 45",
+    "same_department_same_region": "New England (PADD 1A) (region publicly inferred): 5 of 5 other stores below the ML forecast (Store 18 -5.3%; Store 40 -5.1%; Store 22 -4.3%; Store 26 -3.9%; Store 29 -2.2%)"
+   },
+   {
+    "id": "dept_20",
+    "kind": "ML flag",
+    "label": "Dept 20 Domestics / Bath (Home unit; name medium confidence)",
+    "actual": "$10,415",
+    "ml_forecast": "$14,249",
+    "below_forecast": "$3,835 (-26.9%)",
+    "same_department_all_stores": "41 of 43 other stores were below the ML forecast in this department that week (median -21.0%, all together -18.0%); this store -26.9%, number 12 from the bottom of 44",
+    "same_department_same_region": "New England (PADD 1A) (region publicly inferred): 5 of 5 other stores below the ML forecast (Store 29 -21.1%; Store 22 -18.0%; Store 40 -17.3%; Store 18 -14.8%; Store 26 -0.7%)"
+   },
+   {
+    "id": "dept_90",
+    "kind": "ML flag",
+    "label": "Dept 90 Dairy (Grocery unit; name high confidence)",
+    "actual": "$22,617",
+    "ml_forecast": "$26,038",
+    "below_forecast": "$3,421 (-13.1%)",
+    "same_department_all_stores": "29 of 44 other stores were below the ML forecast in this department that week (median -1.8%, all together -1.2%); this store -13.1%, number 1 from the bottom of 45",
+    "same_department_same_region": "New England (PADD 1A) (region publicly inferred): 4 of 5 other stores below the ML forecast (Store 29 -6.8%; Store 26 -6.5%; Store 18 -6.3%; Store 40 -4.0%; Store 22 +1.0%)"
+   },
+   {
+    "id": "dept_91",
+    "kind": "ML flag",
+    "label": "Dept 91 Frozen Food (Grocery unit; name high confidence)",
+    "actual": "$21,816",
+    "ml_forecast": "$25,047",
+    "below_forecast": "$3,231 (-12.9%)",
+    "same_department_all_stores": "30 of 44 other stores were below the ML forecast in this department that week (median -2.0%, all together -1.3%); this store -12.9%, number 2 from the bottom of 45",
+    "same_department_same_region": "New England (PADD 1A) (region publicly inferred): 5 of 5 other stores below the ML forecast (Store 18 -11.4%; Store 29 -5.3%; Store 40 -4.9%; Store 22 -2.7%; Store 26 -1.1%)"
+   },
+   {
+    "id": "dept_71",
+    "kind": "ML flag",
+    "label": "Dept 71 Furniture (Home unit; name medium confidence)",
+    "actual": "$11,998",
+    "ml_forecast": "$15,198",
+    "below_forecast": "$3,200 (-21.1%)",
+    "same_department_all_stores": "34 of 36 other stores were below the ML forecast in this department that week (median -17.2%, all together -18.2%); this store -21.1%, number 15 from the bottom of 37",
+    "same_department_same_region": "New England (PADD 1A) (region publicly inferred): 4 of 5 other stores below the ML forecast (Store 26 -36.7%; Store 40 -25.3%; Store 29 -23.6%; Store 18 -9.9%; Store 22 +25.4%)"
+   },
+   {
+    "id": "dept_17",
+    "kind": "ML flag",
+    "label": "Dept 17 Home Furnishings / Decor (Home unit; name medium confidence)",
+    "actual": "$24,786",
+    "ml_forecast": "$27,914",
+    "below_forecast": "$3,128 (-11.2%)",
+    "same_department_all_stores": "32 of 43 other stores were below the ML forecast in this department that week (median -6.3%, all together -7.2%); this store -11.2%, number 16 from the bottom of 44",
+    "same_department_same_region": "New England (PADD 1A) (region publicly inferred): 3 of 5 other stores below the ML forecast (Store 18 -17.3%; Store 22 -5.1%; Store 40 -4.9%; Store 29 +0.2%; Store 26 +1.4%)"
+   },
+   {
+    "id": "this_store",
+    "kind": "ML forecast",
+    "label": "All of Store 23's departments that week",
+    "value": "57 of 67 departments below the ML forecast; the store as a whole $1,277,761 vs $1,421,143 forecast (-10.1%)"
+   },
+   {
+    "id": "walmart_week",
+    "kind": "ML forecast",
+    "label": "All 45 stores that week",
+    "value": "$44,169,616 vs $46,628,419 forecast (-5.3%); 36 of 45 stores below the forecast; number 1 from the bottom of the 15 test weeks (median week -0.4%)"
+   },
+   {
+    "id": "outside",
+    "kind": "data",
+    "label": "Outside factors that week (vs the median of the 4 weeks before)",
+    "value": "holiday: none; local fuel price $3.99/gal vs $3.88; temperature 61\u00b0F vs 68\u00b0F; unemployment 4.2% vs 4.2%"
+   },
+   {
+    "id": "markdowns",
+    "kind": "data",
+    "label": "Markdowns recorded for the whole store this week",
+    "value": "$14,133 across 4 fields. Store-level only: cannot be tied to a department."
+   },
+   {
+    "id": "walmart_quarter",
+    "kind": "report",
+    "label": "Walmart U.S. comparable sales reported for FY2013 Q3",
+    "value": "+1.5%"
+   }
+  ],
+  "passages": [
+   {
+    "id": "P1",
+    "source": "Federal Reserve Beige Book, Oct 10, 2012",
+    "date": "Oct 10, 2012",
+    "district": "National",
+    "kind": "Regional / macro context",
+    "text": "Consumer Spending and Tourism Consumer spending was mixed but generally reported to be flat to up slightly over the latest reporting period. Retail sales were said to have improved modestly in the Cleveland, Richmond, Atlanta, Minneapolis, and San Francisco Districts, while sales were characterized as flat to softer in the New York and Kansas City Districts. In general, retail sales were reported to be running only modestly ahead of a year ago. A number of reports noted various factors affecting sales, such as rising gasoline prices, political uncertainty, concerns about the \"fiscal cliff\" and weather. Atlanta and San Francisco noted that discounters have been outperforming traditional department stores. Cleveland reported that back-to-school merchandise sold well, while Chicago said that such sales were below expectations. Boston noted a pickup in furniture sales, Richmond cited brisk sales at building supplies stores, and San Francisco reported stronger demand at restaurants and food-service establishments."
+   },
+   {
+    "id": "P2",
+    "source": "Federal Reserve Beige Book, Oct 10, 2012",
+    "date": "Oct 10, 2012",
+    "district": "Boston Fed District",
+    "kind": "Regional / macro context",
+    "text": "Retail and Tourism First District retailers contacted for this round indicate that sales through mid to late September are slightly above 2011. Year-over-year sales increases in recent months range from low single-digit to high single-digit percentage gains, although one retailer reports that its 2012 sales to date are 2 percent to 3 percent below last year's. Furniture sales have picked up after declining during the summer, while spending on apparel and household items remains strong. Contacts express some concern that consumer sentiment could be negatively affected by domestic politics and the fiscal cliff, which increases their uncertainty about how well the end-of-year 2012 holiday sales season will turn out. While such concerns lead retailers to expect the U.S. economy will remain flat over the next 6 to 8 months, respondents are nonetheless cautiously optimistic that their 2012 revenues will end up slightly ahead of 2011 levels."
+   },
+   {
+    "id": "P3",
+    "source": "Walmart FY13 Q3 earnings call transcript",
+    "date": "Nov 15, 2012",
+    "district": "National",
+    "kind": "Walmart-level context",
+    "text": "Walmart U.S. posted a comp sales increase of 1.5 percent, and delivered approximately $2.3 billion in net sales growth. Back to school activities drove sales early in the quarter, and the mid-September launch of layaway was important in helping customers. Operating income outpaced net sales growth for the quarter and was a key driver of our overall company profit. Bill and his team are executing very innovative plans to drive traffic and to help America's families have a great holiday season. That's what our customers expect and we will deliver. We announced our extended Black Friday program, and customers are already working on their shopping lists."
+   },
+   {
+    "id": "P4",
+    "source": "Walmart FY13 Q3 earnings release",
+    "date": "Nov 15, 2012",
+    "district": "National",
+    "kind": "Walmart-level context",
+    "text": "During the 13-week period, the Walmart U.S. comp was driven by an increase in average ticket of 1.4 percent. Traffic was positive by 0.1 percent. All three geographic regions had positive comp sales. \"We again delivered strong sales across the business, adding $2.3 billion in revenue. Comp sales increased 1.5 percent this quarter, as we lapped a 1.3 percent comp last year,\" said Bill Simon, Walmart U.S. president and chief executive officer. \"We're excited about the fourth quarter. November sales started ahead of plan. Our Black Friday plans are innovative and designed to drive additional traffic in our stores. We expect strong performance through Thanksgiving weekend.\""
+   },
+   {
+    "id": "P5",
+    "source": "Walmart FY13 Q3 earnings release",
+    "date": "Nov 15, 2012",
+    "district": "National",
+    "kind": "Walmart-level context",
+    "text": "For the 4-5-4 period from Oct. 27, 2012 through Jan. 25, 2013, Walmart U.S. expects comp store sales to range from 1.0 percent to 3.0 percent. The Walmart U.S. 13-week comp for last year's fourth quarter rose 1.5 percent. For Sam's Club, comp traffic and ticket, excluding fuel, increased for both Business and Advantage members for the 13-week period ended Oct. 26. \"Sam's Club comp sales, while a solid 2.7 percent, fell short of our guidance. Business members in particular, continued to be pressured economically,\" said Rosalind Brewer, Sam's Club president and chief executive officer. \"Inflation was lower than last quarter and much less than a year ago. While lower costs are good for our members, deflation impacted comp sales more than expected."
+   },
+   {
+    "id": "P6",
+    "source": "Federal Reserve Beige Book, Aug 29, 2012",
+    "date": "Aug 29, 2012",
+    "district": "Boston Fed District",
+    "kind": "Regional / macro context",
+    "text": "Retail and Tourism First District retail contacts offer a very mixed take on economic conditions in the region. Demand remains strong for adult clothing, but spending on durable items such as furniture and electronics continues to be lower than earlier in the year. Some companies cite disappointing sales during the last six weeks, while others report some upside surprises. Sales results range from low single-digit declines to high single-digit increases compared with a year earlier. Some contacts say that consumer sentiment has become more negative, while others observe that consumers are \"coming back.\" Retailers note wholesale prices remain flat so they are holding selling prices steady. Respondents still express uncertainty about the direction of the U.S. economy and say they expect little improvement over the next six to eight months."
+   }
+  ]
+ },
+ "plan": {
+  "focus": [
+   "dept_2",
+   "dept_74",
+   "dept_92"
+  ],
+  "queries": [
+   {
+    "name": "health",
+    "text": "What did Walmart's Q3 FY2013 earnings release or call (Aug-Oct 2012) say about health and beauty or consumer health-product demand?",
+    "hits": [
+     "WMT-FY13Q3-CALL::National::s53",
+     "WMT-FY13Q3-RELEASE::National::s22",
+     "WMT-FY13Q3-RELEASE::National::s14",
+     "WMT-FY13Q3-RELEASE::National::s5",
+     "WMT-FY13Q3-CALL::National::s9",
+     "WMT-FY13Q3-RELEASE::National::s6",
+     "WMT-FY13Q3-CALL::National::s100"
+    ]
+   },
+   {
+    "name": "storage",
+    "text": "Did Walmart or Beige Books for the Boston Fed in September 2012 report softer demand for home storage, organization, or household goods?",
+    "hits": [
+     "BB-2012-08-29::National::s8",
+     "BB-2012-08-29::National::s13",
+     "BB-2012-08-29::National::s5",
+     "BB-2012-10-10::Boston::s1",
+     "BB-2012-10-10::National::s8",
+     "BB-2012-08-29::Boston::s1",
+     "BB-2012-08-29::National::s9",
+     "BB-2012-08-29::National::s10",
+     "BB-2012-08-29::National::s18",
+     "BB-2012-08-29::Boston::s16"
+    ]
+   },
+   {
+    "name": "region",
+    "text": "What did the Boston Fed Beige Book for September 2012 say about New England consumer spending, weather, and fuel prices?",
+    "hits": [
+     "BB-2012-10-10::National::s8",
+     "BB-2012-08-29::Boston::s1",
+     "BB-2012-08-29::Boston::s0",
+     "BB-2012-08-29::National::s8",
+     "BB-2012-08-29::Boston::s15",
+     "BB-2012-10-10::Boston::s13",
+     "BB-2012-10-10::Boston::s1",
+     "BB-2012-08-29::Boston::s8",
+     "BB-2012-08-29::National::s9",
+     "BB-2012-08-29::Boston::s6"
+    ]
+   },
+   {
+    "name": "grocery",
+    "text": "What did Walmart's Q3 FY2013 results say about dry grocery sales or shopper trade-down in the U.S. in fall 2012?",
+    "hits": [
+     "WMT-FY13Q3-CALL::National::s51",
+     "WMT-FY13Q3-CALL::National::s95",
+     "WMT-FY13Q3-CALL::National::s90",
+     "WMT-FY13Q3-10Q::National::s131",
+     "WMT-FY13Q3-RELEASE::National::s14",
+     "WMT-FY13Q3-CALL::National::s101",
+     "WMT-FY13Q2-10Q::National::s126",
+     "WMT-FY13Q3-CALL::National::s24",
+     "WMT-FY13Q3-CALL::National::s75",
+     "WMT-FY13Q3-CALL::National::s27"
+    ]
+   },
+   {
+    "name": "wmt_health",
+    "text": "Walmart U.S. health and beauty comp sales increased or decreased this quarter",
+    "fixed": true,
+    "hits": [
+     "WMT-FY13Q3-RELEASE::National::s17",
+     "WMT-FY13Q3-RELEASE::National::s18",
+     "WMT-FY13Q3-CALL::National::s33",
+     "WMT-FY13Q3-CALL::National::s24",
+     "WMT-FY13Q3-CALL::National::s49",
+     "WMT-FY13Q3-CALL::National::s78",
+     "WMT-FY13Q3-RELEASE::National::s1",
+     "WMT-FY13Q3-CALL::National::s43",
+     "WMT-FY13Q2-10Q::National::s126",
+     "WMT-FY13Q3-CALL::National::s72"
+    ]
+   },
+   {
+    "name": "fed_health",
+    "text": "Retail sales and consumer spending on health and beauty",
+    "fixed": true,
+    "hits": [
+     "BB-2012-10-10::National::s8",
+     "WMT-10K-FY2013::National::s31",
+     "BB-2012-08-29::National::s8",
+     "BB-2012-10-10::National::s3",
+     "BB-2012-08-29::Boston::s1",
+     "BB-2012-08-29::National::s9",
+     "WMT-10K-FY2013::National::s58",
+     "BB-2012-10-10::Boston::s1",
+     "WMT-FY13Q3-CALL::National::s104"
+    ]
+   },
+   {
+    "name": "wmt_home",
+    "text": "Walmart U.S. home goods and furniture comp sales increased or decreased this quarter",
+    "fixed": true,
+    "hits": [
+     "WMT-FY13Q3-RELEASE::National::s18",
+     "WMT-FY13Q3-RELEASE::National::s17",
+     "WMT-FY13Q3-CALL::National::s33",
+     "WMT-FY13Q2-10Q::National::s126",
+     "WMT-FY13Q3-CALL::National::s24",
+     "WMT-FY13Q3-CALL::National::s49",
+     "WMT-FY13Q3-CALL::National::s43",
+     "WMT-FY13Q3-RELEASE::National::s1",
+     "WMT-AR-FY2013::National::s55",
+     "WMT-FY13Q3-CALL::National::s72"
+    ]
+   },
+   {
+    "name": "fed_home",
+    "text": "Retail sales and consumer spending on home goods and furniture",
+    "fixed": true,
+    "hits": [
+     "BB-2012-10-10::National::s8",
+     "BB-2012-10-10::Boston::s1",
+     "BB-2012-08-29::National::s9",
+     "BB-2012-08-29::Boston::s1",
+     "WMT-10K-FY2013::National::s58",
+     "BB-2012-08-29::National::s8",
+     "BB-2012-10-10::National::s3",
+     "WMT-10K-FY2013::National::s32",
+     "WMT-10K-FY2013::National::s12",
+     "WMT-AR-FY2013::National::s123"
+    ]
+   }
+  ],
+  "why": "The three departments with the largest dollar gaps (Health & Beauty, Home Storage, and Dry Grocery) are the ones where searches for category, quarter, and regional explanations can most plausibly support the flagged drops.",
+  "llm": {
+   "model": "anthropic/claude-haiku-5.5",
+   "ms": 4366,
+   "tokens_in": 3807,
+   "tokens_out": 878
+  }
+ },
+ "rag": {
+  "passages": [
+   {
+    "id": "P1",
+    "source": "Federal Reserve Beige Book, Oct 10, 2012",
+    "date": "Oct 10, 2012",
+    "district": "National",
+    "kind": "Regional / macro context",
+    "section": "Full Report",
+    "url": "https://www.federalreserve.gov/monetarypolicy/beigebook/beigebook201210.htm",
+    "chunk_id": "BB-2012-10-10::National::s8",
+    "queries": [
+     "fed_health",
+     "fed_home",
+     "region",
+     "storage"
+    ],
+    "text": "Consumer Spending and Tourism Consumer spending was mixed but generally reported to be flat to up slightly over the latest reporting period. Retail sales were said to have improved modestly in the Cleveland, Richmond, Atlanta, Minneapolis, and San Francisco Districts, while sales were characterized as flat to softer in the New York and Kansas City Districts. In general, retail sales were reported to be running only modestly ahead of a year ago. A number of reports noted various factors affecting sales, such as rising gasoline prices, political uncertainty, concerns about the \"fiscal cliff\" and weather. Atlanta and San Francisco noted that discounters have been outperforming traditional department stores. Cleveland reported that back-to-school merchandise sold well, while Chicago said that such sales were below expectations. Boston noted a pickup in furniture sales, Richmond cited brisk sales at building supplies stores, and San Francisco reported stronger demand at restaurants and food-service establishments."
+   },
+   {
+    "id": "P2",
+    "source": "Federal Reserve Beige Book, Oct 10, 2012",
+    "date": "Oct 10, 2012",
+    "district": "Boston Fed District",
+    "kind": "Regional / macro context",
+    "section": "",
+    "url": "https://www.federalreserve.gov/monetarypolicy/beigebook/beigebook201210.htm",
+    "chunk_id": "BB-2012-10-10::Boston::s1",
+    "queries": [
+     "fed_health",
+     "fed_home",
+     "region",
+     "storage"
+    ],
+    "text": "Retail and Tourism First District retailers contacted for this round indicate that sales through mid to late September are slightly above 2011. Year-over-year sales increases in recent months range from low single-digit to high single-digit percentage gains, although one retailer reports that its 2012 sales to date are 2 percent to 3 percent below last year's. Furniture sales have picked up after declining during the summer, while spending on apparel and household items remains strong. Contacts express some concern that consumer sentiment could be negatively affected by domestic politics and the fiscal cliff, which increases their uncertainty about how well the end-of-year 2012 holiday sales season will turn out. While such concerns lead retailers to expect the U.S. economy will remain flat over the next 6 to 8 months, respondents are nonetheless cautiously optimistic that their 2012 revenues will end up slightly ahead of 2011 levels."
+   },
+   {
+    "id": "P3",
+    "source": "Walmart FY13 Q3 earnings call transcript",
+    "date": "Nov 15, 2012",
+    "district": "National",
+    "kind": "Walmart-level context",
+    "section": "So, let's get on to our results. Mike Duke will kick off the news for the third quarter. M",
+    "url": "https://stock.walmart.com/_assets/_8c8425b76a1d46bbbbc16466da2a6b9c/walmart/db/938/9439/transcript_management_call/Q3+2013+Earnings+Call.pdf",
+    "chunk_id": "WMT-FY13Q3-CALL::National::s24",
+    "queries": [
+     "grocery",
+     "wmt_health",
+     "wmt_home"
+    ],
+    "text": "Walmart U.S. posted a comp sales increase of 1.5 percent, and delivered approximately $2.3 billion in net sales growth. Back to school activities drove sales early in the quarter, and the mid-September launch of layaway was important in helping customers. Operating income outpaced net sales growth for the quarter and was a key driver of our overall company profit. Bill and his team are executing very innovative plans to drive traffic and to help America's families have a great holiday season. That's what our customers expect and we will deliver. We announced our extended Black Friday program, and customers are already working on their shopping lists."
+   },
+   {
+    "id": "P4",
+    "source": "Walmart FY13 Q3 earnings release",
+    "date": "Nov 15, 2012",
+    "district": "National",
+    "kind": "Walmart-level context",
+    "section": "Thirty-Nine Weeks Ended",
+    "url": "https://www.sec.gov/Archives/edgar/data/104169/000119312512471604/d440140dex991.htm",
+    "chunk_id": "WMT-FY13Q3-RELEASE::National::s17",
+    "queries": [
+     "wmt_health",
+     "wmt_home"
+    ],
+    "text": "During the 13-week period, the Walmart U.S. comp was driven by an increase in average ticket of 1.4 percent. Traffic was positive by 0.1 percent. All three geographic regions had positive comp sales. \"We again delivered strong sales across the business, adding $2.3 billion in revenue. Comp sales increased 1.5 percent this quarter, as we lapped a 1.3 percent comp last year,\" said Bill Simon, Walmart U.S. president and chief executive officer. \"We're excited about the fourth quarter. November sales started ahead of plan. Our Black Friday plans are innovative and designed to drive additional traffic in our stores. We expect strong performance through Thanksgiving weekend.\""
+   },
+   {
+    "id": "P5",
+    "source": "Walmart FY13 Q3 earnings release",
+    "date": "Nov 15, 2012",
+    "district": "National",
+    "kind": "Walmart-level context",
+    "section": "Thirty-Nine Weeks Ended",
+    "url": "https://www.sec.gov/Archives/edgar/data/104169/000119312512471604/d440140dex991.htm",
+    "chunk_id": "WMT-FY13Q3-RELEASE::National::s18",
+    "queries": [
+     "wmt_health",
+     "wmt_home"
+    ],
+    "text": "For the 4-5-4 period from Oct. 27, 2012 through Jan. 25, 2013, Walmart U.S. expects comp store sales to range from 1.0 percent to 3.0 percent. The Walmart U.S. 13-week comp for last year's fourth quarter rose 1.5 percent. For Sam's Club, comp traffic and ticket, excluding fuel, increased for both Business and Advantage members for the 13-week period ended Oct. 26. \"Sam's Club comp sales, while a solid 2.7 percent, fell short of our guidance. Business members in particular, continued to be pressured economically,\" said Rosalind Brewer, Sam's Club president and chief executive officer. \"Inflation was lower than last quarter and much less than a year ago. While lower costs are good for our members, deflation impacted comp sales more than expected."
+   },
+   {
+    "id": "P6",
+    "source": "Federal Reserve Beige Book, Aug 29, 2012",
+    "date": "Aug 29, 2012",
+    "district": "Boston Fed District",
+    "kind": "Regional / macro context",
+    "section": "",
+    "url": "https://www.federalreserve.gov/monetarypolicy/beigebook/beigebook201208.htm",
+    "chunk_id": "BB-2012-08-29::Boston::s1",
+    "queries": [
+     "fed_health",
+     "fed_home",
+     "region",
+     "storage"
+    ],
+    "text": "Retail and Tourism First District retail contacts offer a very mixed take on economic conditions in the region. Demand remains strong for adult clothing, but spending on durable items such as furniture and electronics continues to be lower than earlier in the year. Some companies cite disappointing sales during the last six weeks, while others report some upside surprises. Sales results range from low single-digit declines to high single-digit increases compared with a year earlier. Some contacts say that consumer sentiment has become more negative, while others observe that consumers are \"coming back.\" Retailers note wholesale prices remain flat so they are holding selling prices steady. Respondents still express uncertainty about the direction of the U.S. economy and say they expect little improvement over the next six to eight months."
+   }
+  ],
+  "ms": 4033,
+  "candidates": 47,
+  "filter": {
+   "start": "2012-08-24",
+   "end": "2012-09-14",
+   "districts": [
+    "National",
+    "Boston"
+   ]
+  }
+ },
+ "rules": "You support a Walmart analyst who reviews store-weeks flagged by the ML model. The ML model defines the exception: its forecast, the store's threshold and the flagged departments are given and are NOT questioned. Never say the flag is wrong, that the forecast is the problem, or that no action is needed. Your only job: find evidence that supports or explains the flagged drops, and say plainly where none was found. Look at: Walmart overall that week (walmart_week, walmart_quarter), the same department at other stores and in the same region, this store's other departments (this_store), outside factors (holiday, fuel, temperature, unemployment), and the report passages. A drop shared by many stores or the region points to a wider cause (category, economy, weather, calendar); a drop only at this store points to something local (stock, staffing, execution, local competition). The ML model's own notes (ml_notes) may be mentioned as the ML model's notes. Write short, plain sentences for a store manager: no jargon, no ids or field names in the text (name the department and the report), dates like 'Aug 31, 2012'. Use ONLY the facts in the JSON. Copy every number exactly as written; do not calculate, round or convert. Quote a passage only by copying its words exactly inside quotation marks. Rules you must follow: Do not claim markdown causality. Do not treat modeled shortfalls as verified revenue losses. Do not infer department-level markdown activity from store-level fields. Do not equate anomaly scores with probabilities. Distinguish actual observations, derived fields and model estimates. Do not fabricate historical comparisons or retrieved documents. No verified anomaly ground-truth labels. Never say a cause is verified, confirmed or proven: these are possible reasons. Say 'below the ML forecast', never 'lost sales' or 'lost revenue'. Markdowns are recorded for the whole store; never say they caused or explain a department's drop. Reports describe Walmart or a Fed district as a whole, not this store. evidence_found: 'Strong' if the sales data or a report points at these departments or their category in this period; 'Some' if only general evidence (Walmart overall, the economy, weather, a holiday); 'Little' if nothing beyond the ML numbers. Give 2 to 6 findings. Each finding has a scope: 'walmart' (all stores that week or the quarter), 'department' (the same department at other stores), 'region', 'store' (this store's other departments), 'outside' (holiday, fuel, weather, unemployment), 'report' (a Walmart or Fed report; must cite a passage id like P1) or 'ml_note' (the ML model's own notes). Each finding lists the ids it uses (evidence ids like 'dept_92', 'walmart_week', or passage ids like 'P2'). Under departments, cover the departments with the largest gaps (at least the first one listed). next_steps are checks the store or analyst can make on the store side (stock and deliveries, staffing, pricing and displays, local events or competitors, data entry); never question, or ask anyone to review, the ML forecast, notes or signals. Use only ids that appear in the JSON (evidence ids, 'case', passage ids); an ml_note finding cites the department ids it is about (e.g. 'dept_92'). Reply with JSON only: {\"evidence_found\": \"Strong|Some|Little\", \"summary\": \"2-3 sentences\", \"findings\": [{\"title\": \"max 6 words\", \"scope\": \"...\", \"text\": \"1-2 sentences\", \"evidence\": [\"id\", ...]}], \"departments\": [{\"department\": \"Dept 92 Dry Grocery\", \"what_supports_it\": \"1-2 sentences\"}], \"not_found\": \"one sentence: what was looked for and not found\", \"next_steps\": [\"short action for the analyst\", ...], \"data_needed\": [\"what data would confirm a cause\"]}",
+ "top_depts": [
+  2,
+  74,
+  92
+ ]
+}

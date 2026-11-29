@@ -1,0 +1,24 @@
+{"evidence_found": "Strong",
+ "summary": "Store 23 was below the ML forecast in 57 of 67 departments the week ending Sep 14, 2012, the chain's weakest test week, and all 5 other New England stores fell in most of the same departments. Dry Grocery stands out: it fell at 4 of 5 New England stores but at only 24 of 44 stores overall, so it looks regional. The Boston Fed reported New England sales \"slightly above 2011\" through September, so no report points to a regional slump.",
+ "findings": [
+  {"title": "Chain-wide shortfall that week", "scope": "walmart", "text": "All 45 stores together were $44,169,616 against a forecast of $46,628,419 (-5.3%), and 36 of 45 stores were below the forecast. It was the weakest of the 15 test weeks.", "evidence": ["walmart_week"]},
+  {"title": "New England stores fell too", "scope": "region", "text": "All 5 other New England stores were also below the ML forecast in Health & Beauty Aids, Home Management / Storage, Snacks & Beverages, OTC Pharmacy, Wireless / Connection Center, Cosmetics and Menswear.", "evidence": ["dept_2", "dept_74", "dept_95", "dept_40", "dept_87", "dept_46", "dept_23"]},
+  {"title": "Dry Grocery fell in the region", "scope": "region", "text": "Dry Grocery was -11.0% here and 4 of 5 New England stores were below, while all stores together were -0.5%.", "evidence": ["dept_92"]},
+  {"title": "Boston Fed: sales held up", "scope": "report", "text": "The Boston Fed's Oct 10, 2012 Beige Book, which covers this week, said district sales \"through mid to late September are slightly above 2011\" and that spending on \"apparel and household items remains strong.\" It describes the district as a whole, not this store.", "evidence": ["P2"]},
+  {"title": "Cooler week, fuel a little higher", "scope": "outside", "text": "Temperature was 61°F against 68°F in the 4 weeks before and local fuel was $3.99/gal against $3.88; there was no holiday.", "evidence": ["outside"]}
+ ],
+ "departments": [
+  {"department": "Dept 2 Health & Beauty Aids", "what_supports_it": "Store 23 was $10,383 below the ML forecast (-13.2%); 40 of 44 other stores and 5 of 5 New England stores were also below, so the drop is widely shared."},
+  {"department": "Dept 74 Home Management / Storage", "what_supports_it": "Store 23 was $8,759 below the ML forecast (-18.4%); 42 of 44 other stores and 5 of 5 New England stores were also below."},
+  {"department": "Dept 92 Dry Grocery", "what_supports_it": "Store 23 was $8,338 below the ML forecast (-11.0%), number 2 from the bottom of 45; 4 of 5 New England stores were also below while all stores together were -0.5%, so this looks regional."},
+  {"department": "Dept 40 OTC Pharmacy", "what_supports_it": "Store 23 was $7,574 below the ML forecast (-10.9%), much further than the other New England stores, which were between -2.5% and -0.1%."}
+ ],
+ "not_found": "No report names Store 23 or a New England grocery slowdown, and nothing in the data says why OTC Pharmacy fell so much more here than at the nearby stores.",
+ "next_steps": [
+  "Check OTC Pharmacy and Dry Grocery for out-of-stocks or late deliveries in the week ending Sep 14, 2012.",
+  "Compare Health & Beauty Aids stock on hand with what sold that week.",
+  "Review staffing in the departments with the largest gaps that week.",
+  "Ask the store about local events or competitor openings that week."
+ ],
+ "data_needed": ["Dry Grocery and OTC Pharmacy delivery records for that week.", "Staffing schedules for the week ending Sep 14, 2012.", "Local competitor activity near Store 23."]
+}

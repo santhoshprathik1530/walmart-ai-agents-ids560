@@ -1,0 +1,24 @@
+{"evidence_found": "Some",
+ "summary": "Store 24 was below the ML forecast in 63 of 71 departments the week ending Oct 19, 2012, while the chain was -2.6%. Dry Grocery, Snacks & Beverages and Sporting Goods fell at all 3 other New York stores too, but Toys, Pharmacy and Bedding fell much more here than almost anywhere. The New York Fed said regional retail sales were \"ahead of plan in October\", so no report points to a regional slump that week.",
+ "findings": [
+  {"title": "Chain was slightly below", "scope": "walmart", "text": "All 45 stores together were $44,957,207 against a forecast of $46,148,335 (-2.6%), with 33 of 45 stores below, while Store 24 as a whole was -9.2%.", "evidence": ["walmart_week", "this_store"]},
+  {"title": "New York stores fell too", "scope": "region", "text": "All 3 other New York stores were also below the ML forecast in Dry Grocery, Snacks & Beverages, Sporting Goods and Electronics.", "evidence": ["dept_92", "dept_95", "dept_9", "dept_72"]},
+  {"title": "Toys, Pharmacy and Bedding are local", "scope": "store", "text": "Toys (-26.5%), Pharmacy (-12.8%) and Bedding (-32.9%) were among the lowest of all stores, while all stores together were -0.0%, -0.6% and -7.0%.", "evidence": ["dept_7", "dept_38", "dept_22"]},
+  {"title": "New York Fed: October on plan", "scope": "report", "text": "The New York Fed's Nov 28, 2012 Beige Book, which covers this week, said retail sales were \"ahead of plan in October\" in the region. It describes the district as a whole, not this store.", "evidence": ["P4"]},
+  {"title": "Walmart: electronics deflation", "scope": "report", "text": "Walmart's Q3 call said \"The continued strong industry deflation led to a low single-digit negative comp for entertainment\", which fits Electronics being below forecast at most stores that week.", "evidence": ["P1"]}
+ ],
+ "departments": [
+  {"department": "Dept 92 Dry Grocery", "what_supports_it": "Store 24 was $8,682 below the ML forecast (-6.4%); 3 of 3 New York stores were also below, while all stores together were -0.9%, so this looks regional."},
+  {"department": "Dept 7 Toys", "what_supports_it": "Store 24 was $7,797 below the ML forecast (-26.5%), number 4 from the bottom of 45, while all stores together were -0.0% and only 1 of 3 New York stores was below. This points to something local."},
+  {"department": "Dept 38 Pharmacy", "what_supports_it": "Store 24 was $7,467 below the ML forecast (-12.8%), number 3 from the bottom of 45, while all stores together were -0.6%."},
+  {"department": "Dept 22 Bedding", "what_supports_it": "Store 24 was $4,847 below the ML forecast (-32.9%), the lowest of 37 stores, while all stores together were -7.0%."}
+ ],
+ "not_found": "No report or data point names Store 24, its toy, pharmacy or bedding stock, or local events, and the regional report describes October as on plan.",
+ "next_steps": [
+  "Check Toys and Bedding for out-of-stocks, missing items or seasonal resets in the week ending Oct 19, 2012.",
+  "Check Pharmacy prescription counts, staffing and any closed hours that week.",
+  "Compare Dry Grocery deliveries with what sold that week.",
+  "Ask the store about local events or competitor openings that week."
+ ],
+ "data_needed": ["Toys and Bedding stock and reset records for that week.", "Pharmacy prescription counts and staffing.", "Local competitor activity near Store 24."]
+}

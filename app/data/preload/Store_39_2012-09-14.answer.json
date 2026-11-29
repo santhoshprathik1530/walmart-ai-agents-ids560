@@ -1,0 +1,24 @@
+{"evidence_found": "Strong",
+ "summary": "Store 39 was below the ML forecast in 60 of 68 departments the week ending Sep 14, 2012, the chain's weakest test week, and the other Texas stores fell in most of the same departments, including Stationery and Paper Goods at all 13 of them. Pharmacy is the exception: Store 39 was the lowest of 45 stores while all stores together were +5.2%. Walmart said back-to-school lifted sales early in the quarter, which fits the shared Stationery drop by mid-September.",
+ "findings": [
+  {"title": "Chain-wide shortfall that week", "scope": "walmart", "text": "All 45 stores together were $44,169,616 against a forecast of $46,628,419 (-5.3%), and 36 of 45 stores were below the forecast. It was the weakest of the 15 test weeks.", "evidence": ["walmart_week"]},
+  {"title": "Texas stores fell too", "scope": "region", "text": "13 of 13 other Texas stores were also below the ML forecast in Stationery and Paper Goods, and 12 of 13 in Health & Beauty Aids, Household Chemicals and Home Management / Storage.", "evidence": ["dept_3", "dept_4", "dept_2", "dept_13", "dept_74"]},
+  {"title": "Back-to-school lift came early", "scope": "report", "text": "Walmart's Q3 call said \"Back to school activities drove sales early in the quarter\", so by mid-September that seasonal lift may have been fading. This is about Walmart U.S. as a whole.", "evidence": ["P2"]},
+  {"title": "Dallas Fed: lighter inventories", "scope": "report", "text": "The Dallas Fed's Aug 29, 2012 Beige Book said \"Inventories were lighter than desired\" and that political uncertainty was hampering consumer confidence. It describes the district as a whole, not this store.", "evidence": ["P6"]},
+  {"title": "Pharmacy drop is local", "scope": "store", "text": "Pharmacy was $6,914 below the ML forecast (-15.0%), the lowest of 45 stores, while only 11 of 44 other stores were below and all stores together were +5.2%.", "evidence": ["dept_38"]}
+ ],
+ "departments": [
+  {"department": "Dept 3 Stationery", "what_supports_it": "Store 39 was $12,330 below the ML forecast (-42.1%); 43 of 44 other stores and 13 of 13 Texas stores were also below, so the drop is widely shared."},
+  {"department": "Dept 2 Health & Beauty Aids", "what_supports_it": "Store 39 was $10,121 below the ML forecast (-12.4%); 40 of 44 other stores and 12 of 13 Texas stores were also below."},
+  {"department": "Dept 95 DSD Grocery, Snacks & Beverages", "what_supports_it": "Store 39 was $7,979 below the ML forecast (-6.7%), close to the chain's -6.4%; 37 of 44 other stores were also below."},
+  {"department": "Dept 38 Pharmacy", "what_supports_it": "Store 39 was $6,914 below the ML forecast (-15.0%), the lowest of 45 stores, while all stores together were +5.2% and 5 of 13 Texas stores were below. This points to something local."}
+ ],
+ "not_found": "No report or data point names Store 39, its pharmacy, stock or staffing, so nothing in the data says why Pharmacy fell here while most stores grew.",
+ "next_steps": [
+  "Check Pharmacy prescription counts, staffing and any closed hours in the week ending Sep 14, 2012.",
+  "Compare Stationery and Paper Goods stock on hand with what sold that week.",
+  "Ask the store about local events or competitor pharmacy openings that week.",
+  "Check that the week's department sales were entered correctly at Store 39."
+ ],
+ "data_needed": ["Pharmacy prescription counts and staffing for that week.", "Stock and delivery records for Stationery and Paper Goods.", "Local competitor activity near Store 39."]
+}

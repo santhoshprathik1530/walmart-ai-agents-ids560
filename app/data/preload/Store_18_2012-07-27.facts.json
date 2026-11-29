@@ -1,0 +1,453 @@
+{
+ "facts": {
+  "case": {
+   "store": 18,
+   "store_type": "B",
+   "store_size": "120,653 sq ft",
+   "region": "New England (PADD 1A)",
+   "fed_district": "Boston Fed (1st District)",
+   "week_ending": "Jul 27, 2012",
+   "walmart_quarter": "FY2013 Q2",
+   "holiday_week": "none",
+   "ml_priority_rank": "14 of 127",
+   "ml_status": "Needs analyst review (root cause not verified)",
+   "flagged_departments": 11,
+   "total_below_forecast": "$79,280 in the flagged departments (ML estimate, not a verified loss)",
+   "store_threshold": "Global MAD (one threshold for all stores)",
+   "detector": "Extra Trees forecast with a Global MAD threshold; flagged by: Extra Trees + Global MAD only"
+  },
+  "evidence": [
+   {
+    "id": "dept_11",
+    "kind": "ML flag",
+    "label": "Dept 11 Hardware (Hardlines unit; name high confidence)",
+    "actual": "$11,988",
+    "ml_forecast": "$31,254",
+    "below_forecast": "$19,266 (-61.6%)",
+    "same_department_all_stores": "31 of 44 other stores were below the ML forecast in this department that week (median -11.2%, all together -14.8%); this store -61.6%, number 2 from the bottom of 45",
+    "same_department_same_region": "New England (PADD 1A) (region publicly inferred): 5 of 5 other stores below the ML forecast (Store 22 -44.2%; Store 40 -39.8%; Store 29 -35.6%; Store 26 -31.0%; Store 23 -30.5%)"
+   },
+   {
+    "id": "dept_38",
+    "kind": "ML flag",
+    "label": "Dept 38 Pharmacy (Rx) (Health & Wellness unit; name high confidence)",
+    "actual": "$47,934",
+    "ml_forecast": "$63,650",
+    "below_forecast": "$15,716 (-24.7%)",
+    "same_department_all_stores": "27 of 44 other stores were below the ML forecast in this department that week (median -1.6%, all together -1.6%); this store -24.7%, number 2 from the bottom of 45",
+    "same_department_same_region": "New England (PADD 1A) (region publicly inferred): 4 of 5 other stores below the ML forecast (Store 29 -10.1%; Store 22 -4.2%; Store 23 -1.9%; Store 26 -0.4%; Store 40 +21.5%)"
+   },
+   {
+    "id": "dept_23",
+    "kind": "ML flag",
+    "label": "Dept 23 Menswear (Apparel unit; name medium confidence)",
+    "actual": "$32,025",
+    "ml_forecast": "$40,342",
+    "below_forecast": "$8,317 (-20.6%)",
+    "same_department_all_stores": "28 of 40 other stores were below the ML forecast in this department that week (median -4.8%, all together -6.0%); this store -20.6%, number 2 from the bottom of 41",
+    "same_department_same_region": "New England (PADD 1A) (region publicly inferred): 4 of 5 other stores below the ML forecast (Store 22 -24.0%; Store 29 -17.2%; Store 26 -14.0%; Store 23 -11.3%; Store 40 +2.1%)"
+   },
+   {
+    "id": "dept_58",
+    "kind": "ML flag",
+    "label": "Dept 58 Wireless Services (Entertainment unit; name medium confidence)",
+    "actual": "$3,275",
+    "ml_forecast": "$10,681",
+    "below_forecast": "$7,406 (-69.3%)",
+    "same_department_all_stores": "13 of 22 other stores were below the ML forecast in this department that week (median -13.5%, all together -16.0%); this store -69.3%, number 2 from the bottom of 23",
+    "same_department_same_region": "New England (PADD 1A) (region publicly inferred): 2 of 3 other stores below the ML forecast (Store 22 -60.9%; Store 40 -50.3%; Store 23 +24.4%)"
+   },
+   {
+    "id": "dept_2",
+    "kind": "ML flag",
+    "label": "Dept 2 Health & Beauty Aids (Grocery unit; name high confidence)",
+    "actual": "$54,474",
+    "ml_forecast": "$59,909",
+    "below_forecast": "$5,435 (-9.1%)",
+    "same_department_all_stores": "36 of 44 other stores were below the ML forecast in this department that week (median -3.3%, all together -3.3%); this store -9.1%, number 1 from the bottom of 45",
+    "same_department_same_region": "New England (PADD 1A) (region publicly inferred): 4 of 5 other stores below the ML forecast (Store 23 -5.1%; Store 29 -3.8%; Store 40 -2.8%; Store 22 -2.6%; Store 26 +1.3%)"
+   },
+   {
+    "id": "dept_95",
+    "kind": "ML flag",
+    "label": "Dept 95 DSD Grocery, Snacks & Beverages (Grocery unit; name high confidence)",
+    "actual": "$56,370",
+    "ml_forecast": "$61,747",
+    "below_forecast": "$5,378 (-8.7%)",
+    "same_department_all_stores": "39 of 44 other stores were below the ML forecast in this department that week (median -5.3%, all together -5.7%); this store -8.7%, number 9 from the bottom of 45",
+    "same_department_same_region": "New England (PADD 1A) (region publicly inferred): 5 of 5 other stores below the ML forecast (Store 22 -9.2%; Store 23 -8.6%; Store 29 -7.4%; Store 26 -3.5%; Store 40 -0.7%)"
+   },
+   {
+    "id": "dept_92",
+    "kind": "ML flag",
+    "label": "Dept 92 Dry Grocery (Grocery unit; name high confidence)",
+    "actual": "$57,960",
+    "ml_forecast": "$61,805",
+    "below_forecast": "$3,845 (-6.2%)",
+    "same_department_all_stores": "33 of 44 other stores were below the ML forecast in this department that week (median -3.5%, all together -3.5%); this store -6.2%, number 10 from the bottom of 45",
+    "same_department_same_region": "New England (PADD 1A) (region publicly inferred): 4 of 5 other stores below the ML forecast (Store 29 -6.7%; Store 22 -6.1%; Store 23 -1.7%; Store 40 -1.5%; Store 26 +0.2%)"
+   },
+   {
+    "id": "dept_25",
+    "kind": "ML flag",
+    "label": "Dept 25 Shoes (Apparel unit; name medium confidence)",
+    "actual": "$12,151",
+    "ml_forecast": "$15,788",
+    "below_forecast": "$3,636 (-23.0%)",
+    "same_department_all_stores": "38 of 42 other stores were below the ML forecast in this department that week (median -11.0%, all together -10.0%); this store -23.0%, number 6 from the bottom of 43",
+    "same_department_same_region": "New England (PADD 1A) (region publicly inferred): 5 of 5 other stores below the ML forecast (Store 29 -26.3%; Store 23 -18.0%; Store 40 -14.3%; Store 22 -13.9%; Store 26 -5.9%)"
+   },
+   {
+    "id": "dept_46",
+    "kind": "ML flag",
+    "label": "Dept 46 Cosmetics (Grocery unit; name medium confidence)",
+    "actual": "$20,857",
+    "ml_forecast": "$24,340",
+    "below_forecast": "$3,483 (-14.3%)",
+    "same_department_all_stores": "39 of 44 other stores were below the ML forecast in this department that week (median -7.6%, all together -8.7%); this store -14.3%, number 5 from the bottom of 45",
+    "same_department_same_region": "New England (PADD 1A) (region publicly inferred): 4 of 5 other stores below the ML forecast (Store 23 -19.3%; Store 26 -10.4%; Store 40 -9.3%; Store 22 -8.5%; Store 29 +1.0%)"
+   },
+   {
+    "id": "dept_72",
+    "kind": "ML flag",
+    "label": "Dept 72 Electronics (Entertainment unit; name high confidence)",
+    "actual": "$35,043",
+    "ml_forecast": "$38,487",
+    "below_forecast": "$3,443 (-8.9%)",
+    "same_department_all_stores": "25 of 41 other stores were below the ML forecast in this department that week (median -4.3%, all together -0.0%); this store -8.9%, number 11 from the bottom of 42",
+    "same_department_same_region": "New England (PADD 1A) (region publicly inferred): 3 of 5 other stores below the ML forecast (Store 40 -22.7%; Store 23 -7.2%; Store 29 -2.6%; Store 22 +7.8%; Store 26 +13.8%)"
+   },
+   {
+    "id": "dept_79",
+    "kind": "ML flag",
+    "label": "Dept 79 Infant Consumables (Grocery unit; name high confidence)",
+    "actual": "$19,251",
+    "ml_forecast": "$22,605",
+    "below_forecast": "$3,354 (-14.8%)",
+    "same_department_all_stores": "36 of 44 other stores were below the ML forecast in this department that week (median -7.0%, all together -6.5%); this store -14.8%, number 4 from the bottom of 45",
+    "same_department_same_region": "New England (PADD 1A) (region publicly inferred): 3 of 5 other stores below the ML forecast (Store 29 -8.7%; Store 23 -5.4%; Store 22 -3.0%; Store 26 +2.0%; Store 40 +4.5%)"
+   },
+   {
+    "id": "this_store",
+    "kind": "ML forecast",
+    "label": "All of Store 18's departments that week",
+    "value": "55 of 67 departments below the ML forecast; the store as a whole $924,550 vs $1,049,193 forecast (-11.9%)"
+   },
+   {
+    "id": "walmart_week",
+    "kind": "ML forecast",
+    "label": "All 45 stores that week",
+    "value": "$44,084,063 vs $46,419,912 forecast (-5.0%); 43 of 45 stores below the forecast; number 2 from the bottom of the 15 test weeks (median week -0.4%)"
+   },
+   {
+    "id": "outside",
+    "kind": "data",
+    "label": "Outside factors that week (vs the median of the 4 weeks before)",
+    "value": "holiday: none; local fuel price $3.70/gal vs $3.57; temperature 73\u00b0F vs 76\u00b0F; unemployment 8.5% vs 8.5%"
+   },
+   {
+    "id": "markdowns",
+    "kind": "data",
+    "label": "Markdowns recorded for the whole store this week",
+    "value": "$12,904 across 5 fields. Store-level only: cannot be tied to a department."
+   },
+   {
+    "id": "walmart_quarter",
+    "kind": "report",
+    "label": "Walmart U.S. comparable sales reported for FY2013 Q2",
+    "value": "+2.2%"
+   }
+  ],
+  "passages": [
+   {
+    "id": "P1",
+    "source": "Walmart FY13 Q2 earnings release",
+    "date": "Aug 16, 2012",
+    "district": "National",
+    "kind": "Walmart-level context",
+    "text": "During the 13-week period, both comp ticket and traffic rose for Walmart U.S., and both grocery and general merchandise had positive comp sales. \"Our comp sales momentum continued through the second quarter, with July being one of our strongest months. All three geographic business units and all store formats had positive comp sales. Customers are responding to our continued focus on providing the right assortment at everyday low prices and are shopping the entire store,\" said Bill Simon, Walmart U.S. president and chief executive officer. \"We have a powerful strategy and I'm confident in our ability to deliver sustained strong financial performance.\" For the 4-5-4 period from July 28 through October 26, Walmart U.S. expects comparable store sales to range from 1.0 percent to 3.0 percent."
+   },
+   {
+    "id": "P2",
+    "source": "Walmart FY13 Q2 earnings call transcript",
+    "date": "Aug 16, 2012",
+    "district": "National",
+    "kind": "Walmart-level context",
+    "text": "Our health & wellness business also performed well, delivering a low single-digit positive comp. In OTC, our broadened assortment, particularly our focus on opening price point, resonated well with customers and drove growth through the quarter. As expected, our prescription business experienced an increase in brand-to-generic conversion, as drugs such as Plavix and Lipitor were affected by new generic offerings. While this has had an impact on top line sales, we benefited in profitability. More importantly, these generic drugs provide an opportunity to help our customers live better by lowering the cost of their prescriptions. As generic conversions accelerate in the third and fourth quarters, we'll continue to actively manage through the transitions and deliver additional value for our customers."
+   },
+   {
+    "id": "P3",
+    "source": "Walmart FY13 Q2 earnings call transcript",
+    "date": "Aug 16, 2012",
+    "district": "National",
+    "kind": "Walmart-level context",
+    "text": "Health and wellness continues to be a key traffic driver as well and overall delivered a mid single-digit comp increase. Hearing aid centers achieved double-digit comps for the quarter. We had mid single-digit comps in OTC and low single-digit comps in prescriptions. Like Walmart U.S., the recent availability of popular prescriptions that have moved from branded to generic status negatively impacted overall sales, but drove profitability and unit volume. Rx script count was up mid single-digits, and we expect this trend to continue."
+   },
+   {
+    "id": "P4",
+    "source": "Federal Reserve Beige Book, Aug 29, 2012",
+    "date": "Aug 29, 2012",
+    "district": "National",
+    "kind": "Regional / macro context",
+    "text": "Consumer Spending and Tourism Most Districts reported that retail spending in July and early August was up compared with the previous Beige Book. New York and San Francisco noted strengthening sales compared with a softer May and June, although in San Francisco's case, the rise was only \"a bit further.\" Philadelphia, Richmond, Minneapolis, and Kansas City reported stronger retail sales, while Cleveland, Chicago, St. Louis, and Dallas all said that sales were up \"slightly.\" In the Atlanta District, most retail contacts reported slower sales, while Boston's retail contacts provided a mixed assessment."
+   },
+   {
+    "id": "P5",
+    "source": "Federal Reserve Beige Book, Aug 29, 2012",
+    "date": "Aug 29, 2012",
+    "district": "Boston Fed District",
+    "kind": "Regional / macro context",
+    "text": "Retail and Tourism First District retail contacts offer a very mixed take on economic conditions in the region. Demand remains strong for adult clothing, but spending on durable items such as furniture and electronics continues to be lower than earlier in the year. Some companies cite disappointing sales during the last six weeks, while others report some upside surprises. Sales results range from low single-digit declines to high single-digit increases compared with a year earlier. Some contacts say that consumer sentiment has become more negative, while others observe that consumers are \"coming back.\" Retailers note wholesale prices remain flat so they are holding selling prices steady. Respondents still express uncertainty about the direction of the U.S. economy and say they expect little improvement over the next six to eight months."
+   },
+   {
+    "id": "P6",
+    "source": "Federal Reserve Beige Book, Jul 18, 2012",
+    "date": "Jul 18, 2012",
+    "district": "Boston Fed District",
+    "kind": "Regional / macro context",
+    "text": "Retail First District retail contacts report that sales range from slightly below to slightly above year-ago levels. Consumer spending continues to be strong for adult clothing and shoes, but spending on furniture and electronics has recently slowed relative to the pace earlier in the year. All of the contacts report that prices seem to be holding steady, and they do not anticipate much inflation or price volatility in the near future. The contacts continue to expect low positive single digit percentage sales increases for 2012, although the final results will depend on holiday shopping. Many contacts feel that there is a lot of macroeconomic uncertainty and expect aggregate growth to be sluggish through the rest of 2012 and into early 2013."
+   }
+  ]
+ },
+ "plan": {
+  "focus": [
+   "dept_11",
+   "dept_38",
+   "dept_23"
+  ],
+  "queries": [
+   {
+    "name": "hardware",
+    "text": "What did Walmart's FY2013 Q2 earnings release or call (quarter ending July 2012) say about hardware, hardlines, or home improvement sales?",
+    "hits": [
+     "WMT-FY13Q2-CALL::National::s56",
+     "WMT-FY13Q2-RELEASE::National::s6",
+     "WMT-FY13Q2-RELEASE::National::s17",
+     "WMT-FY13Q2-RELEASE::National::s5",
+     "WMT-FY13Q2-RELEASE::National::s3",
+     "WMT-FY13Q2-RELEASE::National::s18",
+     "WMT-FY13Q2-CALL::National::s43",
+     "WMT-FY13Q2-CALL::National::s90",
+     "WMT-FY13Q2-CALL::National::s78"
+    ]
+   },
+   {
+    "name": "pharmacy",
+    "text": "What did Walmart report about pharmacy or prescription (Rx) sales and Health & Wellness results for May through July 2012?",
+    "hits": [
+     "WMT-FY13Q2-CALL::National::s54",
+     "WMT-FY13Q2-CALL::National::s105",
+     "WMT-FY13Q2-RELEASE::National::s17",
+     "WMT-FY13Q2-CALL::National::s55",
+     "WMT-FY13Q2-10Q::National::s131",
+     "WMT-AR-FY2013::National::s9"
+    ]
+   },
+   {
+    "name": "newengland",
+    "text": "What did the July 2012 Beige Book (Boston Fed, 1st District) or other New England reports say about retail sales, apparel, and consumer spending?",
+    "hits": [
+     "BB-2012-07-18::Boston::s1",
+     "BB-2012-08-29::National::s8",
+     "BB-2012-07-18::National::s8",
+     "BB-2012-08-29::Boston::s1",
+     "BB-2012-08-29::Boston::s0",
+     "BB-2012-07-18::Boston::s7",
+     "BB-2012-08-29::National::s9",
+     "BB-2012-07-18::Boston::s0",
+     "BB-2012-08-29::Boston::s15",
+     "BB-2012-08-29::National::s4"
+    ]
+   },
+   {
+    "name": "wmt_general",
+    "text": "Walmart U.S. general merchandise comp sales increased or decreased this quarter",
+    "fixed": true,
+    "hits": [
+     "WMT-FY13Q2-CALL::National::s23",
+     "WMT-FY13Q2-RELEASE::National::s17",
+     "WMT-FY13Q2-CALL::National::s34",
+     "WMT-FY13Q2-10Q::National::s126",
+     "WMT-FY13Q2-RELEASE::National::s18",
+     "WMT-FY13Q2-CALL::National::s56",
+     "WMT-AR-FY2013::National::s55",
+     "WMT-FY13Q2-CALL::National::s85",
+     "WMT-FY13Q2-CALL::National::s68",
+     "WMT-FY13Q2-CALL::National::s100"
+    ]
+   },
+   {
+    "name": "fed_general",
+    "text": "Retail sales and consumer spending on general merchandise",
+    "fixed": true,
+    "hits": [
+     "WMT-10K-FY2013::National::s27",
+     "BB-2012-07-18::National::s8",
+     "BB-2012-08-29::National::s8",
+     "WMT-FY13Q2-RELEASE::National::s17",
+     "BB-2012-07-18::Boston::s1",
+     "WMT-10K-FY2013::National::s39",
+     "BB-2012-08-29::National::s9",
+     "WMT-10K-FY2013::National::s94",
+     "BB-2012-08-29::Boston::s1",
+     "WMT-FY13Q2-CALL::National::s61"
+    ]
+   },
+   {
+    "name": "wmt_pharmacy",
+    "text": "Walmart U.S. pharmacy prescriptions and generic drugs comp sales increased or decreased this quarter",
+    "fixed": true,
+    "hits": [
+     "WMT-FY13Q2-CALL::National::s54",
+     "WMT-FY13Q2-CALL::National::s105",
+     "WMT-FY13Q2-CALL::National::s23",
+     "WMT-FY13Q2-CALL::National::s34",
+     "WMT-FY13Q2-CALL::National::s68",
+     "WMT-FY13Q2-CALL::National::s44",
+     "WMT-FY13Q2-RELEASE::National::s17",
+     "WMT-FY13Q2-CALL::National::s80",
+     "WMT-FY13Q2-CALL::National::s85"
+    ]
+   },
+   {
+    "name": "fed_pharmacy",
+    "text": "Retail sales and consumer spending on pharmacy prescriptions and generic drugs",
+    "fixed": true,
+    "hits": [
+     "WMT-FY13Q2-CALL::National::s54",
+     "WMT-FY13Q2-CALL::National::s7",
+     "WMT-FY13Q2-CALL::National::s105",
+     "BB-2012-08-29::National::s8",
+     "WMT-FY13Q2-10Q::National::s27",
+     "BB-2012-07-18::Boston::s1",
+     "BB-2012-07-18::National::s8",
+     "BB-2012-08-29::National::s9"
+    ]
+   }
+  ],
+  "why": "Dept 11 (-$19,266), Dept 38 (-$15,716), and Dept 23 (-$8,317) have the three largest dollar gaps, and the queries target their categories plus the New England consumer backdrop for the week ending Jul 27, 2012.",
+  "llm": {
+   "model": "anthropic/claude-haiku-5.5",
+   "ms": 3943,
+   "tokens_in": 2316,
+   "tokens_out": 821
+  }
+ },
+ "rag": {
+  "passages": [
+   {
+    "id": "P1",
+    "source": "Walmart FY13 Q2 earnings release",
+    "date": "Aug 16, 2012",
+    "district": "National",
+    "kind": "Walmart-level context",
+    "section": "Sam's Club",
+    "url": "https://www.sec.gov/Archives/edgar/data/104169/000119312512358182/d397942dex991.htm",
+    "chunk_id": "WMT-FY13Q2-RELEASE::National::s17",
+    "queries": [
+     "fed_general",
+     "hardware",
+     "pharmacy",
+     "wmt_general",
+     "wmt_pharmacy"
+    ],
+    "text": "During the 13-week period, both comp ticket and traffic rose for Walmart U.S., and both grocery and general merchandise had positive comp sales. \"Our comp sales momentum continued through the second quarter, with July being one of our strongest months. All three geographic business units and all store formats had positive comp sales. Customers are responding to our continued focus on providing the right assortment at everyday low prices and are shopping the entire store,\" said Bill Simon, Walmart U.S. president and chief executive officer. \"We have a powerful strategy and I'm confident in our ability to deliver sustained strong financial performance.\" For the 4-5-4 period from July 28 through October 26, Walmart U.S. expects comparable store sales to range from 1.0 percent to 3.0 percent."
+   },
+   {
+    "id": "P2",
+    "source": "Walmart FY13 Q2 earnings call transcript",
+    "date": "Aug 16, 2012",
+    "district": "National",
+    "kind": "Walmart-level context",
+    "section": "Now, let's turn it over to our operating segments. We'll start with Walmart U.S. Bill \u2026",
+    "url": "https://stock.walmart.com/_assets/_8c8425b76a1d46bbbbc16466da2a6b9c/walmart/db/938/9438/transcript_management_call/Q2+2013+Earnings+Call.pdf",
+    "chunk_id": "WMT-FY13Q2-CALL::National::s54",
+    "queries": [
+     "fed_pharmacy",
+     "pharmacy",
+     "wmt_pharmacy"
+    ],
+    "text": "Our health & wellness business also performed well, delivering a low single-digit positive comp. In OTC, our broadened assortment, particularly our focus on opening price point, resonated well with customers and drove growth through the quarter. As expected, our prescription business experienced an increase in brand-to-generic conversion, as drugs such as Plavix and Lipitor were affected by new generic offerings. While this has had an impact on top line sales, we benefited in profitability. More importantly, these generic drugs provide an opportunity to help our customers live better by lowering the cost of their prescriptions. As generic conversions accelerate in the third and fourth quarters, we'll continue to actively manage through the transitions and deliver additional value for our customers."
+   },
+   {
+    "id": "P3",
+    "source": "Walmart FY13 Q2 earnings call transcript",
+    "date": "Aug 16, 2012",
+    "district": "National",
+    "kind": "Walmart-level context",
+    "section": "Sam's Club Rosalind Brewer",
+    "url": "https://stock.walmart.com/_assets/_8c8425b76a1d46bbbbc16466da2a6b9c/walmart/db/938/9438/transcript_management_call/Q2+2013+Earnings+Call.pdf",
+    "chunk_id": "WMT-FY13Q2-CALL::National::s105",
+    "queries": [
+     "fed_pharmacy",
+     "pharmacy",
+     "wmt_pharmacy"
+    ],
+    "text": "Health and wellness continues to be a key traffic driver as well and overall delivered a mid single-digit comp increase. Hearing aid centers achieved double-digit comps for the quarter. We had mid single-digit comps in OTC and low single-digit comps in prescriptions. Like Walmart U.S., the recent availability of popular prescriptions that have moved from branded to generic status negatively impacted overall sales, but drove profitability and unit volume. Rx script count was up mid single-digits, and we expect this trend to continue."
+   },
+   {
+    "id": "P4",
+    "source": "Federal Reserve Beige Book, Aug 29, 2012",
+    "date": "Aug 29, 2012",
+    "district": "National",
+    "kind": "Regional / macro context",
+    "section": "Full Report",
+    "url": "https://www.federalreserve.gov/monetarypolicy/beigebook/beigebook201208.htm",
+    "chunk_id": "BB-2012-08-29::National::s8",
+    "queries": [
+     "fed_general",
+     "fed_pharmacy",
+     "newengland"
+    ],
+    "text": "Consumer Spending and Tourism Most Districts reported that retail spending in July and early August was up compared with the previous Beige Book. New York and San Francisco noted strengthening sales compared with a softer May and June, although in San Francisco's case, the rise was only \"a bit further.\" Philadelphia, Richmond, Minneapolis, and Kansas City reported stronger retail sales, while Cleveland, Chicago, St. Louis, and Dallas all said that sales were up \"slightly.\" In the Atlanta District, most retail contacts reported slower sales, while Boston's retail contacts provided a mixed assessment."
+   },
+   {
+    "id": "P5",
+    "source": "Federal Reserve Beige Book, Aug 29, 2012",
+    "date": "Aug 29, 2012",
+    "district": "Boston Fed District",
+    "kind": "Regional / macro context",
+    "section": "",
+    "url": "https://www.federalreserve.gov/monetarypolicy/beigebook/beigebook201208.htm",
+    "chunk_id": "BB-2012-08-29::Boston::s1",
+    "queries": [
+     "fed_general",
+     "newengland"
+    ],
+    "text": "Retail and Tourism First District retail contacts offer a very mixed take on economic conditions in the region. Demand remains strong for adult clothing, but spending on durable items such as furniture and electronics continues to be lower than earlier in the year. Some companies cite disappointing sales during the last six weeks, while others report some upside surprises. Sales results range from low single-digit declines to high single-digit increases compared with a year earlier. Some contacts say that consumer sentiment has become more negative, while others observe that consumers are \"coming back.\" Retailers note wholesale prices remain flat so they are holding selling prices steady. Respondents still express uncertainty about the direction of the U.S. economy and say they expect little improvement over the next six to eight months."
+   },
+   {
+    "id": "P6",
+    "source": "Federal Reserve Beige Book, Jul 18, 2012",
+    "date": "Jul 18, 2012",
+    "district": "Boston Fed District",
+    "kind": "Regional / macro context",
+    "section": "",
+    "url": "https://www.federalreserve.gov/monetarypolicy/beigebook/beigebook201207.htm",
+    "chunk_id": "BB-2012-07-18::Boston::s1",
+    "queries": [
+     "fed_general",
+     "fed_pharmacy",
+     "newengland"
+    ],
+    "text": "Retail First District retail contacts report that sales range from slightly below to slightly above year-ago levels. Consumer spending continues to be strong for adult clothing and shoes, but spending on furniture and electronics has recently slowed relative to the pace earlier in the year. All of the contacts report that prices seem to be holding steady, and they do not anticipate much inflation or price volatility in the near future. The contacts continue to expect low positive single digit percentage sales increases for 2012, although the final results will depend on holiday shopping. Many contacts feel that there is a lot of macroeconomic uncertainty and expect aggregate growth to be sluggish through the rest of 2012 and into early 2013."
+   }
+  ],
+  "ms": 3944,
+  "candidates": 39,
+  "filter": {
+   "start": "2012-07-06",
+   "end": "2012-07-27",
+   "districts": [
+    "National",
+    "Boston"
+   ]
+  }
+ },
+ "rules": "You support a Walmart analyst who reviews store-weeks flagged by the ML model. The ML model defines the exception: its forecast, the store's threshold and the flagged departments are given and are NOT questioned. Never say the flag is wrong, that the forecast is the problem, or that no action is needed. Your only job: find evidence that supports or explains the flagged drops, and say plainly where none was found. Look at: Walmart overall that week (walmart_week, walmart_quarter), the same department at other stores and in the same region, this store's other departments (this_store), outside factors (holiday, fuel, temperature, unemployment), and the report passages. A drop shared by many stores or the region points to a wider cause (category, economy, weather, calendar); a drop only at this store points to something local (stock, staffing, execution, local competition). The ML model's own notes (ml_notes) may be mentioned as the ML model's notes. Write short, plain sentences for a store manager: no jargon, no ids or field names in the text (name the department and the report), dates like 'Aug 31, 2012'. Use ONLY the facts in the JSON. Copy every number exactly as written; do not calculate, round or convert. Quote a passage only by copying its words exactly inside quotation marks. Rules you must follow: Do not claim markdown causality. Do not treat modeled shortfalls as verified revenue losses. Do not infer department-level markdown activity from store-level fields. Do not equate anomaly scores with probabilities. Distinguish actual observations, derived fields and model estimates. Do not fabricate historical comparisons or retrieved documents. No verified anomaly ground-truth labels. Never say a cause is verified, confirmed or proven: these are possible reasons. Say 'below the ML forecast', never 'lost sales' or 'lost revenue'. Markdowns are recorded for the whole store; never say they caused or explain a department's drop. Reports describe Walmart or a Fed district as a whole, not this store. evidence_found: 'Strong' if the sales data or a report points at these departments or their category in this period; 'Some' if only general evidence (Walmart overall, the economy, weather, a holiday); 'Little' if nothing beyond the ML numbers. Give 2 to 6 findings. Each finding has a scope: 'walmart' (all stores that week or the quarter), 'department' (the same department at other stores), 'region', 'store' (this store's other departments), 'outside' (holiday, fuel, weather, unemployment), 'report' (a Walmart or Fed report; must cite a passage id like P1) or 'ml_note' (the ML model's own notes). Each finding lists the ids it uses (evidence ids like 'dept_92', 'walmart_week', or passage ids like 'P2'). Under departments, cover the departments with the largest gaps (at least the first one listed). next_steps are checks the store or analyst can make on the store side (stock and deliveries, staffing, pricing and displays, local events or competitors, data entry); never question, or ask anyone to review, the ML forecast, notes or signals. Use only ids that appear in the JSON (evidence ids, 'case', passage ids); an ml_note finding cites the department ids it is about (e.g. 'dept_92'). Reply with JSON only: {\"evidence_found\": \"Strong|Some|Little\", \"summary\": \"2-3 sentences\", \"findings\": [{\"title\": \"max 6 words\", \"scope\": \"...\", \"text\": \"1-2 sentences\", \"evidence\": [\"id\", ...]}], \"departments\": [{\"department\": \"Dept 92 Dry Grocery\", \"what_supports_it\": \"1-2 sentences\"}], \"not_found\": \"one sentence: what was looked for and not found\", \"next_steps\": [\"short action for the analyst\", ...], \"data_needed\": [\"what data would confirm a cause\"]}",
+ "top_depts": [
+  11,
+  38,
+  23
+ ]
+}

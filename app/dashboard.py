@@ -1,699 +1,810 @@
-"""Forecasting Exception Investigation: the store dashboard for the ML model's flagged store-weeks (v4, 127 store-weeks).
+"""Sales Exceptions: the store app for the ML model's flagged store-weeks (v4, 127 store-weeks). Rebuilt 2026-11-29.
 
-    python3 -m streamlit run dashboard.py        (run from app/; answers come from data/agent_outputs_v3_v4.json)
+    python3 -m streamlit run dashboard.py          (from app/; reads data/insights_v4.json, built by agents/insights.py)
 
-The ML model defines the exception; the agent only looks for evidence that supports each flag (Santhosh, 2026-10-31).
-UX pass 2026-11-02: the answer comes first. Home is one scannable list (column headers once, the $ gap and the evidence
-strength stand out); the case page leads with the agent's short answer, puts 'Why' next to 'What to check', and moves the
-charts into two tabs and the technical detail (and the live re-run) behind one panel.
+The ML model decides what is an exception (flag, departments, priority). The AI agent answers the store user's question
+for every flagged week: is the drop Walmart-wide (no store action), region-wide (for the regional team) or only this
+store (the store should act), is the whole store down, what do Walmart's and the Fed's reports say, and what to check.
 
-Home:  tiles, filters (Show / Store / Region / Week / Category), the weeks in the ML model's priority order.
-Case:  answer card (status, evidence strength, summary) · tiles · Why it may have happened | What to check
-       · Where the gap is (tabs: by department, other stores) · Ask a question · 'How the agent got this answer'.
-Live:  'Run the agent' runs the six steps now and shows each one (saved to data/agent_outputs_v3_v4_live.json; a
-       failed run never replaces a saved answer).
+Users (demo sign-in, ?u=...): store27 = Store 27 manager, nyregion = New York State regional manager,
+txregion = Texas regional manager, national = national sales analyst (also sees the agent's steps and the LLM run).
 """
 from __future__ import annotations
 
 import base64
-import re
 import html
-import os
+import json
 from pathlib import Path
 
-os.environ.setdefault("AGENT_CASE_SET", "v4")          # the ML model's final package; must be set before agents load
-
-import pandas as pd                                   # noqa: E402
-import plotly.graph_objects as go                     # noqa: E402
-import streamlit as st                                # noqa: E402
-
-from agents import pipeline_v3 as P                   # noqa: E402
-from agents import support                            # noqa: E402
+import pandas as pd
+import plotly.graph_objects as go
+import streamlit as st
 
 APP = Path(__file__).parent
-st.set_page_config(page_title="Forecasting Exception Investigation", page_icon="🛒", layout="wide", initial_sidebar_state="collapsed")
+DATA = APP / "data"
+st.set_page_config(page_title="Sales Exceptions · Walmart", page_icon="🛒", layout="wide",
+                   initial_sidebar_state="collapsed")
 
-# Walmart brand: True Blue, Bentonville Blue (navy) and Spark Yellow on white
+# Walmart brand colours
 BLUE, NAVY, SPARK, INK, GREY, LINE, LIGHT, SKY = ("#0053E2", "#001E60", "#FFC220", "#1A1A1A", "#5A5F66", "#E3E6EA",
-                                                  "#F5F7FA", "#EEF4FE")
-STATUS = {  # shown status -> (icon, text colour, background)
-    "Needs analyst review": ("◆", NAVY, "#E6EEFC"),
-    "Analyst review required": ("◆", NAVY, "#E6EEFC"),
-    "Answer needs a check": ("◐", "#8A4B00", "#FDF1E3"),
-    "Try again": ("↻", GREY, LIGHT),
-    "Not run yet": ("○", GREY, LIGHT),
+                                                  "#F5F7FA", "#EAF1FF")
+RED, RED_BG, GOLD, GOLD_BG = "#C8102E", "#FDECEE", "#7A5200", "#FFF4D1"
+TONE = {  # where the drop sits -> (label, colour, background, chip text)
+    "chain": ("Walmart-wide", BLUE, SKY, "Walmart-wide"),
+    "region": ("Region-wide", GOLD, GOLD_BG, "Region-wide"),
+    "store": ("Only this store", RED, RED_BG, "Store issue"),
 }
-TAG = {"walmart": "Walmart overall", "department": "Same department, other stores", "region": "Same region",
-       "store": "This store", "outside": "Outside factors", "report": "Walmart / Fed report", "ml_note": "ML model's note"}
-EDGE = {"walmart": BLUE, "department": BLUE, "region": BLUE, "store": NAVY, "report": SPARK}   # finding card accent
-LEVEL = {"Strong": 3, "Some": 2, "Little": 1}
-ML_STATUS = {"Needs analyst review", "Analyst review required"}           # the ML model's status on every flagged week
-WIDER = ("Wider market: in that department, more than half of the other stores and of the same-region stores were also "
-         "below the ML forecast that week.")
-UIC_RED = "#D50032"
-TEAM = ["Veronica Dinh", "Michaela Dennis", "Santhosh Kasam", "Labeeb Ahmed"]   # photos: assets/team/<first_last>.jpg|png
+BAR = {"chain": BLUE, "region": SPARK, "store": RED}
 
+USERS = {
+    "store27": dict(name="Store 27 manager", badge="27", scope="store", store=27, blurb="Store 27 · New York State"),
+    "nyregion": dict(name="New York regional manager", badge="NY", scope="region", region="New York State",
+                     blurb="Stores 15, 19, 24 and 27"),
+    "txregion": dict(name="Texas regional manager", badge="TX", scope="region", region="Texas",
+                     blurb="14 Texas stores"),
+    "national": dict(name="National sales analyst", badge="US", scope="all",
+                     blurb="All 45 stores, plus how the agent works"),
+}
+TEAM = ["Veronica Dinh", "Michaela Dennis", "Santhosh Kasam", "Labeeb Ahmed"]
+
+# ------------------------------------------------------------------------------------------------ style
 st.markdown(f"""<style>
-  .stApp {{background:#FFFFFF;}}
-  header[data-testid="stHeader"] {{background:transparent;}}
-  .block-container {{padding:1rem 2.5rem 2rem; max-width:none;}}
-  .topbar {{background:linear-gradient(90deg,{UIC_RED} 0%,#8E1B3A 30%,{NAVY} 62%,{BLUE} 100%); border-radius:14px;
-           padding:14px 22px; display:flex; align-items:center; gap:22px; margin-bottom:20px;}}
-  .uic {{background:#fff; border-radius:10px; padding:6px 12px; display:flex; align-items:center; gap:10px; flex:none;}}
-  .uic img {{height:44px;}}
-  .uic-mark {{width:44px; height:44px; border-radius:50%; background:{UIC_RED}; color:#fff; font-weight:900; font-size:1rem;
-             display:flex; align-items:center; justify-content:center; letter-spacing:.02em;}}
-  .uic-word {{color:{UIC_RED}; font-weight:800; line-height:1.05; font-size:.72rem; letter-spacing:.12em;}}
-  .uic-word b {{display:block; font-size:1.02rem; letter-spacing:.02em;}}
-  .topbar-m {{flex:1; min-width:0;}}
-  .topbar-t {{color:#fff; font-size:1.45rem; font-weight:800; line-height:1.2;}}
-  .topbar-s {{color:#fff; font-size:.88rem; opacity:.88; margin-top:2px;}}
-  .team {{display:flex; gap:14px; flex:none;}}
-  .member {{display:flex; flex-direction:column; align-items:center; gap:4px; width:66px;}}
-  .member img, .member .ph {{width:48px; height:48px; border-radius:50%; object-fit:cover; border:2px solid #fff;}}
-  .member .ph {{border-style:dashed; background:rgba(255,255,255,.14); color:#fff; font-weight:800; font-size:.9rem;
-               display:flex; align-items:center; justify-content:center;}}
-  .member span {{color:#fff; font-size:.72rem; font-weight:600; text-align:center; line-height:1.15;}}
-  .spark img {{height:46px; display:block;}}
-  .title {{color:{NAVY}; font-size:1.6rem; font-weight:800; margin:0; line-height:1.25;}}
-  .sub {{color:{GREY}; font-size:.95rem; margin:2px 0 14px;}}
-  .tile {{border:1px solid {LINE}; border-radius:12px; padding:12px 16px; height:100%;}}
-  .tile.hero {{border-left:5px solid {SPARK};}}
-  .tile-v {{font-size:1.5rem; font-weight:800; color:{NAVY}; line-height:1.2;}}
-  .tile-l {{color:{GREY}; font-size:.85rem;}}
-  .q {{color:{NAVY}; font-size:1.15rem; font-weight:800; margin:28px 0 10px; display:flex; align-items:center; gap:10px;}}
-  .q::before {{content:""; width:5px; height:1.1em; background:{SPARK}; border-radius:3px;}}
-  .pill {{display:inline-block; padding:2px 10px; border-radius:999px; font-size:.8rem; font-weight:700; white-space:nowrap;}}
-  .ev {{display:inline-flex; align-items:center; gap:3px; color:{NAVY}; font-size:.85rem; font-weight:700; white-space:nowrap;}}
-  .ev i {{width:8px; height:8px; border-radius:50%; background:#C9D6F2; display:inline-block;}}
-  .ev i.on {{background:{BLUE};}}
-  .ev b {{margin-left:5px;}}
-  .ev.none {{color:{GREY}; font-weight:600;}}
-  .answer {{border-radius:12px; padding:14px 20px 12px; margin:4px 0 16px; border-left:5px solid {BLUE};}}
-  .answer-h {{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:6px;}}
-  .answer-k {{color:{NAVY}; font-weight:800; font-size:.8rem; letter-spacing:.06em; text-transform:uppercase; margin-right:auto;}}
-  .answer-b {{font-size:1.05rem; line-height:1.55; color:{INK};}}
-  .answer-f {{color:{GREY}; font-size:.82rem; margin-top:8px;}}
-  .card {{background:#fff; border:1px solid {LINE}; border-radius:10px; padding:12px 16px; margin-bottom:10px;}}
-  .strip {{display:flex; align-items:center; gap:28px; flex-wrap:wrap; border-bottom:1px solid {LINE}; padding:6px 0 14px;
-          margin-bottom:16px;}}
-  .strip-l {{margin-right:auto;}}
-  .stat-v {{color:{NAVY}; font-weight:800; font-size:1.25rem; line-height:1.2;}}
-  .stat-l {{color:{GREY}; font-size:.78rem;}}
-  .lead {{background:{SKY}; border-radius:12px; padding:14px 20px; margin-bottom:18px;}}
-  .lead-b {{color:{INK}; font-size:1.2rem; font-weight:600; line-height:1.45; margin-top:4px;}}
-  .lead details summary {{color:{BLUE}; font-size:.85rem; font-weight:700; cursor:pointer; margin-top:6px; list-style:none;}}
-  .lead details summary::-webkit-details-marker {{display:none;}}
-  .lead details[open] summary {{display:none;}}
-  .lead details {{color:{INK}; font-size:.95rem; line-height:1.5; margin-top:6px;}}
-  .colhead {{border-top:4px solid; padding:10px 2px 12px;}}
-  .colhead-t {{font-size:.78rem; font-weight:800; text-transform:uppercase; letter-spacing:.05em;}}
-  .colhead-v {{color:{INK}; font-size:.93rem; margin-top:3px;}}
-  .panel-t {{color:{NAVY}; font-weight:800; font-size:1rem; margin-bottom:6px;}}
-  .card-t {{color:{NAVY}; font-weight:800; margin-bottom:2px;}}
-  .tag {{display:inline-block; color:{GREY}; font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em;
-        margin-bottom:2px;}}
-  .todo {{border:1px solid {LINE}; border-top:5px solid {SPARK}; border-radius:12px; padding:6px 18px 8px;}}
-  .todo-i {{display:flex; gap:10px; padding:9px 0; border-bottom:1px solid {LINE}; font-size:.93rem; line-height:1.45;}}
-  .todo-i:last-child {{border-bottom:none;}}
-  .todo-i span {{flex:none; width:16px; height:16px; margin-top:3px; border:2px solid {BLUE}; border-radius:4px;}}
-  .muted {{color:{GREY}; font-size:.88rem;}}
-  .st-key-todo_box {{border-top:4px solid {SPARK} !important;}}
-  .st-key-todo_box [data-testid="stCheckbox"] {{padding:4px 0; border-bottom:1px solid {LINE};}}
-  .after {{display:inline-block; background:#FDF1E3; color:#8A4B00; font-size:.72rem; font-weight:700; border-radius:999px;
-          padding:1px 8px; margin-left:6px;}}
-  .card details summary {{color:{BLUE}; font-size:.82rem; font-weight:700; cursor:pointer; margin-top:4px; list-style:none;}}
-  .card details summary::-webkit-details-marker {{display:none;}}
-  .card details[open] summary {{display:none;}}
-  .split {{display:flex; gap:10px; flex-wrap:wrap; margin:10px 0 2px;}}
-  .split-b {{flex:1 1 260px; background:#fff; border:1px solid {LINE}; border-radius:10px; padding:8px 12px;}}
-  .split-k {{font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.05em;}}
-  .split-v {{color:{INK}; font-size:.93rem; margin-top:2px;}}
-  .colh {{color:{GREY}; font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.05em; padding:0 2px;}}
-  .rank {{width:30px; height:30px; border-radius:8px; background:{LIGHT}; color:{NAVY}; font-weight:800; display:flex;
-         align-items:center; justify-content:center; font-size:.9rem;}}
-  .rank.top {{background:{SPARK};}}
-  .row-t {{color:{NAVY}; font-weight:800;}}
-  .big {{color:{NAVY}; font-weight:800; font-size:1.15rem; line-height:1.2;}}
-  .quote {{border-left:3px solid {BLUE}; padding:2px 12px; margin:6px 0 12px; font-size:.92rem;}}
-  div.stButton > button {{border-radius:999px;}}
+  .stApp {{background:#fff;}}
+  header[data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stDecoration"], footer {{display:none !important;}}
+  .block-container {{padding:0 2.5rem 3rem; max-width:1240px;}}
+  html, body, .stApp, button, input {{font-family:"Helvetica Neue", Helvetica, Arial, sans-serif;}}
+  div.stButton > button {{border-radius:999px; font-weight:700;}}
   div.stButton > button[kind="primary"] {{background:{BLUE}; border-color:{BLUE};}}
-  [class*="st-key-open_"] button {{color:{BLUE}; border-color:{BLUE}; font-weight:700;}}
-  [class*="st-key-open_"] button:hover {{background:{BLUE}; color:#fff;}}
-  [class*="st-key-row_"] {{transition:border-color .15s;}}
-  [class*="st-key-row_"]:hover {{border-color:{BLUE} !important;}}
-  .stTabs [data-baseweb="tab"] {{font-weight:700;}}
-  @media (max-width:1100px) {{ .team {{display:none;}} }}
-  @media (max-width:640px) {{ .st-key-colhead {{display:none;}} .uic-word, .topbar-s {{display:none;}}
-    .block-container {{padding:1rem 1rem 2rem;}} }}
+
+  /* app bar */
+  .st-key-appbar {{background:{BLUE}; width:calc(100% + 5rem) !important; max-width:none !important;
+                   margin:-1rem -2.5rem 28px !important; padding:10px 2.5rem; min-height:64px; justify-content:center;}}
+  .st-key-appbar [data-testid="stHorizontalBlock"] {{align-items:center;}}
+  .st-key-appbar [data-testid="stMarkdownContainer"] {{margin:0;}}
+  .brand {{display:flex; align-items:center; gap:12px; color:#fff;}}
+  .brand img {{height:34px;}}
+  .brand b {{font-size:1.3rem; font-weight:800; letter-spacing:-.01em;}}
+  .brand span {{opacity:.85; font-size:.85rem; border-left:1px solid rgba(255,255,255,.45); padding-left:12px;}}
+  .who {{display:flex; align-items:center; gap:10px; justify-content:flex-end; color:#fff;}}
+  .who .av {{width:34px; height:34px; border-radius:50%; background:{SPARK}; color:{NAVY}; font-weight:900; font-size:.8rem;
+            display:flex; align-items:center; justify-content:center;}}
+  .who .nm {{font-weight:700; font-size:.9rem; line-height:1.15; text-align:right;}}
+  .who .nm small {{display:block; font-weight:500; opacity:.85; font-size:.75rem;}}
+  .st-key-appbar button {{background:transparent !important; color:#fff !important; border:1px solid rgba(255,255,255,.6) !important;}}
+  .st-key-appbar button:hover {{background:#fff !important; color:{BLUE} !important;}}
+
+  /* type */
+  .crumb {{color:{GREY}; font-size:.85rem; margin-bottom:6px;}}
+  .h1 {{color:{NAVY}; font-size:1.9rem; font-weight:800; line-height:1.15; margin:0; letter-spacing:-.01em;}}
+  .h2 {{color:{NAVY}; font-size:1.2rem; font-weight:800; margin:34px 0 4px;}}
+  .sub {{color:{GREY}; font-size:.98rem; margin-top:6px;}}
+  .muted {{color:{GREY}; font-size:.88rem;}}
+  .k {{color:{GREY}; font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.07em;}}
+  .chip {{display:inline-flex; align-items:center; gap:6px; font-size:.75rem; font-weight:800; border-radius:999px;
+         padding:3px 10px; white-space:nowrap;}}
+  .chip i {{width:7px; height:7px; border-radius:50%; display:inline-block;}}
+
+  /* clickable cards: the whole card is one invisible button */
+  [class*="st-key-row"] {{position:relative; border:1px solid {LINE}; border-radius:12px; padding:14px 18px;
+                         background:#fff; transition:border-color .12s, box-shadow .12s; gap:0 !important;}}
+  [class*="st-key-row"]:hover {{border-color:{BLUE}; box-shadow:0 2px 10px rgba(0,83,226,.10);}}
+  [class*="st-key-row"] [data-testid="stMarkdownContainer"] {{margin-bottom:0 !important;}}
+  [class*="st-key-rowond_"] {{border:2px solid {BLUE} !important; background:{SKY} !important;}}
+  [class*="st-key-go_"] {{position:absolute !important; inset:0; width:auto !important; z-index:4; margin:0 !important;}}
+  [class*="st-key-go_"] > div, [class*="st-key-go_"] .stButton {{width:100% !important; height:100% !important;}}
+  [class*="st-key-go_"] button {{width:100% !important; height:100% !important; opacity:0; cursor:pointer;}}
+  [class*="st-key-rowd"] {{padding:9px 14px;}}
+  [data-testid="stVerticalBlock"]:has(> [class*="st-key-rowd"]) {{gap:8px;}}
+  [class*="st-key-rowond"] {{padding:8px 13px !important;}}
+
+  /* week list */
+  .wk {{display:grid; grid-template-columns:64px 1fr 150px; gap:18px; align-items:center;}}
+  .date {{text-align:center; border-right:1px solid {LINE}; padding-right:14px;}}
+  .date b {{display:block; color:{NAVY}; font-size:1.5rem; font-weight:800; line-height:1;}}
+  .date span {{color:{GREY}; font-size:.72rem; font-weight:800; letter-spacing:.06em;}}
+  .wk-t {{color:{NAVY}; font-weight:800; font-size:1.02rem; display:flex; gap:10px; align-items:center; flex-wrap:wrap;}}
+  .wk-l {{color:{INK}; font-size:.9rem; margin-top:4px; line-height:1.4; display:-webkit-box; -webkit-line-clamp:2;
+         -webkit-box-orient:vertical; overflow:hidden;}}
+  .wk-n {{text-align:right;}}
+  .wk-n b {{display:block; color:{NAVY}; font-size:1.15rem; font-weight:800;}}
+  .wk-n span {{color:{GREY}; font-size:.82rem;}}
+
+  /* summary tiles */
+  .tiles {{display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; margin:22px 0 6px;}}
+  .tile {{border:1px solid {LINE}; border-radius:12px; padding:14px 16px; background:#fff;}}
+  .tile b {{display:block; font-size:1.7rem; font-weight:800; color:{NAVY}; line-height:1.1;}}
+  .tile span {{color:{GREY}; font-size:.85rem;}}
+  .tile.t-store {{border-top:4px solid {RED};}} .tile.t-region {{border-top:4px solid {SPARK};}}
+  .tile.t-chain {{border-top:4px solid {BLUE};}} .tile.t-all {{border-top:4px solid {NAVY};}}
+
+  /* sign in */
+  .hero {{text-align:center; margin:26px auto 30px; max-width:720px;}}
+  .hero h1 {{color:{NAVY}; font-size:2.3rem; font-weight:800; margin:0 0 10px; letter-spacing:-.02em;}}
+  .hero p {{color:{GREY}; font-size:1.05rem; line-height:1.55; margin:0;}}
+  .steps {{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; max-width:900px; margin:0 auto 34px;}}
+  .step {{background:{LIGHT}; border-radius:12px; padding:14px 16px; font-size:.9rem; color:{INK}; line-height:1.45;}}
+  .step b {{display:block; color:{NAVY}; margin-bottom:2px;}}
+  .user {{text-align:center; padding:8px 4px;}}
+  .user .av {{width:58px; height:58px; border-radius:50%; background:{BLUE}; color:#fff; font-weight:900; font-size:1.15rem;
+             display:flex; align-items:center; justify-content:center; margin:0 auto 12px;}}
+  .user b {{display:block; color:{NAVY}; font-size:1.02rem;}}
+  .user span {{display:block; color:{GREY}; font-size:.85rem; margin-top:2px;}}
+  .user em {{display:inline-block; font-style:normal; margin-top:10px; color:{BLUE}; font-weight:800; font-size:.85rem;}}
+
+  /* week page */
+  .verdict {{border-radius:14px; padding:22px 26px; margin:22px 0 0;}}
+  .verdict h2 {{font-size:1.6rem; font-weight:800; margin:6px 0 8px; line-height:1.2; color:{NAVY}; padding:0;}}
+  .verdict p {{font-size:1.02rem; line-height:1.55; margin:0; color:{INK};}}
+  .verdict .act {{display:inline-block; margin-top:12px; font-weight:800; font-size:.85rem; border-radius:999px; padding:4px 12px;
+                 background:#fff;}}
+  .panel {{border:1px solid {LINE}; border-radius:14px; padding:18px 22px; background:#fff;}}
+  .ph {{color:{NAVY}; font-size:1.05rem; font-weight:800; margin:0 0 12px;}}
+  .ladder {{display:grid; grid-template-columns:170px 1fr 70px; gap:12px 14px; align-items:center;}}
+  .ladder .lab {{font-size:.9rem; color:{INK}; font-weight:700;}}
+  .ladder .lab small {{display:block; color:{GREY}; font-weight:500; font-size:.78rem;}}
+  .track {{position:relative; height:22px; background:{LIGHT}; border-radius:6px;}}
+  .track .zero {{position:absolute; top:-4px; bottom:-4px; width:2px; background:#9AA1A9;}}
+  .track .bar {{position:absolute; top:3px; bottom:3px; border-radius:4px;}}
+  .ladder .val {{font-weight:800; color:{NAVY}; text-align:right; font-size:.95rem;}}
+  .split {{display:flex; height:14px; border-radius:7px; overflow:hidden; margin:8px 0 8px; background:{LIGHT};}}
+  .legend {{display:flex; gap:16px; flex-wrap:wrap; font-size:.85rem; color:{INK};}}
+  .legend span {{display:inline-flex; align-items:center; gap:6px;}}
+  .legend i {{width:10px; height:10px; border-radius:3px; display:inline-block;}}
+  ul.why {{margin:0; padding-left:0; list-style:none;}}
+  ul.why li {{padding:9px 0; border-bottom:1px solid {LINE}; font-size:.93rem; line-height:1.5; color:{INK}; margin:0;}}
+  ul.why li:last-child {{border-bottom:none;}}
+  ul.why li .k {{display:block; margin-bottom:1px;}}
+  .why2 {{display:grid; grid-template-columns:1fr 1fr; gap:0 34px;}}
+  .q {{border-left:3px solid {BLUE}; padding:2px 0 2px 12px; margin:6px 0 2px; font-style:italic; color:{INK};}}
+  .src {{color:{GREY}; font-size:.8rem;}}
+  .src a {{color:{BLUE}; text-decoration:none; font-weight:700;}}
+  .st-key-todo {{border-radius:14px !important; padding:18px 22px !important; height:100%;}}
+  .st-key-todo [data-testid="stCheckbox"] p {{font-size:.93rem; line-height:1.45;}}
+
+  /* departments */
+  .d-row {{display:grid; grid-template-columns:1fr 82px 92px; gap:10px; align-items:center; font-size:.92rem;}}
+  .d-row b {{color:{NAVY};}}
+  .d-row .r {{text-align:right; color:{INK}; line-height:1.2;}}
+  .d-row .r small {{display:block; color:{GREY}; font-size:.74rem;}}
+  .grp {{display:flex; align-items:center; gap:8px; margin:18px 0 10px; font-weight:800; color:{NAVY}; font-size:.92rem;}}
+  .st-key-detail {{border:1px solid {LINE}; border-radius:14px; padding:20px 22px; border-top:5px solid {BLUE};}}
+  .d-name {{color:{NAVY}; font-size:1.35rem; font-weight:800; line-height:1.2;}}
+  .cmp {{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:14px 0 4px;}}
+  .cmp div {{background:{LIGHT}; border-radius:10px; padding:10px 12px;}}
+  .cmp b {{display:block; font-size:1.25rem; color:{NAVY};}}
+  .cmp span {{color:{GREY}; font-size:.78rem; line-height:1.3; display:block;}}
+  .qcard {{border:1px solid {LINE}; border-radius:10px; padding:10px 14px; margin:8px 0;}}
+  .tag {{font-size:.7rem; font-weight:800; border-radius:999px; padding:2px 8px; margin-left:6px; white-space:nowrap;}}
+  .tag.ex {{background:{SKY}; color:{BLUE};}} .tag.co {{background:{RED_BG}; color:{RED};}}
+  .tag.af {{background:{LIGHT}; color:{GREY};}}
+  .answer {{background:{LIGHT}; border-radius:12px; padding:14px 18px; font-size:.95rem; line-height:1.55; color:{INK};
+           margin-top:10px;}}
+
+  /* region grid */
+  .grid {{border-collapse:separate; border-spacing:4px; width:100%;}}
+  .grid th {{color:{GREY}; font-size:.68rem; font-weight:800; text-align:center; padding:2px; line-height:1.2;}}
+  .grid td.s {{color:{NAVY}; font-weight:800; font-size:.86rem; white-space:nowrap; padding-right:8px;}}
+  .grid td.c {{height:30px; min-width:30px; border-radius:6px; background:{LIGHT}; text-align:center; font-size:.72rem;
+              font-weight:800; padding:0;}}
+  .grid td.c a {{display:block; line-height:30px; color:#fff; text-decoration:none;}}
+  .grid td.c a:hover {{outline:2px solid {NAVY}; border-radius:6px;}}
+  .regbar {{display:flex; height:10px; border-radius:5px; overflow:hidden; background:{LIGHT}; min-width:120px;}}
+  .regtab, .grid, .regtab tr, .grid tr {{border:none !important; background:none !important;}}
+  .grid td, .grid th {{border:none !important;}}
+  .regtab td {{padding:9px 8px; border:none !important; border-bottom:1px solid {LINE} !important;}}
+  .regtab tr:last-child td {{border-bottom:none;}}
+
+  /* footer */
+  .foot {{margin-top:56px; padding-top:16px; border-top:1px solid {LINE}; color:{GREY}; font-size:.8rem;}}
+  .team {{display:flex; gap:26px; flex-wrap:wrap; margin:12px 0 14px;}}
+  .team img {{height:160px;}}
+  @media (max-width:760px) {{ .wk {{grid-template-columns:52px 1fr;}} .wk-n {{display:none;}}
+     .tiles, .steps, .why2 {{grid-template-columns:1fr 1fr;}} .block-container {{padding:0 1rem 2rem;}}
+     .st-key-appbar {{width:calc(100% + 2rem) !important; margin:-1rem -1rem 18px !important; padding:10px 1rem;}}
+     .brand span, .who .nm {{display:none;}} .ladder {{grid-template-columns:110px 1fr 56px;}} }}
 </style>""", unsafe_allow_html=True)
 
 
-# ------------------------------------------------------------------------------------------ helpers
-def usd(x: float) -> str:
-    return f"${x / 1e6:,.2f}M" if abs(x) >= 1e6 else f"${x / 1000:,.1f}K" if abs(x) >= 1000 else f"${x:,.0f}"
-
-
-ALIAS = {"DSD Grocery, Snacks & Beverages": "Snacks & Beverages (direct-to-store)"}   # display only; mapping files unchanged
-
-
-def plain(t) -> str:
-    """One team built this: saved answers that say 'ML team' are shown as 'ML model' (Santhosh, 2026-11-02).
-    Jargon department names are shown in plain words (ALIAS)."""
-    t = str(t).replace("ML team", "ML model").replace("ML Team", "ML model")
-    for a, b in ALIAS.items():
-        t = t.replace(a, b)
-    return t
-
-
-def quarter(fp: str) -> str:
-    """'FY2013 Q3' -> 'Walmart Q3 (Aug-Oct 2012)'; Walmart's fiscal year ends Jan 31."""
-    m = re.match(r"FY(\d{4}) Q([1-4])", str(fp))
-    if not m:
-        return f"Walmart {fp}"
-    fy, q = int(m.group(1)), int(m.group(2))
-    span = {1: f"Feb–Apr {fy - 1}", 2: f"May–Jul {fy - 1}", 3: f"Aug–Oct {fy - 1}", 4: f"Nov {fy - 1}–Jan {fy}"}[q]
-    return f"Walmart Q{q} ({span})"
-
-
+# ------------------------------------------------------------------------------------------------ helpers
 def h(t) -> str:
-    return html.escape(plain(t)).replace("$", "&#36;")
+    return html.escape(str(t)).replace("$", "&#36;")
 
 
-def md(t: str) -> str:
-    return plain(t).replace("$", "\\$")
+def html_(s: str, where=st):
+    where.markdown(s, unsafe_allow_html=True)
 
 
-MONEY = re.compile(r"\$(\d{1,3}(?:,\d{3})+)(?:\.\d+)?")
+def usd(x: float) -> str:
+    x = float(x)
+    if abs(x) >= 1e6:
+        return f"${x / 1e6:,.2f}M"
+    if abs(x) >= 10000:
+        return f"${x / 1000:,.0f}K"
+    return f"${x / 1000:,.1f}K" if abs(x) >= 1000 else f"${x:,.0f}"
 
 
-def tidy(t) -> str:
-    """Round long dollar figures in the agent's text for reading: $44,169,616 -> $44.17M, $15,397 -> $15.4K."""
-    return MONEY.sub(lambda m: usd(float(m.group(1).replace(",", ""))), str(t))
+def pct(x) -> str:
+    return "—" if x is None else f"{x:+.1f}%"
 
 
-def first_sentence(t: str) -> tuple[str, str]:
-    parts = re.split(r"(?:(?<=[.!?])|(?<=[.!?][\"”]))\s+(?=[A-Z\"“])", t.strip(), maxsplit=1)
-    return parts[0], parts[1] if len(parts) > 1 else ""
+def p0(x: float) -> str:
+    return f"{x:+.1f}%" if abs(x) < 10 else f"{x:+.0f}%"
 
 
-def pill(status: str) -> str:
-    icon, fg, bg = STATUS.get(status, STATUS["Not run yet"])
-    return f"<span class='pill' style='color:{fg};background:{bg}'>{icon} {h(status)}</span>"
+def day(d: str, fmt: str = "%b %-d, %Y") -> str:
+    return pd.Timestamp(d).strftime(fmt)
 
 
-def strength(found: str, suffix: str = "") -> str:
-    """Evidence strength from the agent as three dots (Strong ●●●, Some ●●○, Little ●○○)."""
-    n = LEVEL.get(found)
-    if not n:
-        return "<span class='ev none'>Not run yet</span>"
-    dots = "".join(f"<i class='{'on' if i < n else ''}'></i>" for i in range(3))
-    return f"<span class='ev'>{dots}<b>{h(found)}{h(suffix)}</b></span>"
-
-
-def week(d) -> str:
-    return pd.Timestamp(d).strftime("%b %-d, %Y")
-
-
-def logo() -> str:
-    """Official Walmart Spark (brandcenter.walmart.com), Spark Yellow on True Blue; never redrawn, not next to the wordmark."""
-    f = APP / "assets" / "walmart_spark.svg"
-    return f"<img src='data:image/svg+xml;base64,{base64.b64encode(f.read_bytes()).decode()}' alt='Walmart Spark'>" if f.exists() else ""
+def chip(tone: str, label: str | None = None) -> str:
+    _, fg, bg, txt = TONE[tone]
+    return f"<span class='chip' style='background:{bg};color:{fg}'><i style='background:{fg}'></i>{h(label or txt)}</span>"
 
 
 def img64(f: Path) -> str:
-    mime = {".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp"}
-    return f"data:{mime[f.suffix.lower()]};base64,{base64.b64encode(f.read_bytes()).decode()}"
+    mime = {".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg"}[f.suffix.lower()]
+    return f"data:{mime};base64,{base64.b64encode(f.read_bytes()).decode()}"
 
 
-def first_file(stem: Path) -> Path | None:
-    return next((f for ext in (".svg", ".png", ".jpg", ".jpeg", ".webp") if (f := stem.with_suffix(ext)).exists()), None)
+def spark() -> str:
+    """Official Walmart Spark (brandcenter.walmart.com), never redrawn, not next to the wordmark."""
+    f = APP / "assets" / "walmart_spark.svg"
+    return f"<img src='{img64(f)}' alt='Walmart Spark'>" if f.exists() else ""
 
 
-def uic_logo() -> str:
-    """Official UIC logo from assets/uic_logo.(svg|png|jpg) when present; until then a plain text placeholder."""
-    f = first_file(APP / "assets" / "uic_logo")
-    if f:
-        return f"<div class='uic'><img src='{img64(f)}' alt='University of Illinois Chicago'></div>"
-    return ("<div class='uic'><div class='uic-mark'>UIC</div>"
-            "<div class='uic-word'>UNIVERSITY OF<b>ILLINOIS CHICAGO</b></div></div>")
-
-
-def team() -> str:
-    """Team photos from assets/team/<first_last>.(jpg|png); a dashed circle with initials until the photo is added."""
-    out = []
-    for name in TEAM:
-        f = first_file(APP / "assets" / "team" / name.lower().replace(" ", "_"))
-        pic = (f"<img src='{img64(f)}' alt='{h(name)}'>" if f
-               else f"<div class='ph' title='Photo to come'>{''.join(w[0] for w in name.split())}</div>")
-        out.append(f"<div class='member'>{pic}<span>{h(name)}</span></div>")
-    return "<div class='team'>" + "".join(out) + "</div>"
-
-
-def section(text: str, where=st):
-    where.markdown(f"<div class='q'>{h(text)}</div>", unsafe_allow_html=True)
-
-
-def tiles(items: list[tuple[str, str]]):
-    """First tile is the headline number (Spark Yellow edge)."""
-    for i, (col, (v, l)) in enumerate(zip(st.columns(len(items)), items)):
-        col.markdown(f"<div class='tile{' hero' if i == 0 else ''}'><div class='tile-v'>{h(v)}</div>"
-                     f"<div class='tile-l'>{h(l)}</div></div>", unsafe_allow_html=True)
-
-
-def go_to(case_id: str | None, live: bool = False):
-    if case_id:
-        st.query_params["case"] = case_id
-    elif "case" in st.query_params:
-        del st.query_params["case"]
-    if live:
-        st.session_state["live_now"] = case_id
+def nav(**params):
+    u = st.query_params.get("u")
+    st.query_params.clear()
+    if u and "u" not in params:
+        st.query_params["u"] = u
+    for k, v in params.items():
+        if v is not None:
+            st.query_params[k] = str(v)
     st.rerun()
 
 
-# ------------------------------------------------------------------------------------------ data
-def stamp() -> tuple:
-    files = [P.OUT, P.LIVE] + (sorted(P.UPLOADS.glob("*.json")) if P.UPLOADS.exists() else [])
-    return tuple((str(f), f.stat().st_mtime) for f in files if f.exists())
+# ------------------------------------------------------------------------------------------------ data
+@st.cache_data(show_spinner=False)
+def load(mtime: float):
+    d = json.loads((DATA / "insights_v4.json").read_text())
+    rows = [dict(CaseID=k, Store=c["store"], Date=c["date"], Region=c["region"], Rank=c["rank"], Net=c["net"],
+                 Pct=c["store_pct"], Top=c["top"], Whole=c["whole_store"], Head=c["headline"], Lead=c["lead"],
+                 Flagged=c["n_flagged"]) for k, c in d["cases"].items()]
+    return d, pd.DataFrame(rows)
 
 
 @st.cache_data(show_spinner=False)
-def load(_stamp: tuple):
-    runs = {k: v for k, v in P.outputs().items() if "findings" in v.get("report", {})}
-    depts, cases, raw = P.tables()
-    cases = cases.reset_index()
-    cases["Net"] = cases.StoreExpected - cases.StoreActual           # the ML model's net modeled shortfall (their ranking)
-    cases["Shown"] = cases.CaseID.map(lambda c: runs[c]["shown_status"] if c in runs else "Not run yet")
-    cases["Found"] = cases.CaseID.map(lambda c: runs.get(c, {}).get("report", {}).get("evidence_found", ""))
-    cases["RegionShort"] = cases.Region.map(lambda r: r.split(" (")[0])
-    cases["Units"] = cases.CaseID.map(depts.groupby("CaseID").Unit.apply(lambda s: sorted(set(s))).to_dict())
-    cases["Week"] = pd.to_datetime(cases.Date)
-    md_ = {k: v.get("markdown_context", {}) for k, v in raw.items()}  # store-level markdowns from the ML case files
-    cases["Markdown"] = cases.CaseID.map(lambda c: md_.get(c, {}).get("recorded_markdown_total")
-                                         if md_.get(c, {}).get("markdown_recorded") else None)
-    return runs, depts, cases
+def llm_runs() -> dict:
+    f = DATA / "agent_outputs_v3_v4.json"
+    if not f.exists():
+        return {}
+    return {k: v for k, v in json.loads(f.read_text()).items() if "findings" in v.get("report", {})}
 
 
-@st.cache_resource(show_spinner="Getting the assistant ready…")
-def warm_chat():
-    from agents import chat_v3, retrievers
-    retrievers.corpus("section")
-    return chat_v3
+@st.cache_data(show_spinner=False)
+def ml_depts() -> pd.DataFrame | None:
+    f = DATA / "ml_v33_complete" / "per_store_mad_experiment" / "per_store_mad_department_flags.csv"
+    if not f.exists():
+        return None
+    m = pd.read_csv(f, usecols=["Store", "Dept", "Date", "Actual", "Expected"])
+    m = m[m.Expected > 0]
+    return m.assign(Pct=(m.Actual / m.Expected - 1) * 100)
 
 
-runs, depts, cases = load(stamp())
-st.session_state.setdefault("chat", {})
-st.session_state.setdefault("page", 0)
-st.session_state.setdefault("live_log", {})
+D, cases = load((DATA / "insights_v4.json").stat().st_mtime)
+C, REGIONS = D["cases"], {int(k): v for k, v in D["regions"].items()}
+uid = st.query_params.get("u")
+user = USERS.get(uid)
 cid = st.query_params.get("case")
 
-st.markdown(f"<div class='topbar'>{uic_logo()}<div class='topbar-m'><div class='topbar-t'>Forecasting Exception Investigation</div>"
-            f"<div class='topbar-s'>Walmart store-level sales and markdown performance · IDS 560 · "
-            f"Fall 2026</div></div>{team()}<div class='spark'>{logo()}</div></div>",
-            unsafe_allow_html=True)
+
+def visible(u: dict) -> pd.DataFrame:
+    if u["scope"] == "store":
+        return cases[cases.Store == u["store"]]
+    if u["scope"] == "region":
+        return cases[cases.Region == u["region"]]
+    return cases
 
 
-# ------------------------------------------------------------------------------------------ live run
-def run_live(case_id: str) -> dict:
-    """Run the agent's six steps on one case now, showing each step as it finishes."""
-    log = []
-    with st.status("The agent is working on this week…", expanded=True) as box:
-        def say(msg):
-            log.append(msg)
-            box.write(msg)
-        res = P.run_live(case_id, progress=say)
-        if res.get("error"):
-            box.update(label=f"The run did not finish: {res['error']}", state="error")
-        else:
-            box.update(label=f"Done in {res['seconds']:.0f} s · {res['shown_status']}", state="complete")
-    st.session_state["live_log"][case_id] = dict(log=log, error=res.get("error"), seconds=res.get("seconds"))
-    st.session_state["chat"].pop(case_id, None)
-    st.cache_data.clear()
-    return res
+def week_pct(store: int, date: str) -> float | None:
+    return next((x["pct"] for x in D["trend"][str(store)] if x["date"] == date), None)
 
 
-# ------------------------------------------------------------------------------------------ home
-ROW = [0.45, 2.3, 2.4, 1.3, 1.3, 0.85]          # priority · store and week · biggest gap · below forecast · evidence · view
+# ------------------------------------------------------------------------------------------------ shell
+def app_bar(u: dict | None):
+    with st.container(key="appbar"):
+        a, b, c = st.columns([3, 2.4, 0.9] if u else [3, 0.1, 0.1], vertical_alignment="center")
+        html_(f"<div class='brand'>{spark()}<b>Sales Exceptions</b><span>Why did sales come in below expected?</span>"
+              f"</div>", a)
+        if u:
+            html_(f"<div class='who'><div class='nm'>{h(u['name'])}<small>{h(u['blurb'])}</small></div>"
+                  f"<div class='av'>{h(u['badge'])}</div></div>", b)
+            if c.button("Switch user", key="signout", width="stretch"):
+                nav(u=None)
 
 
-def home():
-    st.markdown("<div class='title'>Flagged store-weeks</div>"
-                "<div class='sub'>Markdown weeks where sales came in well below the ML forecast, in priority order. Open one to "
-                "see the evidence and what to check.</div>", unsafe_allow_html=True)
-    answered = cases[cases.CaseID.isin(runs)]
-    tiles([(usd(cases.Net.sum()), "below the ML forecast across all flagged weeks (estimate)"),
-           (str(len(cases)), f"store-weeks flagged · {cases.Store.nunique()} stores"),
-           (str(len(answered)), "ready to review: the agent has found the evidence")])
-    st.markdown("<div style='height:18px'></div>", unsafe_allow_html=True)
+def team_html() -> str:
+    out = []
+    for n in TEAM:
+        f = APP / "assets" / "team" / f"{n.lower().replace(' ', '_')}.png"
+        if f.exists():
+            out.append(f"<img src='{img64(f)}' alt='{h(n)}, photo and LinkedIn QR code'>")
+    return "<div class='team'>" + "".join(out) + "</div>" if out else ""
 
-    shows = {"Ready to review": answered, "All flagged": cases}
-    c = st.columns([1.9, 0.9, 1.3, 1.3, 1.5])
-    show = c[0].segmented_control("Show", list(shows), default=list(shows)[0], key="show") or list(shows)[0]
-    f_store = c[1].multiselect("Store", sorted(cases.Store.unique()), placeholder="All")
-    f_region = c[2].multiselect("Region", sorted(cases.RegionShort.unique()), placeholder="All")
-    f_week = c[3].multiselect("Week ending", [week(w) for w in sorted(cases.Week.unique())], placeholder="All")
-    f_unit = c[4].multiselect("Category", sorted({u for us in cases.Units for u in us if u != "Unknown"}), placeholder="All")
-    v = shows[show]
-    if f_store: v = v[v.Store.isin(f_store)]
-    if f_region: v = v[v.RegionShort.isin(f_region)]
-    if f_week: v = v[v.Week.map(week).isin(f_week)]
-    if f_unit: v = v[v.Units.map(lambda us: bool(set(us) & set(f_unit)))]
-    v = v.sort_values("Rank")
 
-    filters = (show, tuple(f_store), tuple(f_region), tuple(f_week), tuple(f_unit))
-    if st.session_state.get("filters") != filters:                     # new filter -> back to page 1
-        st.session_state["filters"], st.session_state["page"] = filters, 0
-    per = 10
-    pages = max(1, -(-len(v) // per))
-    page = min(st.session_state["page"], pages - 1)
+def footer(team: bool):
+    t = (f"<div style='color:{NAVY};font-weight:800;font-size:.95rem;margin-top:12px'>Meet the team "
+         f"<span class='muted' style='font-weight:500'>· scan a code to connect on LinkedIn</span></div>{team_html()}"
+         if team else "")
+    html_(f"<div class='foot'>Flags and expected sales come from the ML team's model; the AI agent only explains them. "
+          f"IDS 560 Team 2 · Fall 2026 · public Kaggle Walmart data (2012) and public Walmart, Federal Reserve and EIA "
+          f"reports. Department and region names are publicly inferred. Student project, not an official Walmart tool."
+          f"{t}</div>")
 
-    st.markdown(f"<div class='muted' style='margin:14px 0 6px'><b>{len(v)}</b> store-weeks · "
-                f"<b>{usd(v.Net.sum())}</b> below the ML forecast</div>", unsafe_allow_html=True)
+
+# ------------------------------------------------------------------------------------------------ sign in
+def sign_in():
+    html_(f"<div class='hero'><h1>Every flagged week, explained.</h1><p>The ML model flags the weeks where a store sold "
+          f"well below expected. The AI agent then checks whether the drop happened across Walmart, across the region, "
+          f"or only in this store, and says who should act.</p></div>"
+          f"<div class='steps'><div class='step'><b>1 · The ML model flags</b>store-weeks and departments that came in far "
+          f"below expected sales.</div><div class='step'><b>2 · The agent compares</b>the same week at all 45 stores, the "
+          f"region's stores and every department of the store.</div><div class='step'><b>3 · It explains</b>with Walmart's "
+          f"own reports and the Fed Beige Book, and lists what to check.</div></div>"
+          f"<div style='text-align:center;color:{NAVY};font-weight:800;margin-bottom:12px'>Sign in as</div>")
+    _, mid, _ = st.columns([0.3, 5, 0.3])
+    for col, (k, u) in zip(mid.columns(len(USERS), gap="medium"), USERS.items()):
+        v = visible(u)
+        with col.container(key=f"row_user_{k}"):
+            html_(f"<div class='user'><div class='av'>{h(u['badge'])}</div><b>{h(u['name'])}</b><span>{h(u['blurb'])}</span>"
+                  f"<span>{len(v)} flagged week{'s' if len(v) != 1 else ''}</span><em>Sign in →</em></div>")
+            if st.button("Sign in", key=f"go_user_{k}"):
+                nav(u=k)
+
+
+# ------------------------------------------------------------------------------------------------ home
+def tiles(v: pd.DataFrame):
+    n = v.Top.value_counts()
+    html_(f"<div class='tiles'>"
+          f"<div class='tile t-all'><b>{len(v)}</b><span>flagged weeks · {usd(v.Net.sum())} below expected</span></div>"
+          f"<div class='tile t-store'><b>{n.get('store', 0)}</b><span>mostly a store issue: the store should act</span></div>"
+          f"<div class='tile t-region'><b>{n.get('region', 0)}</b><span>mostly region-wide: for the regional team</span></div>"
+          f"<div class='tile t-chain'><b>{n.get('chain', 0)}</b><span>mostly Walmart-wide: no store action</span></div>"
+          f"</div>")
+
+
+def week_list(v: pd.DataFrame, key: str, show_store: bool, per: int = 12):
     if v.empty:
-        st.info("No flagged weeks match these filters.")
+        html_("<div class='muted' style='padding:18px 0'>No flagged weeks match.</div>")
         return
-    with st.container(key="colhead"):                                  # column headers once (hidden on phones)
-        for col, label in zip(st.columns(ROW), ["#", "Store and week", "Biggest gap", "Store below forecast", "Evidence", ""]):
-            col.markdown(f"<div class='colh'>{label}</div>", unsafe_allow_html=True)
-    same_week = cases.groupby("Week").size()                          # all flagged store-weeks, not just this view
+    pk = f"page_{key}"
+    pages = max(1, -(-len(v) // per))
+    page = min(st.session_state.get(pk, 0), pages - 1)
     for r in v.iloc[page * per:(page + 1) * per].itertuples():
-        with st.container(border=True, key=f"row_{r.CaseID}"):
-            a, b, c2, d, e, f = st.columns(ROW, vertical_alignment="center")
-            a.markdown(f"<div class='rank{' top' if r.Rank <= 3 else ''}'>{r.Rank}</div>", unsafe_allow_html=True)
-            b.markdown(f"<div class='row-t'>Store {r.Store} · {week(r.Week)}</div>"
-                       f"<div class='muted'>{h(r.RegionShort)}"
-                       + (f" · <b>{same_week[r.Week] - 1} other stores</b> flagged this week" if same_week[r.Week] > 1 else "")
-                       + "</div>", unsafe_allow_html=True)
-            c2.markdown(f"<div>{h(r.TopDept)}</div><div class='muted'>{r.FlaggedDepts} departments flagged</div>",
-                        unsafe_allow_html=True)
-            d.markdown(f"<div class='big'>{usd(r.Net)}</div>", unsafe_allow_html=True)
-            e.markdown(strength(r.Found), unsafe_allow_html=True)
-            if f.button("View", key=f"open_{r.CaseID}", width="stretch"):
-                go_to(r.CaseID)
+        with st.container(key=f"row_{r.CaseID}"):
+            who = f"Store {r.Store} · " if show_store else ""
+            html_(f"<div class='wk'><div class='date'><span>{day(r.Date, '%b').upper()}</span><b>{day(r.Date, '%-d')}</b>"
+                  f"<span>2012</span></div><div><div class='wk-t'>{h(who)}{h(r.Head)} {chip(r.Top)}</div>"
+                  f"<div class='wk-l'>{h(r.Lead)}</div></div><div class='wk-n'><b>{usd(r.Net)} short</b>"
+                  f"<span>{r.Pct:+.1f}% vs expected</span></div></div>")
+            if st.button("Open", key=f"go_{r.CaseID}"):
+                nav(case=r.CaseID)
     if pages > 1:
-        p1, p2, p3 = st.columns([1, 2, 1])
-        if p1.button("← Previous", disabled=page == 0):
-            st.session_state["page"] = page - 1
+        a, b, c = st.columns([1, 2, 1])
+        if a.button("← Previous", disabled=page == 0, key=f"prev_{key}"):
+            st.session_state[pk] = page - 1
             st.rerun()
-        p2.markdown(f"<div class='muted' style='text-align:center;padding-top:8px'>Page {page + 1} of {pages}</div>",
-                    unsafe_allow_html=True)
-        with p3:
-            if st.button("Next →", disabled=page >= pages - 1, key="next"):
-                st.session_state["page"] = page + 1
-                st.rerun()
+        html_(f"<div class='muted' style='text-align:center;padding-top:8px'>Page {page + 1} of {pages} · "
+              f"{len(v)} weeks</div>", b)
+        if c.button("Next →", disabled=page >= pages - 1, key=f"next_{key}", width="stretch"):
+            st.session_state[pk] = page + 1
+            st.rerun()
 
 
-# ------------------------------------------------------------------------------------------ case page
-def dept_bars(g: pd.DataFrame, n: int = 8):
-    g = g.sort_values("Shortfall").tail(n)
-    labels = [plain(r.DeptName) for r in g.itertuples()]
-    colors = ["#99B9F2"] * (len(g) - 1) + [BLUE]                        # the biggest gap stands out
-    fig = go.Figure(go.Bar(x=g.Shortfall, y=labels, orientation="h", marker=dict(color=colors, cornerradius=4),
-                           text=[f"{usd(s)}  ({-p:+.0f}%)" for s, p in zip(g.Shortfall, g.ShortfallPct)], textposition="outside",
-                           hovertemplate="%{y}: %{text} below the ML forecast<extra></extra>"))
-    fig.update_layout(height=60 + 34 * len(g), margin=dict(l=0, r=10, t=6, b=6), plot_bgcolor="#fff", paper_bgcolor="#fff",
-                      xaxis=dict(visible=False, range=[0, g.Shortfall.max() * (1.6 if n <= 5 else 1.3)]), yaxis=dict(tickfont=dict(size=13)), bargap=.35,
-                      font=dict(color=INK))
+def filters(v: pd.DataFrame, key: str, stores: bool, regions: bool) -> pd.DataFrame:
+    cols = st.columns([2.6] + ([1.1] if regions else []) + ([1.1] if stores else []), vertical_alignment="bottom")
+    pick = cols[0].segmented_control("Show", ["All", "Store issue", "Region-wide", "Walmart-wide"], default="All",
+                                     key=f"seg_{key}")
+    m = {"Store issue": "store", "Region-wide": "region", "Walmart-wide": "chain"}
+    if pick in m:
+        v = v[v.Top == m[pick]]
+    i = 1
+    if regions:
+        r = cols[i].selectbox("Region", ["All regions"] + sorted(cases.Region.unique()), key=f"reg_{key}")
+        if r != "All regions":
+            v = v[v.Region == r]
+        i += 1
+    if stores:
+        s = cols[i].selectbox("Store", ["All stores"] + [f"Store {x}" for x in sorted(v.Store.unique())], key=f"st_{key}")
+        if s != "All stores":
+            v = v[v.Store == int(s.split()[1])]
+    return v
+
+
+def trend_chart(store: int, flagged: pd.DataFrame):
+    t = pd.DataFrame(D["trend"][str(store)])
+    t["chain"] = t.date.map(pd.Series(D["chain_trend"]))
+    x = pd.to_datetime(t.date)
+    fig = go.Figure()
+    fig.add_trace(go.Scatter(x=x, y=t.chain, name="Walmart overall", mode="lines",
+                             line=dict(color="#9AA1A9", width=2, dash="dot"),
+                             hovertemplate="Walmart overall %{y:+.1f}%<extra></extra>"))
+    fig.add_trace(go.Scatter(x=x, y=t.pct, name=f"Store {store}", mode="lines", line=dict(color=NAVY, width=2.5),
+                             hovertemplate=f"Store {store} %{{y:+.1f}}%<extra></extra>"))
+    f = flagged.merge(t, left_on="Date", right_on="date")
+    fig.add_trace(go.Scatter(x=pd.to_datetime(f.Date), y=f.pct, mode="markers", name="Flagged week",
+                             marker=dict(size=13, color=[BAR[k] for k in f.Top], line=dict(color="#fff", width=2)),
+                             hovertemplate="Flagged week · %{y:+.1f}%<extra></extra>"))
+    fig.add_hline(y=0, line=dict(color=LINE, width=1))
+    fig.update_layout(height=240, margin=dict(l=0, r=0, t=30, b=0), plot_bgcolor="#fff", paper_bgcolor="#fff",
+                      yaxis=dict(ticksuffix="%", gridcolor=LIGHT, zeroline=False), xaxis=dict(showgrid=False),
+                      legend=dict(orientation="h", y=1.15, x=0), font=dict(color=INK, size=12), hovermode="x unified")
     st.plotly_chart(fig, width="stretch", config=dict(displayModeBar=False))
 
 
-def everywhere_chart(dept: int, date: str, store: int):
-    p = support.dept_everywhere(dept, date, store).sort_values("Pct")
-    me = support.lookups()[1].Region.get(store)
-    colors = [NAVY if t else "#7FA3EE" if rg == me else "#D5DFF5" for t, rg in zip(p.This, p.Region)]
-    x = [f"Store {int(s)}" for s in p.Store]
-    fig = go.Figure(go.Bar(x=x, y=p.Pct.clip(-100, 100), marker=dict(color=colors), customdata=p.Region,
-                           hovertemplate="%{x}: %{y:+.1f}% vs the ML forecast · %{customdata}<extra></extra>"))
-    mine = p[p.This]
-    if not mine.empty:                                                  # label this store's bar
-        y = float(mine.Pct.clip(-100, 100).iloc[0])
-        fig.add_annotation(x=f"Store {store}", y=y, text=f"<b>Store {store}</b>", showarrow=True, arrowhead=0,
-                           ay=-28 if y >= 0 else 28, ax=0, font=dict(color=NAVY, size=12), yshift=0)
-    fig.update_layout(height=280, margin=dict(l=0, r=0, t=24, b=24), plot_bgcolor="#fff", paper_bgcolor="#fff",
-                      xaxis=dict(showticklabels=False), yaxis=dict(ticksuffix="%", gridcolor=LINE, zerolinecolor=GREY),
-                      bargap=.2, font=dict(color=INK))
-    st.plotly_chart(fig, width="stretch", config=dict(displayModeBar=False))
+def home_store(u: dict):
+    v = visible(u).sort_values("Date", ascending=False)
+    s = u["store"]
+    html_(f"<div class='h1'>Store {s}</div><div class='sub'>{h(REGIONS[s])} · {len(v)} weeks flagged by the ML model "
+          f"between Jul 20 and Oct 26, 2012</div>")
+    tiles(v)
+    html_("<div class='h2'>Your store vs expected, week by week</div><div class='muted'>Sales vs the ML model's expected "
+          "sales, all departments. Dots are the flagged weeks, coloured by where the drop comes from.</div>")
+    trend_chart(s, v)
+    html_("<div class='h2'>Flagged weeks</div><div class='muted' style='margin-bottom:12px'>Newest first. Open a week to "
+          "see where the drop comes from and what to check.</div>")
+    v = filters(v, "s", stores=False, regions=False)
+    week_list(v, "s", show_store=False)
 
 
-WIDER_SCOPES = {"walmart", "department", "region", "report", "outside"}     # findings shown under "Wider market"
+def region_grid(u: dict, v: pd.DataFrame):
+    stores = sorted(k for k, r in REGIONS.items() if r == u["region"])
+    weeks = sorted(D["chain_trend"])
+    flagged = {(r.Store, r.Date): r for r in v.itertuples()}
+    head = "".join(f"<th>{day(w, '%b')}<br>{day(w, '%-d')}</th>" for w in weeks)
+    body = []
+    for s in stores:
+        cells = []
+        for w in weeks:
+            r = flagged.get((s, w))
+            if r is None:
+                cells.append("<td class='c'></td>")
+                continue
+            fg = NAVY if r.Top == "region" else "#fff"
+            cells.append(f"<td class='c' style='background:{BAR[r.Top]}'><a href='?u={uid}&amp;case={r.CaseID}' "
+                         f"target='_self' style='color:{fg}' title='Store {s}, week ending {day(w)}: {h(r.Head)}'>"
+                         f"{r.Pct:+.0f}</a></td>")
+        body.append(f"<tr><td class='s'>Store {s}</td>{''.join(cells)}</tr>")
+    html_(f"<div class='panel' style='overflow-x:auto'><table class='grid'><tr><th></th>{head}</tr>{''.join(body)}</table>"
+          f"<div class='legend' style='margin-top:12px'><span><i style='background:{RED}'></i>Store issue</span>"
+          f"<span><i style='background:{SPARK}'></i>Region-wide</span><span><i style='background:{BLUE}'></i>Walmart-wide"
+          f"</span><span><i style='background:{LIGHT};border:1px solid {LINE}'></i>Not flagged</span></div>"
+          f"<div class='muted' style='margin-top:6px'>Number = store vs expected sales that week, in %. Click a square to "
+          f"open the week.</div></div>")
 
 
-def neighbours(case_id: str) -> tuple[str | None, str | None]:
-    """Previous / next case in the home list's order (ML priority), within the list the user was looking at."""
-    ready = st.session_state.get("show", "Ready to review") == "Ready to review" and case_id in runs
-    pool = cases[cases.CaseID.isin(runs)] if ready else cases
-    ids = list(pool.sort_values("Rank").CaseID)
-    i = ids.index(case_id) if case_id in ids else -1
-    return (ids[i - 1] if i > 0 else None), (ids[i + 1] if 0 <= i < len(ids) - 1 else None)
-
-
-def header(r, x: dict | None):
-    """Back + previous/next, then one strip with the store-week and its key numbers (replaces the number tiles)."""
-    prev_id, next_id = neighbours(r.CaseID)
-    a, _, b, c = st.columns([1.4, 4, 0.8, 0.8], vertical_alignment="center")
-    if a.button("← All flagged weeks", key="back"):
-        go_to(None)
-    if b.button("‹ Previous", key="prev", disabled=prev_id is None, width="stretch"):
-        go_to(prev_id)
-    if c.button("Next ›", key="next_case", disabled=next_id is None, width="stretch"):
-        go_to(next_id)
-    holiday = f" · {r.HolidayWeek} week" if isinstance(r.HolidayWeek, str) else ""
-    stats = [(usd(r.Net), "below forecast, whole store"),
-             (usd(r.FlaggedShortfall), f"in {r.FlaggedDepts} of {int(r.EligibleDepts)} departments flagged")]
-    if pd.notna(r.Markdown):
-        stats.append((usd(r.Markdown), "markdowns, whole store"))
-    ev = strength(x["report"]["evidence_found"], " evidence") if x else strength("")
-    st.markdown(
-        f"<div class='strip'><div class='strip-l'><div class='title'>Store {r.Store} · week ending {week(r.Week)}</div>"
-        f"<div class='sub' style='margin:2px 0 0'>{h(r.RegionShort)} · {h(quarter(r.FiscalPeriod))}{h(holiday)} · "
-        f"Priority #{r.Rank} of {len(cases)}</div></div>"
-        + "".join(f"<div class='stat'><div class='stat-v'>{h(v)}</div><div class='stat-l'>{h(l)}</div></div>" for v, l in stats)
-        + f"<div class='stat'>{ev}</div></div>", unsafe_allow_html=True)
-
-
-@st.cache_data(show_spinner=False)
-def shared_or_local(case_id: str) -> tuple[list[str], list[str]] | None:
-    """Each flagged department: did more than half of the other stores, and of the same-region stores, also fall below
-    the ML forecast that week?
-    A plain description of the ML team's own numbers; it does not change or judge the flag."""
-    g = depts[depts.CaseID == case_id].sort_values("Shortfall", ascending=False)
-    date, store = g.Date.iloc[0], int(g.Store.iloc[0])
-    if not support.covered(date):
-        return None
-    shared, local = [], []
-    for d in g.itertuples():
-        s = support.dept_summary(int(d.Dept), date, store)
-        most = lambda below, n: n == 0 or below > n / 2                  # no same-region stores -> chain test only
-        shared_here = s["stores"] > 0 and most(s["below"], s["stores"]) and most(s["region_below"], s["region_stores"])
-        (shared if shared_here else local).append(plain(d.DeptName))
-    return shared, local
-
-
-def headline(x: dict):
-    """The agent's answer in one sentence; the rest one click away."""
-    lead, rest = first_sentence(tidy(x["report"]["summary"]))
-    more = f"<details><summary>Read more</summary>{h(rest)}</details>" if rest else ""
-    warn = ("<div class='answer-f'>◐ This answer failed one of the agent's checks; read it with care.</div>"
-            if x.get("needs_review") else "")
-    st.markdown(f"<div class='lead'><div class='answer-k'>What the agent found</div>"
-                f"<div class='lead-b'>{h(lead)}</div>{more}{warn}</div>", unsafe_allow_html=True)
-
-
-def finding_cards(findings: list[dict], where):
-    if not findings:
-        where.markdown("<div class='muted' style='padding:8px 2px'>No finding of this kind for this week.</div>",
-                       unsafe_allow_html=True)
-    for f in findings:                                                 # title + one line; the rest one click away
-        lead, rest = first_sentence(tidy(f["text"]))
-        more = f"<details><summary>Show more</summary>{h(rest)}</details>" if rest else ""
-        where.markdown(f"<div class='card'><div class='tag'>{h(TAG.get(f['scope'], f['scope']))}</div>"
-                       f"<div class='card-t'>{h(f['title'])}</div>{h(lead)}{more}</div>", unsafe_allow_html=True)
-
-
-def col_head(where, colour: str, title: str, line: str, tip: str = ""):
-    t = f" title='{h(tip)}'" if tip else ""
-    where.markdown(f"<div class='colhead' style='border-top-color:{colour}'><div class='colhead-t' style='color:{colour}'{t}>"
-                   f"{h(title)}{' ⓘ' if tip else ''}</div><div class='colhead-v'>{line}</div></div>", unsafe_allow_html=True)
-
-
-def todo(steps: list[tuple[int, str]], case_id: str):
-    """Tickable checks; ticks are kept for this browser session."""
-    for i, s_ in steps:
-        st.checkbox(md(tidy(s_)), key=f"chk_{case_id}_{i}")
-
-
-def checks_panel(rep: dict, g: pd.DataFrame, case_id: str):
-    names = [n.lower() for n in g.DeptName] + ["dept "]
-    specific = lambda s: any(n in s.lower() for n in names)            # department-specific checks go first
-    steps = sorted(enumerate(rep["next_steps"]), key=lambda t: not specific(t[1]))
-    done = sum(bool(st.session_state.get(f"chk_{case_id}_{i}")) for i, _ in steps)
-    st.markdown(f"<div class='panel-t'>What to check first <span class='muted'>· {done} of {len(steps)} done</span></div>",
-                unsafe_allow_html=True)
-    todo(steps[:3], case_id)
-    if steps[3:]:
-        with st.expander(f"{len(steps) - 3} more routine checks"):
-            todo(steps[3:], case_id)
-
-
-def story(x: dict, g: pd.DataFrame, case_id: str):
-    """Wider market | This store | What to do (stays in view while scrolling)."""
-    rep = x["report"]
-    sl = shared_or_local(case_id)
-    wide, mine, act = st.columns([1, 1, 0.95], gap="medium")
-    n = sum(map(len, sl)) if sl else 0
-    names = lambda xs: h(", ".join(xs[:4]) + (f" + {len(xs) - 4} more" if len(xs) > 4 else ""))
-    col_head(wide, BLUE, "Wider market · most stores fell too",
-             f"<b>{len(sl[0])} of {n}</b> flagged departments also fell at most other stores" if sl else "", tip=WIDER)
-    finding_cards([f for f in rep["findings"] if f["scope"] in WIDER_SCOPES], wide)
-    col_head(mine, NAVY, "This store · check store operations",
-             (f"Looks store-specific: <b>{names(sl[1])}</b>" if sl[1] else "No flagged department looks store-specific")
-             if sl else "")
-    finding_cards([f for f in rep["findings"] if f["scope"] not in WIDER_SCOPES], mine)
-    with act:
-        with st.container(key="actions"):
-            with st.container(border=True, key="todo_box"):
-                checks_panel(rep, g, case_id)
-            with st.container(border=True, key="ask_box"):
-                st.markdown("<div class='panel-t'>Ask a question</div>", unsafe_allow_html=True)
-                chat_box(case_id, x, g)
-
-
-def evidence_tabs(r, g: pd.DataFrame, x: dict | None):
-    section("The evidence")
-    names = ["Departments", "Other stores"] + (["Reports used", "How the agent worked"] if x else [])
-    tabs = st.tabs(names)
-    with tabs[0]:
-        dept_bars(g)
-        with st.expander(f"All {len(g)} flagged departments"):
-            st.dataframe(pd.DataFrame({"Department": [plain(f"{int(d.Dept)} {d.DeptName}") for d in g.itertuples()],
-                                       "Category": g.Unit, "Actual": g.Actual.map(usd), "ML forecast": g.Expected.map(usd),
-                                       "Below forecast": g.Shortfall.map(usd),
-                                       "%": g.ShortfallPct.map(lambda v: f"{-v:+.1f}%")}),
-                         hide_index=True, width="stretch")
-            st.caption("Numbers from the ML model's case file. Department names are publicly inferred.")
-    with tabs[1]:
-        date = g.Date.iloc[0]
-        if not support.covered(date):
-            st.caption("Store-by-store numbers are not available for this week.")
-        else:
-            dn = {int(d.Dept): plain(d.DeptName) for d in g.itertuples()}
-            dept = st.selectbox("Department", list(dn), format_func=dn.get)
-            everywhere_chart(dept, date, int(r.Store))
-            e = {k["id"]: k for k in (x or {}).get("evidence", [])}.get(f"dept_{dept}", {})
-            more = f" {plain(e['same_department_all_stores'])}." if e.get("same_department_all_stores") else ""
-            st.caption(f"Each bar is one store, this week vs the ML forecast. Dark = Store {r.Store}, mid blue = same region "
-                       f"(publicly inferred).{more}")
-    if x:
-        with tabs[2]:
-            reports_used(r.CaseID, x)
-        with tabs[3]:
-            how_it_worked(r.CaseID, x)
-
-
-def live_note(case_id: str):
-    lg = st.session_state["live_log"].get(case_id)
-    if not lg:
+def shared_weeks(v: pd.DataFrame):
+    """Weeks where two or more of the region's stores were flagged: worth a look together."""
+    g = v.groupby("Date").agg(n=("Store", "nunique"), stores=("Store", lambda s: sorted(s)),
+                              reg=("Top", lambda t: int((t == "region").sum())))
+    g = g[g.n >= 2].sort_values(["n", "reg"], ascending=False)
+    if g.empty:
+        html_("<div class='panel'><div class='ph'>Weeks to look at together</div><div class='muted'>No week had two or more "
+              "of your stores flagged.</div></div>")
         return
-    if lg["error"]:
-        st.error(f"The live run did not finish ({lg['error']}). The saved answer is shown.")
-    label = "Live run: did not finish" if lg["error"] else f"Live run: done in {lg['seconds']:.0f} s"
-    with st.expander(label, expanded=False):
-        for m in lg["log"]:
-            st.markdown(f"- {md(m)}")
+    items = "".join(f"<li><span class='k'>Week ending {day(d)}</span>{r.n} stores flagged together "
+                    f"(Stores {', '.join(map(str, r.stores))})"
+                    f"{' · ' + str(r.reg) + ' look region-wide' if r.reg else ''}</li>" for d, r in g.head(5).iterrows())
+    html_(f"<div class='panel'><div class='ph'>Weeks to look at together</div><ul class='why'>{items}</ul></div>")
 
 
-def reports_used(case_id: str, x: dict):
-    rep, rg = x["report"], x["rag"]
-    cited = {e for f in rep["findings"] for e in f["evidence"]}
-    used = [ps for ps in rg["passages"] if ps["id"] in cited]
-    st.markdown(f"<div class='muted'>{len(used)} of {len(rg['passages'])} passages read were used · reports from "
-                f"{rg['filter']['start']} to {rg['filter']['end']}</div>", unsafe_allow_html=True)
-    if not used:
-        st.caption("No report passage was used in this answer.")
-    wk = cases.set_index("CaseID").Week[case_id]
-    for ps in used:
-        later = pd.to_datetime(ps.get("date"), errors="coerce")
-        after = "<span class='after'>Published after this week</span>" if pd.notna(later) and later > wk else ""
-        link = f" · <a href='{h(ps['url'])}' target='_blank'>open</a>" if ps.get("url") else ""
-        st.markdown(f"<b>{h(ps['source'])}</b>{after} <span class='muted'>· {h(ps['district'])}{link}</span>"
-                    f"<div class='quote'>{h(ps['text'][:500])}{'…' if len(ps['text']) > 500 else ''}</div>",
-                    unsafe_allow_html=True)
+def home_region(u: dict):
+    v = visible(u)
+    stores = sorted(k for k, r in REGIONS.items() if r == u["region"])
+    html_(f"<div class='h1'>{h(u['region'])}</div><div class='sub'>{len(stores)} stores · {len(v)} weeks flagged by the ML "
+          f"model · {v.Store.nunique()} stores with at least one flag</div>")
+    tiles(v)
+    html_("<div class='h2'>Your stores, week by week</div><div class='muted' style='margin-bottom:10px'>A column with "
+          "several coloured squares is a week where your stores fell together.</div>")
+    a, b = st.columns([2.4, 1], gap="medium")
+    with a:
+        region_grid(u, v)
+    with b:
+        shared_weeks(v)
+    html_("<div class='h2'>Flagged weeks</div><div class='muted' style='margin-bottom:12px'>Store issues first, then "
+          "region-wide, then Walmart-wide; newest first within each.</div>")
+    v = filters(v, "r", stores=True, regions=False)
+    v = v.assign(o=v.Top.map({"store": 0, "region": 1, "chain": 2})).sort_values(["o", "Date"], ascending=[True, False])
+    week_list(v, "r", show_store=True)
 
 
-def how_it_worked(case_id: str, x: dict):
-    st.markdown("**Searches it wrote**")
-    st.markdown("\n".join(f"- {md(q['text'])}" for q in x["plan"]["queries"]))
-    checks = x["evaluation"]["checks"]
-    st.markdown(f"**Checks: {sum(k['passed'] for k in checks)} of {len(checks)} passed**")
-    st.markdown("\n".join(f"- {'✅' if k['passed'] else '❌'} {md(k['name'])}" for k in checks))
-    st.caption(f"Written by {x['llm']['model']} in {x['seconds']:.0f} s"
-               f"{' (live, ' + x['ran_at'] + ')' if x.get('ran_at') else ''}. The flag and status are the ML model's.")
-    if st.button("▶ Run the agent again on this week", key="rerun",
-                 help="Runs the six steps on this week now (about 30 seconds)."):
-        go_to(case_id, live=True)
+def home_national(u: dict):
+    v = cases.sort_values("Rank")
+    html_(f"<div class='h1'>All stores</div><div class='sub'>45 stores · {len(v)} weeks flagged by the ML model, "
+          f"Jul 20 – Oct 26, 2012</div>")
+    tiles(v)
+    html_("<div class='h2'>By region</div><div class='muted' style='margin-bottom:10px'>Where each region's flagged weeks "
+          "come from.</div>")
+    rows = []
+    for reg, x in sorted(v.groupby("Region"), key=lambda kv: -len(kv[1])):
+        n = x.Top.value_counts()
+        bar = "".join(f"<div style='width:{n.get(k, 0) / len(x) * 100:.1f}%;background:{BAR[k]}'></div>"
+                      for k in ("store", "region", "chain"))
+        rows.append(f"<tr><td style='color:{NAVY};font-weight:800'>{h(reg)}</td><td class='muted'>{x.Store.nunique()} "
+                    f"stores flagged</td><td style='color:{NAVY};font-weight:800'>{len(x)} weeks</td><td style='width:38%'>"
+                    f"<div class='regbar'>{bar}</div></td><td class='muted' style='white-space:nowrap'>"
+                    f"{n.get('store', 0)} store · {n.get('region', 0)} region · {n.get('chain', 0)} Walmart</td>"
+                    f"<td style='text-align:right;color:{NAVY};font-weight:700'>{usd(x.Net.sum())}</td></tr>")
+    html_(f"<div class='panel'><table style='width:100%;border-collapse:collapse' class='regtab'>{''.join(rows)}</table>"
+          f"<div class='legend' style='margin-top:12px'><span><i style='background:{RED}'></i>Store issue</span>"
+          f"<span><i style='background:{SPARK}'></i>Region-wide</span><span><i style='background:{BLUE}'></i>"
+          f"Walmart-wide</span></div></div>")
+    html_("<div class='h2'>Flagged weeks</div><div class='muted' style='margin-bottom:12px'>In the ML model's priority "
+          "order.</div>")
+    v = filters(v, "n", stores=True, regions=True)
+    week_list(v, "n", show_store=True, per=15)
 
 
-def case_page(case_id: str):
-    r = cases.set_index("CaseID").loc[case_id].copy()
-    r["CaseID"] = case_id
-    x = runs.get(case_id)
-    g = depts[depts.CaseID == case_id].sort_values("Shortfall", ascending=False)
-    header(r, x)
+# ------------------------------------------------------------------------------------------------ week page
+def ladder(c: dict) -> str:
+    rows = [("Walmart overall", f"all {c['chain_stores'] + 1} stores", c["chain_pct"], BLUE)]
+    if c["region_pct"] is not None:
+        rows.append((f"{c['region']} stores", f"Stores {', '.join(map(str, c['region_peers']))}", c["region_pct"], SPARK))
+    rows.append((f"Store {c['store']}", "this store", c["store_pct"], RED))
+    m = max(abs(r[2]) for r in rows) * 1.08 or 1
+    zero = 97 if all(r[2] <= 0 for r in rows) else 62
+    out = []
+    for lab, small, p, col in rows:
+        w = abs(p) / m * (zero if p < 0 else 100 - zero)
+        left = zero - w if p < 0 else zero
+        out.append(f"<div class='lab'>{h(lab)}<small>{h(small)}</small></div><div class='track'>"
+                   f"<div class='bar' style='left:{left:.1f}%;width:{w:.1f}%;background:{col}'></div>"
+                   f"<div class='zero' style='left:{zero}%'></div></div><div class='val'>{p:+.1f}%</div>")
+    lv, region, s = c["level"], c["region"], c["store"]
+    parts = [("chain", "shared by all of Walmart"), ("region", f"extra in {region}"), ("store", f"only at Store {s}")]
+    split = "".join(f"<div style='width:{lv[k] * 100:.1f}%;background:{BAR[k]}'></div>" for k, _ in parts if lv[k] > 0)
+    leg = "".join(f"<span><i style='background:{BAR[k]}'></i><b>{lv[k]:.0%}</b>&nbsp;{h(t)}</span>" for k, t in parts
+                  if lv[k] > 0.005)
+    basis = ("How the store's gap splits" if c["store_pct"] < 0
+             else "How the flagged departments' shortfall splits")
+    return (f"<div class='panel'><div class='ph'>Where the drop comes from</div>"
+            f"<div class='muted' style='margin:-6px 0 14px'>Sales vs expected that week, all departments</div>"
+            f"<div class='ladder'>{''.join(out)}</div>"
+            f"<div class='k' style='margin-top:20px'>{h(basis)}</div><div class='split'>{split}</div>"
+            f"<div class='legend'>{leg}</div></div>")
 
-    if st.session_state.get("live_now") == case_id:
-        st.session_state["live_now"] = None
-        run_live(case_id)
-        st.rerun()
-    live_note(case_id)
 
-    if not x:
-        with st.container(border=True):
-            a, b = st.columns([3, 1.2], vertical_alignment="center")
-            a.markdown("<b style='color:#001E60'>○ Not run yet.</b> The agent has not looked at this week. It takes about "
-                       "30 seconds to find the evidence.", unsafe_allow_html=True)
-            if b.button("▶ Find the evidence now", type="primary", width="stretch", key="run_first"):
-                go_to(case_id, live=True)
-        evidence_tabs(r, g, None)
-        return
+def why_list(c: dict) -> str:
+    items = []
+    wk = ("It was the weakest week of the summer for Walmart overall" if c["week_rank"] == 1 else
+          f"Walmart overall was {c['chain_pct']:+.1f}% vs expected")
+    items.append(("Walmart that week", f"{wk}; {c['chain_below']} of {c['chain_stores']} other stores came in below "
+                                       f"expected."))
+    if c["region_pct"] is not None:
+        items.append((c["region"], f"The other {c['region']} stores were {c['region_pct']:+.1f}% together "
+                                   f"({c['region_below']} of {c['region_stores']} below expected)."))
+    typ = round(c["typical_share"] * c["depts_total"])
+    items.append(("Inside the store", f"{c['depts_below']} of {c['depts_total']} departments came in below expected "
+                                      f"(a typical store that week: {typ})."
+                                      + (" Most of the store is down, which points to a store-wide cause."
+                                         if c["whole_store"] else "")))
+    for o in c["outside"]:
+        items.append((o["k"], o["t"]))
+    left = "".join(f"<li><span class='k'>{h(k)}</span>{h(t)}</li>" for k, t in items)
+    ex = [q for q in c["store_quotes"] if q["stance"] == "explains"]
+    co = [q for q in c["store_quotes"] if q["stance"] == "contrast"]
+    ex.sort(key=lambda q: "Fed district" not in q["scope"])            # the store's own Fed district first
+    qs = (ex[:1] + co[:1]) if c["top"] == "store" else (ex[:2] or co[:1])
+    right = "".join(f"<li><span class='k'>{h(q['scope'])}</span>{h(q['why'])}<div class='q'>“{h(q['quote'])}”</div>"
+                    f"<div class='src'>{h(q['source'])}, {day(q['published'])}"
+                    f"{' · published after the week' if q['after_week'] else ''} · "
+                    f"<a href='{h(q['url'])}' target='_blank'>open</a></div></li>" for q in qs)
+    right = right or "<li class='muted'>No report line for this period and district.</li>"
+    return (f"<div class='panel'><div class='ph'>Why it happened</div><div class='why2'><div><div class='k' "
+            f"style='margin-bottom:4px;color:{NAVY}'>What the numbers show</div><ul class='why'>{left}</ul></div><div>"
+            f"<div class='k' style='margin-bottom:4px;color:{NAVY}'>What Walmart and the Fed said</div>"
+            f"<ul class='why'>{right}</ul></div></div></div>")
 
-    headline(x)
-    story(x, g, case_id)
-    evidence_tabs(r, g, x)
+
+def todo_list(c: dict):
+    with st.container(key="todo", border=True):
+        html_("<div class='ph'>What to do next</div>")
+        for i, p in enumerate(c["plan"]):
+            html_(f"<div style='margin:8px 0 2px'>{chip(p['level'], p['who'])}</div>")
+            if p["level"] == "chain":
+                html_(f"<div style='font-size:.93rem;line-height:1.45;margin:4px 0 6px'>{h(p['what'])}</div>")
+            else:
+                st.checkbox(p["what"].replace("$", "\\$"), key=f"todo_{c['case_id']}_{i}")
 
 
-def chat_box(case_id: str, x: dict, g: pd.DataFrame):
-    hist = st.session_state["chat"].setdefault(case_id, [])
-    top = g.iloc[0]
-    ideas = [f"How did {plain(top.DeptName)} do elsewhere?", "What did Walmart report that quarter?",
-             "Was anything happening in the region?"]
-    asked = st.pills("Suggested questions", ideas, key=f"ideas_{case_id}_{len(hist)}", label_visibility="collapsed")
-    for m in hist:
-        with st.chat_message(m["role"], avatar="🧑‍💼" if m["role"] == "user" else "💬"):
-            st.markdown(md(m["text"]))
-            if m.get("meta"):
-                st.caption(m["meta"])
-    with st.container():
-        asked = st.chat_input("Ask about this store-week…") or asked
-    if asked:
-        hist.append(dict(role="user", text=asked))
-        with st.spinner("Checking the sales data and reports…"):
-            a = warm_chat().answer(x, asked, hist[:-1])
-        if a.get("text"):
-            srcs = ", ".join(sorted({f"{s['source']} ({s['date']})" for s in a["sources"]}))
-            ok = "✓ checked against the data" if a["passed"] else "⚠ could not verify everything"
-            hist.append(dict(role="assistant", text=a["text"], meta=ok + (f" · Sources: {srcs}" if srcs else "")))
+def dept_rows(c: dict) -> int:
+    sel_key = f"sel_{c['case_id']}"
+    ds = c["departments"]
+    order = [("store", "Only at this store"), ("region", f"Across {c['region']}"), ("chain", "Across Walmart")]
+    first = next((d["dept"] for k, _ in order for d in ds if d["where"] == k), ds[0]["dept"])
+    chosen = st.session_state.get(sel_key, first)
+    for k, lab in order:
+        g = [d for d in ds if d["where"] == k]
+        if not g:
+            continue
+        html_(f"<div class='grp'>{chip(k, lab)}<span class='muted'>{len(g)} department{'s' if len(g) > 1 else ''} · "
+              f"{usd(sum(d['short'] for d in g))} short</span></div>")
+        for d in g:
+            on = d["dept"] == chosen
+            with st.container(key=f"row{'ond' if on else 'd'}_{c['case_id']}_{d['dept']}"):
+                html_(f"<div class='d-row'><div><b>{h(d['name'])}</b></div><div class='r'>{usd(d['short'])}"
+                      f"<small>short</small></div><div class='r'><b style='color:{TONE[k][1]}'>{d['pct']:+.0f}%</b>"
+                      f"<small>Walmart {p0(d['chain_pct'])}</small></div></div>")
+                if st.button("Select", key=f"go_d_{c['case_id']}_{d['dept']}"):
+                    st.session_state[sel_key] = d["dept"]
+                    st.rerun()
+    return chosen
+
+
+def dept_detail(c: dict, dept: int):
+    d = next(x for x in c["departments"] if x["dept"] == dept)
+    lab = TONE[d["where"]][0]
+    with st.container(key="detail"):
+        html_(f"<div style='display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap'>"
+              f"<div class='d-name'>{h(d['name'])}</div>{chip(d['where'], lab)}</div>"
+              f"<div class='muted' style='margin-top:4px'>Sold {usd(d['actual'])} vs {usd(d['expected'])} expected · "
+              f"{usd(d['short'])} short</div>"
+              f"<div class='cmp'><div><b style='color:{RED}'>{d['pct']:+.0f}%</b><span>Store {c['store']}</span></div>"
+              f"<div><b>{pct(d['region_pct'])}</b><span>other {h(c['region'])} stores ({d['region_below']} of "
+              f"{d['region_stores']} below)</span></div><div><b>{d['chain_pct']:+.1f}%</b><span>all other stores "
+              f"({d['chain_below']} of {d['chain_stores']} below)</span></div></div>"
+              f"<div style='font-size:.95rem;line-height:1.55;margin-top:10px'>{h(d['why'])}</div>")
+        m = ml_depts()
+        if m is not None:
+            g = m[(m.Dept == dept) & (m.Date == c["date"])].sort_values("Pct")
+            peers = set(c["region_peers"])
+            cols = [RED if s == c["store"] else SPARK if s in peers else "#C9D6F2" for s in g.Store]
+            fig = go.Figure(go.Bar(x=[f"Store {s}" for s in g.Store], y=g.Pct.clip(-100, 100), marker_color=cols,
+                                   hovertemplate="%{x}: %{y:+.1f}% vs expected<extra></extra>"))
+            fig.update_layout(height=170, margin=dict(l=0, r=0, t=10, b=0), plot_bgcolor="#fff", paper_bgcolor="#fff",
+                              xaxis=dict(showticklabels=False), yaxis=dict(ticksuffix="%", gridcolor=LIGHT,
+                                                                           zerolinecolor="#9AA1A9"), bargap=.18)
+            st.plotly_chart(fig, width="stretch", config=dict(displayModeBar=False), key=f"ev_{c['case_id']}_{dept}")
+            html_(f"<div class='src' style='margin-top:-8px'>{h(d['name'])} at every store that week, vs expected. "
+                  f"<b style='color:{RED}'>Red</b> = Store {c['store']}, <b style='color:{GOLD}'>yellow</b> = other "
+                  f"{h(c['region'])} stores.</div>")
+        if d["quotes"]:
+            html_("<div class='k' style='margin:18px 0 4px'>What Walmart and the Fed said</div>")
+            for q in d["quotes"][:3]:
+                tag = ("<span class='tag co'>Category did well: look at the store</span>" if q["stance"] == "contrast"
+                       else "<span class='tag af'>Background: a Walmart-wide trend</span>" if d["where"] == "store"
+                       else "<span class='tag ex'>Explains the drop</span>")
+                after = " · published after the week" if q["after_week"] else ""
+                html_(f"<div class='qcard'><div style='font-size:.92rem'>{h(q['why'])} {tag}</div>"
+                      f"<div class='q'>“{h(q['quote'])}”</div><div class='src'>{h(q['source'])}, {day(q['published'])} · "
+                      f"{h(q['scope'])}{after} · <a href='{h(q['url'])}' target='_blank'>open</a></div></div>")
+        html_("<div class='k' style='margin:18px 0 6px'>What to check</div>")
+        if d["checks"]:
+            for i, s in enumerate(d["checks"]):
+                st.checkbox(s.replace("$", "\\$"), key=f"chk_{c['case_id']}_{dept}_{i}")
         else:
-            hist.append(dict(role="assistant", text=a["error"]))
-        st.rerun()
+            html_("<div style='font-size:.93rem'>Nothing at the store: most Walmart stores fell in this department too. "
+                  "Keep normal ordering and watch next week.</div>")
 
 
-if cid and cid in set(cases.CaseID):
-    case_page(cid)
+def breadth_chart(c: dict):
+    sd = sorted(c["store_depts"], key=lambda x: x["pct"])
+    cols = [RED if x["flagged"] else "#F2A3AE" if x["pct"] < 0 else "#B7C9EE" for x in sd]
+    fig = go.Figure(go.Bar(x=[x["name"] for x in sd], y=[x["pct"] for x in sd], marker_color=cols,
+                           hovertemplate="%{x}: %{y:+.1f}% vs expected<extra></extra>"))
+    fig.update_layout(height=210, margin=dict(l=0, r=0, t=10, b=0), plot_bgcolor="#fff", paper_bgcolor="#fff",
+                      xaxis=dict(showticklabels=False), yaxis=dict(ticksuffix="%", gridcolor=LIGHT, zerolinecolor="#9AA1A9"),
+                      bargap=.15)
+    st.plotly_chart(fig, width="stretch", config=dict(displayModeBar=False), key=f"br_{c['case_id']}")
+
+
+def ask(c: dict):
+    s, region, lv = c["store"], c["region"], c["level"]
+    own = [d for d in c["departments"] if d["where"] == "store"]
+    peers = {p: week_pct(p, c["date"]) for p in c["region_peers"]}
+    qa = {
+        "Is this just my store?":
+            {"store": "Mostly yes.", "region": f"Mostly no: it is mostly a {region} drop.",
+             "chain": "Mostly no: most of it happened across Walmart."}[c["top"]]
+            + f" {c['nums']} Of the gap, {lv['store']:.0%} was only at Store {s}, {lv['chain']:.0%} was shared by all "
+              f"of Walmart and {lv['region']:.0%} was extra in {region}."
+            + (f" {c['depts_below']} of the store's {c['depts_total']} departments were below expected, so look for a "
+               f"store-wide cause first." if c["whole_store"] else ""),
+        f"How did the other {region} stores do?":
+            ("That week, vs expected: " + "; ".join(f"Store {p} {v:+.1f}%" for p, v in
+                                                    sorted(peers.items(), key=lambda kv: kv[1]))
+             + f". Store {s} was {c['store_pct']:+.1f}%." if peers else f"There is no other store in {region}."),
+        "Which departments should I walk first?":
+            ("These fell only here, biggest first: " + "; ".join(
+                f"{d['name']} ({usd(d['short'])} short, {d['pct']:+.0f}% while Walmart was {d['chain_pct']:+.0f}%)"
+                for d in own[:4]) + "." if own else
+             "None of the flagged departments fell only here: they fell at most other stores or across the region too."),
+        "What did Walmart and the Fed say at the time?":
+            " ".join(f"{q['source']} ({day(q['published'])}): “{q['quote']}”" for q in c["store_quotes"][:3])
+            or "No report line for this period and district.",
+    }
+    pick = st.pills("Ask the agent", list(qa), key=f"ask_{c['case_id']}", label_visibility="collapsed")
+    if pick:
+        html_(f"<div class='answer'><b style='color:{NAVY}'>{h(pick)}</b><br>{h(qa[pick])}</div>")
+
+
+def analyst(c: dict):
+    with st.expander("How the agent got this answer (analyst view)"):
+        n_q = len({q["id"] for d in c["departments"] for q in d["quotes"]} | {q["id"] for q in c["store_quotes"]})
+        dist = f" ({c['district']} district)" if c["district"] else " (national; the district is not resolved)"
+        steps = [
+            ("Read the ML flag", f"Store {c['store']}, week ending {day(c['date'])}: {c['n_flagged']} departments flagged, "
+                                 f"priority {c['rank']} of 127, status Needs analyst review (from the ML files, unchanged)."),
+            ("Compared with every store", f"Each flagged department at the {c['chain_stores']} other stores and the "
+                                          f"{c['region_stores']} other {c['region']} stores, using the ML model's expected "
+                                          f"sales for all of them."),
+            ("Looked inside the store", f"All {c['depts_total']} departments of the store that week."),
+            ("Searched the reports", f"Walmart's {c['quarter']} reports and the Fed Beige Book covering the week{dist}: "
+                                     f"{n_q} matching passages."),
+            ("Wrote the answer", "Where the drop comes from, who should act, why, and what to check."),
+            ("Checked it", "Every number comes from the ML files; every quote is verbatim from an approved source; the ML "
+                           "flag is never questioned."),
+        ]
+        html_("<ul class='why'>" + "".join(f"<li><span class='k'>Step {i + 1} · {h(a)}</span>{h(b)}</li>"
+                                           for i, (a, b) in enumerate(steps)) + "</ul>")
+        x = llm_runs().get(c["case_id"])
+        if x:
+            html_(f"<div class='k' style='margin-top:14px'>Earlier LLM run · {h(x['llm']['model'])}</div>"
+                  f"<div class='answer'>{h(x['report']['summary'])}</div>")
+
+
+def week_page(u: dict, case_id: str):
+    c = C[case_id]
+    if st.button("← Back to all weeks", key="back"):
+        nav()
+    _, fg, bg, _ = TONE[c["tone"]]
+    html_(f"<div class='crumb'>Store {c['store']} · {h(c['region'])} · flagged by the ML model · priority {c['rank']} of 127"
+          f" · Needs analyst review</div><div class='h1'>Week ending {day(c['date'])}</div>"
+          f"<div class='sub'>Sold <b style='color:{NAVY}'>{usd(c['store_actual'])}</b> vs {usd(c['store_expected'])} expected "
+          f"· <b style='color:{RED}'>{usd(c['net'])} short ({c['store_pct']:+.1f}%)</b> · {c['n_flagged']} departments "
+          f"flagged{' · ' + h(c['holiday']) + ' week' if c['holiday'] else ''}</div>")
+    extra = "".join(f"<p style='margin-top:8px'>{h(e)}</p>" for e in c["extra"])
+    html_(f"<div class='verdict' style='background:{bg};border-left:6px solid {fg}'><div class='k' style='color:{fg}'>"
+          f"The AI agent's answer</div><h2>{h(c['headline'])}</h2><p>{h(c['lead'])}</p>{extra}"
+          f"<span class='act' style='color:{fg}'>{h(c['act'])}</span></div>")
+    html_("<div style='height:18px'></div>")
+    a, b = st.columns([1.15, 1], gap="medium")
+    html_(ladder(c), a)
+    with b:
+        todo_list(c)
+    html_("<div style='height:16px'></div>")
+    html_(why_list(c))
+
+    html_(f"<div class='h2'>The {c['n_flagged']} departments the ML model flagged</div><div class='muted' "
+          f"style='margin-bottom:4px'>Grouped by where the drop shows up. Select one to see every store and what the "
+          f"reports say.</div>")
+    l, r = st.columns([1, 1.15], gap="large")
+    with l:
+        dept = dept_rows(c)
+    with r:
+        html_("<div style='height:18px'></div>")
+        dept_detail(c, dept)
+
+    typ = round(c["typical_share"] * c["depts_total"])
+    html_(f"<div class='h2'>Every department in Store {c['store']} that week</div><div class='muted'>"
+          f"{c['depts_below']} of {c['depts_total']} below expected (a typical store that week: {typ}). "
+          f"<b style='color:{RED}'>Dark red</b> = flagged by the ML model, light red = below expected, blue = above. "
+          f"Hover for names.</div>")
+    breadth_chart(c)
+    html_("<div class='h2'>Ask the agent</div><div class='muted' style='margin-bottom:8px'>Pick a question.</div>")
+    ask(c)
+    if u["scope"] == "all":
+        html_("<div style='height:16px'></div>")
+        analyst(c)
+
+
+# ------------------------------------------------------------------------------------------------ route
+app_bar(user)
+if not user:
+    sign_in()
+    footer(team=True)
+elif cid and cid in C and cid in set(visible(user).CaseID):
+    week_page(user, cid)
+    footer(team=False)
 else:
-    home()
-st.markdown("<div class='muted' style='margin-top:36px;padding-top:12px;border-top:1px solid #E3E6EA;font-size:.78rem'>"
-            "Every flagged week comes from the ML model, marked 'Analyst review required'. The agent only looks for evidence that "
-            "supports the flag; no cause is verified, and markdowns are not shown to cause a gap. "
-            "IDS 560 Team 2 student project with a Walmart sponsor. Not an official Walmart tool. Built on the public Kaggle "
-            "Walmart sales data (2010-2012) and public Walmart, Federal Reserve, NRF and EIA reports.</div>",
-            unsafe_allow_html=True)
+    {"store": home_store, "region": home_region, "all": home_national}[user["scope"]](user)
+    footer(team=True)

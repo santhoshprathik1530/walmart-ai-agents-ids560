@@ -1,0 +1,23 @@
+{"evidence_found": "Little",
+ "summary": "Store 24 was below the ML forecast in 59 of 70 departments the week ending Aug 24, 2012, while the chain as a whole was above its forecast (+0.6%) and only 22 of 45 stores were below. Its largest drops, in Electronics, Menswear, Paper Goods and Frozen Food, were not shared by the other New York stores, so this week looks local to the store. The New York Fed reported sales in the region \"on plan in July and ahead of plan in early August\".",
+ "findings": [
+  {"title": "Chain was above forecast", "scope": "walmart", "text": "All 45 stores together were $47,427,672 against a forecast of $47,131,573 (+0.6%), and only 22 of 45 stores were below, while Store 24 as a whole was -8.7%.", "evidence": ["walmart_week", "this_store"]},
+  {"title": "Largest drops are local", "scope": "store", "text": "Electronics (-24.3%), Menswear (-19.5%) and Paper Goods (-13.3%) fell here while all stores together were +6.0%, +5.8% and +1.6%, and 0 of 3 New York stores were below in Electronics.", "evidence": ["dept_72", "dept_23", "dept_4"]},
+  {"title": "New York Fed: region on plan", "scope": "report", "text": "The New York Fed's Aug 29, 2012 Beige Book said two major chains' sales in the region were \"on plan in July and ahead of plan in early August\". It describes the district as a whole, not this store.", "evidence": ["P2"]},
+  {"title": "Fuel was higher", "scope": "outside", "text": "Local fuel was $4.00/gal against $3.84 in the 4 weeks before, and there was no holiday that week.", "evidence": ["outside"]}
+ ],
+ "departments": [
+  {"department": "Dept 72 Electronics", "what_supports_it": "Store 24 was $12,866 below the ML forecast (-24.3%), number 2 from the bottom of 42, while all stores together were +6.0% and 0 of 3 New York stores were below. This points to something local."},
+  {"department": "Dept 95 DSD Grocery, Snacks & Beverages", "what_supports_it": "Store 24 was $12,299 below the ML forecast (-11.6%), the lowest of 45 stores; the other New York stores were between -3.1% and +3.0%."},
+  {"department": "Dept 94 Produce", "what_supports_it": "Store 24 was $7,636 below the ML forecast (-13.1%); 31 of 34 other stores and 2 of 2 New York stores were also below, so this drop is shared."},
+  {"department": "Dept 23 Menswear", "what_supports_it": "Store 24 was $6,142 below the ML forecast (-19.5%) while all stores together were +5.8% and 1 of 3 New York stores was below."}
+ ],
+ "not_found": "No report, outside factor or other store's data explains this week: the chain and the region were on or above plan, and nothing names Store 24, its stock or staffing.",
+ "next_steps": [
+  "Check Electronics and Menswear for out-of-stocks, missing items or display changes in the week ending Aug 24, 2012.",
+  "Compare Snacks & Beverages and Paper Goods deliveries with what sold that week.",
+  "Review staffing and any closed areas of the store that week.",
+  "Check that the week's department sales were entered correctly at Store 24."
+ ],
+ "data_needed": ["Stock and delivery records for Electronics, Menswear and Snacks & Beverages that week.", "Staffing schedules and any store closures that week.", "Local competitor activity near Store 24."]
+}
