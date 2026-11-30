@@ -1,0 +1,19 @@
+Hi, we're Team 2 from IDS 560, and this is our project: Forecasting Exception Detection with AI Agents Investigation.
+
+Our ML model flags weeks when a Walmart store sells far less than expected. But a flag doesn't say why, or who should act. Our AI agent answers that, using Walmart's earnings reports and the Federal Reserve's Beige Book.
+
+Each person gets their own view: a store manager, a regional manager, or a national analyst. Let's start as the Store 27 manager.
+
+Store 27 had eight flagged weeks. Let's open October 5th.
+
+Sales were 73 thousand dollars below expected, and 14 departments were flagged. The to-do line sums it up: seven to check in the store, three to raise with the region, and four need no action.
+
+Let's look at two departments. Dry Grocery dropped only at this store. Other stores did fine, and no report explains it, so the agent says honestly: no reason found, the cause is likely inside the store. It then lists what to check, like late deliveries or empty shelves.
+
+Now Snacks and Beverages. This one dropped at most Walmart stores. The agent found the reason in Walmart's third-quarter earnings call: grocery inflation fell to about half a percent, from four percent a year earlier, so dollar sales grew more slowly. The quote is word for word, with a link to the source. Nothing for the store to fix.
+
+Now the regional manager's view. Here all three New York stores are on one grid. When a whole column is red, like September 14th, the stores dropped together. Let's open Store 24 that week. OTC Pharmacy dropped across New York but not across Walmart, and the agent points to the New York Fed, which said mild weather hurt sales of seasonal items. So this is a regional issue, not one store's problem.
+
+At the bottom of every week, you can ask the AI agent a question in plain English, or tap a suggested one. Let's ask: is this just my store? The agent answers from this week's findings: of 21 flagged departments, 19 dropped across Walmart, one across New York, and only Pharmacy dropped at this store alone. So that's the one to look into.
+
+So the ML model finds the drop, and our AI agent explains where it came from, why, and who should act. Scan the code to try it live. Thanks for watching!

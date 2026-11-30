@@ -142,7 +142,7 @@ QUOTES = [
     dict(id="ny_mild", src="bb1010", bb="bb1010", district="New York", topics={"seasonal", "all"}, stance="explains",
          text="Some of the weakness is attributed to unseasonably mild weather, which dampened sales of seasonal "
               "merchandise.",
-         why="New York Fed retailers blamed mild weather for weak seasonal sales."),
+         why="New York Fed retailers said mild weather hurt sales of seasonal items."),
     # whole market, by district and period
     dict(id="ny_sluggish", src="bb1010", bb="bb1010", district="New York", topics={"all"}, stance="explains",
          text="A major retail chain reports that sales in the region were sluggish in August and especially in September",
@@ -180,6 +180,53 @@ QUOTES = [
          text="Most Districts reported that retail spending in July and early August was up compared with the previous "
               "Beige Book.",
          why="Across the U.S., retail spending was rising in July and early August."),
+    # added 2026-11-29 from the full reports already in ../sources (call transcripts, Beige Book district sections)
+    dict(id="fuel_trips", src="q3call", q="Q3", topics={"general"}, stance="explains",
+         text="With average fuel prices up approximately 6 percent versus this time last year, some customers are "
+              "consolidating their shopping trips.",
+         why="Walmart said higher gas prices made some customers combine shopping trips, so stores saw fewer visits."),
+    dict(id="paycheck", src="q2call", topics={"general"}, stance="explains",
+         text="the paycheck cycle remains pronounced",
+         why="Walmart said customers' spending still rose and fell with their paydays, so weeks between paychecks run "
+             "softer."),
+    dict(id="food_elec_defl", src="q3call", q="Q3", topics={"grocery", "electronics"}, stance="explains",
+         text="the continued downward inflationary trends in some food and electronics categories",
+         why="Walmart said prices kept falling in some food and electronics categories, so the same sales bring in "
+             "fewer dollars."),
+    dict(id="q2_elec", src="q2call", q="Q2", topics={"electronics", "entertainment"}, stance="explains",
+         text="Within entertainment, deflation continues to impact sales growth in electronics.",
+         why="Walmart said falling electronics prices held back entertainment sales."),
+    dict(id="warm_oct", src="q3call", q="Q3", after="2012-10-05", topics={"apparel", "seasonal"}, stance="explains",
+         text="despite the impact of a warm October across much of the country",
+         why="Walmart said a warm October across much of the country hurt clothing and seasonal sales."),
+    dict(id="halloween", src="q3call", q="Q3", after="2012-10-05", topics={"candy", "seasonal"}, stance="explains",
+         text="a slightly larger portion of Halloween sales versus last year will fall into the fourth quarter comp "
+              "period, given how the 4-5-4 calendar falls this year.",
+         why="Walmart said more Halloween buying fell later this year (after Oct 26), so October weeks ran lighter."),
+    dict(id="q2_bts_app", src="q2call", q="Q2", topics={"bts"}, stance="contrast",
+         text="Season to date, key back-to-school apparel categories are up 7.0 percent.",
+         why="Walmart said back-to-school clothing was up 7% across the U.S. so far."),
+    dict(id="q2_hardlines", src="q2call", q="Q2", topics={"stationery", "sporting", "automotive", "hardware"},
+         stance="contrast",
+         text="Stationery and crafts improved significantly this quarter, while sporting goods, automotive, and hardware "
+              "also performed well.",
+         why="Walmart said this category did well across the U.S. in the quarter."),
+    dict(id="q2_consum", src="q2call", q="Q2", topics={"consumables"}, stance="contrast",
+         text="In consumables, sales remained strong as our continued focus on price and assortment drove positive "
+              "traffic.",
+         why="Walmart said household essentials sold well across the U.S."),
+    dict(id="q3_consum", src="q3call", q="Q3", topics={"consumables"}, stance="contrast",
+         text="driving all departments to positive comps for the quarter",
+         why="Walmart said every household-essentials department grew across the U.S. in the quarter."),
+    dict(id="dallas_soft", src="bb1010", bb="bb1010", district="Dallas", topics={"all"}, stance="explains",
+         text="Retail sales growth softened over the reporting period, and sales are up slightly year-over-year.",
+         why="Dallas Fed said retail sales growth in Texas softened in late August and September."),
+    dict(id="dallas_mixed", src="bb1128", bb="bb1128", district="Dallas", topics={"all"}, stance="explains",
+         text="Retailers said demand was mixed over the past six weeks.",
+         why="Dallas Fed said Texas retailers saw mixed demand in October."),
+    dict(id="ny_promo", src="bb1010", bb="bb1010", district="New York", topics={"all"}, stance="explains",
+         text="The pricing environment is described as quite promotional",
+         why="New York Fed said retailers in the region were cutting prices a lot, which lowers dollar sales."),
     # Walmart overall
     dict(id="wmt_q3comp", src="q3rel", q="Q3", topics={"store"}, stance="contrast",
          text="Walmart U.S. comparable (\"comp\") store sales increased 1.5 percent in the 13-week period ended Oct. 26, 2012.",
@@ -200,12 +247,12 @@ TOPICS = {  # department -> report topics
     38: {"pharmacy"}, 40: {"otc"}, 49: set(),
     90: {"grocery"}, 91: {"grocery"}, 92: {"grocery"}, 93: {"grocery", "meat"}, 94: {"grocery"}, 95: {"grocery"},
     96: {"grocery"}, 97: {"grocery"}, 98: {"grocery"}, 80: {"grocery"}, 81: {"grocery"}, 82: {"grocery"},
-    83: {"grocery"}, 1: {"grocery"}, 2: {"consumables"}, 4: {"consumables"}, 13: {"consumables"}, 79: {"consumables"},
+    83: {"grocery"}, 1: {"grocery", "candy"}, 2: {"consumables"}, 4: {"consumables"}, 13: {"consumables"}, 79: {"consumables"},
     8: {"consumables"}, 46: {"consumables", "cosmetics"},
     23: {"apparel"}, 34: {"apparel"}, 26: {"apparel"}, 29: {"apparel"}, 31: {"apparel"}, 32: {"apparel"},
     41: {"apparel"},
     14: {"home"}, 74: {"home"}, 22: {"home"}, 17: {"home"}, 71: {"home"}, 20: {"home"},
-    9: {"sporting"}, 48: {"sporting"}, 11: set(), 10: {"automotive"}, 42: {"automotive"}, 65: {"automotive"},
+    9: {"sporting"}, 48: {"sporting"}, 11: {"hardware"}, 10: {"automotive"}, 42: {"automotive"}, 65: {"automotive"},
 }
 
 # Fed district for the store's region (publicly inferred; unresolved regions use the national Beige Book only)
@@ -546,37 +593,68 @@ def less(p: float) -> str:
     return f"{v} less than expected" if p < 0 else f"{v} more than expected"
 
 
+def lower1(t: str) -> str:
+    """'Walmart said back-to-school ...' -> 'back-to-school ...' (the sentence already names the report)."""
+    import re as _re
+    t = _re.sub(r"^(Walmart said (that )?|[A-Z][a-z]+( [A-Z][a-z]+)? Fed( retailers)?:? (said |reported )?|"
+                r"Across the U\.S\., the Fed heard that )", "", t)
+    keep = ("Walmart", "U.S.", "Texas", "New", "Dallas", "Kansas", "San", "Boston", "Halloween", "Labor", "July")
+    return t if t.split(" ")[0] in keep or t[:1].isdigit() else t[:1].lower() + t[1:]
+
+
 def story(c: dict) -> dict:
     """Plain-English text for the store user (2026-11-29 redesign): what happened, why per department, what next.
     Every department gets an honest status: a shared trend (with or without a report saying why), part of a store-wide
     drop, or no reason found."""
     s, region = c["store"], c["region"]
     for d in c["departments"]:
+        # The agent's answer comes only from the documents: a report line counts when it fits where the drop happened
+        # (Walmart or national report -> a drop at most Walmart stores; the store's own Fed district -> a regional drop).
         ex = [q for q in d["quotes"] if q["stance"] == "explains"]
         co = [q for q in d["quotes"] if q["stance"] == "contrast"]
+        general = False
         if d["where"] == "chain":
-            d["status"] = "shared"
-            d["reason"] = (f"{d['chain_below']} of {d['chain_stores']} other stores also dropped. "
-                           + ("Possible reason: " + ex[0]["why"] if ex else "No report we checked says why."))
-            d["quote"] = ex[0] if ex else None
+            fit = [q for q in ex if "Fed district" not in q["scope"]]
+            if not fit:                         # no line about this category: a Walmart-wide reason for the week
+                fit = [q for q in quotes_for({"general"}, c["date"], c["district"]) if q["stance"] == "explains"]
+                general = bool(fit)
         elif d["where"] == "region":
-            local = [q for q in ex if "Fed district" in q["scope"]]
-            d["status"] = "shared"
-            d["reason"] = (f"{d['region_below']} of {d['region_stores']} other {region} stores also dropped, while all "
-                           f"Walmart stores together were {p1(d['chain_pct'])}. "
-                           + ("Possible reason: " + local[0]["why"] if local else "No report we checked says why."))
-            d["quote"] = local[0] if local else None
-        elif c["store_wide"]:
-            d["status"] = "store_wide"
-            d["reason"] = (f"All Walmart stores together: {p1(d['chain_pct'])} in this department. We found no outside reason. Most of the "
-                           f"store was down this week, so it may be part of one store-wide problem.")
-            d["quote"] = None
+            fit = [q for q in ex if "Fed district" in q["scope"]]
+            if not fit:                         # the store's own Fed district on retail overall that period
+                fit = [q for q in quotes_for({"all"}, c["date"], c["district"])
+                       if q["stance"] == "explains" and "Fed district" in q["scope"]]
+                general = bool(fit)
         else:
+            fit = []
+        d["general"] = general
+        if fit:
+            q = fit[0]
+            d["agent"] = "walmart" if q["source"].startswith("Walmart") else "fed"
+            d["status"] = "found"
+            d["reason"] = q["why"]
+            d["quote"] = q
+        else:
+            d["agent"] = "none"
             d["status"] = "none"
-            d["reason"] = (f"All Walmart stores together: {p1(d['chain_pct'])} in this department. We could not find a reason in the sales "
-                           f"data or the reports: check it in the store.")
+            d["reason"] = "The reports we have (Walmart's earnings reports and the Fed Beige Book) don't explain this drop."
             d["quote"] = None
-        d["note"] = (co[0]["why"] if d["where"] == "store" and co else None)
+        # the agent's finding for this department, short: where the drop is + what the reports say
+        who = ("Walmart" if d["agent"] == "walmart" else f"{c['district']} Fed" if d["quote"] and
+               "Fed district" in d["quote"]["scope"] else "The Fed")
+        says = (f"{who} {'gives a general reason' if d['general'] else 'says'}: {lower1(d['reason'])}" if d["quote"]
+                else "No report explains why.")
+        if d["where"] == "chain":
+            d["label"] = "Across Walmart"
+            d["finding"] = f"Down at {d['chain_below']} of {d['chain_stores']} other stores too. {says}"
+        elif d["where"] == "region":
+            d["label"] = f"Across {region}"
+            d["finding"] = (f"Down at {d['region_below']} of {d['region_stores']} other {region} stores, but not across "
+                            f"Walmart. {says}")
+        else:
+            d["label"] = "Only your store"
+            d["finding"] = ("Other stores did fine in this department. No report explains it, so the cause is likely "
+                            "inside the store.")
+        d["note"] = co[0]["why"] if d["where"] == "store" and co else None
         d["note_quote"] = co[0] if d["where"] == "store" and co else None
         d["less"] = less(d["pct"])
 
@@ -604,15 +682,11 @@ def story(c: dict) -> dict:
 
     nexts = []
     own = [d["name"] for d in ds if d["where"] == "store"]
-    if c["store_wide"]:
-        nexts.append(dict(who=f"Store {s}", level="store",
-                          what="Most departments were down, so start with the whole store: compare customer count with "
-                               "last month, and check staffing, register hours, and anything that kept shoppers away "
-                               "(road work, weather, a local event)."))
     if own:
         nexts.append(dict(who=f"Store {s}", level="store",
-                          what=f"Walk {join(own[:4])}{' and the other ' + str(len(own) - 4) + ' only-here departments' if len(own) > 4 else ''}: "
-                               f"check for empty shelves, wrong prices, missing displays and late deliveries."))
+                          what=f"Look into {join(own[:4])}{' and ' + str(len(own) - 4) + ' more' if len(own) > 4 else ''} in "
+                               f"the store: {'it' if len(own) == 1 else 'these'} dropped only here and no report explains "
+                               f"{'it' if len(own) == 1 else 'them'}. Each department above lists what to check."))
     reg = [d["name"] for d in ds if d["where"] == "region"]
     if reg:
         nexts.append(dict(who=f"{region} regional team", level="region",
