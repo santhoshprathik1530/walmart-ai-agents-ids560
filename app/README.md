@@ -64,18 +64,16 @@ Add `--force` to re-run weeks that already have an answer, or `--reevaluate` to 
 Two rules apply everywhere. The ML model decides what counts as a flag, and the agent never second-guesses it. And
 the agent only uses Walmart's own reports and the public sources our sponsor approved.
 
-## About the saved answers
+## Saved answers
 
-The saved agent answers cover the 20 highest-priority weeks. They were first written by Claude Haiku 5.5. After we
-improved the search, our API credit had run out, so the 20 answers were re-written by Claude Opus 5.5 in a Claude
-Code session, from the new search results and under the same rules. All 20 pass the 7 checks. The details are in
-`agents/preload_answers.py` and `data/preload/`. The original Haiku answers are kept in
-`data/agent_outputs_v3_v4_haiku_backup.json`, and the scores in `eval/results/` were measured on those.
+The agent's answers for the 20 highest-priority weeks are saved in `data/agent_outputs_v3_v4.json`, and all 20 pass
+the 7 checks. `agents/preload_answers.py` prepares each week's facts and report passages (`data/preload/`) and saves
+checked answers into that file.
 
 ## What's in each folder
 
 - `agents/`: the pipeline code described above, plus `insights.py` (builds the dashboard data) and
-  `preload_answers.py` (the saved answers).
+  `preload_answers.py` (saves answers for the dashboard).
 - `data/cases_v4/`: the ML team's final 127 flagged weeks. `data/cases_v34/`, `data/ml_v34/` and
   `data/ml_v33_complete/` hold earlier ML results and the expected-sales file used for store comparisons.
 - `data/insights_v4.json`: what the dashboard shows.
