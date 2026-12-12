@@ -1,69 +1,106 @@
 # Forecasting Exception Detection with AI Agents Investigation
 
-**IDS 560 Capstone · Team 2 · University of Illinois Chicago · Fall 2026**
-Team: Veronica Dinh, Michaela Dennis, Santhosh Kasam, Labeeb Ahmed · Professor: Fatemeh Sarayloo · Sponsor: Anjali Garg (Walmart)
+IDS 560 Capstone, Team 2, University of Illinois Chicago (Fall 2026)
 
-**Live app:** https://walmart-ai-agents-ids560-uw6wvbfarujhxz5ktc8zwn.streamlit.app/
-**Code:** https://github.com/santhoshprathik1530/walmart-ai-agents-ids560
+- **Team:** Veronica Dinh, Michaela Dennis, Santhosh Kasam, Labeeb Ahmed
+- **Professor:** Fatemeh Sarayloo
+- **Sponsor:** Anjali Garg, Walmart
+- **Try the app:** https://walmart-ai-agents-ids560-uw6wvbfarujhxz5ktc8zwn.streamlit.app/
 
-## What this project does
+## The problem
 
-The ML team's model (Extra Trees forecast + per-store MAD thresholds) flags **store-weeks where a Walmart store sold far less
-than expected** (127 store-weeks, Jul 20 – Oct 26, 2012, public Kaggle Walmart data). A flag says *something dropped*, but
-not *why* or *who should act*.
+Our ML team built a model that predicts weekly sales for every Walmart store and department, and flags the weeks
+where a store sold a lot less than expected. We used the public Kaggle Walmart dataset (45 stores, 2010–2012), and the
+model flagged 127 store-weeks between July and October 2012.
 
-This repository is the **AI agent and RAG** part. For every flagged department the agent:
+A flag tells you *that* sales dropped. It doesn't tell you *why*, or *who should do something about it*. A store
+manager isn't going to read earnings call transcripts and Federal Reserve reports to find out.
 
-1. **Checks where the drop happened**: only this store, across the store's region, or across most Walmart stores,
-   using the ML model's own expected sales for all 45 stores.
-2. **Looks for a reason in public reports**: Walmart earnings releases and call transcripts, 10-K/10-Q, and the Federal
-   Reserve Beige Book for the store's district. A reason counts only if a report line fits the drop. If none does, the
-   agent says **"No reason found"** instead of guessing.
-3. **Says what to do**: what to check in the store, what to raise with the regional manager, or no action.
+## What we built
 
-The ML model defines the exception; the agent never re-judges a flag. Only Walmart-original and agreed public sources
-are used (no third-party sources).
+An AI agent that looks at each flagged week and answers three questions for every department that dropped:
 
-The results are shown in a Streamlit dashboard with four demo sign-ins: a store manager (Store 27), two regional
-managers (New York, Texas) and a national analyst. The demo shows 5 stores (19, 24, 27 in New York; 6, 11 in Texas).
+1. **Where did it drop?** Only at this store, across the region (for example, all New York stores), or across
+   most of Walmart? We answer this by comparing the store with the other 44 stores, using the ML model's own
+   expected sales.
+2. **Why did it drop?** The agent searches Walmart's earnings releases and call transcripts and the Federal Reserve's
+   Beige Book for that time. It only gives a reason if a report actually explains the drop. If nothing fits, it says
+   **"No reason found"** instead of making something up.
+3. **What should happen next?** A drop only at one store means checking things in the store. A regional drop goes
+   to the regional manager. A Walmart-wide drop needs no action from the store.
 
-## Folder guide
+Two rules we kept throughout: the ML model decides what counts as a flag (the agent never second-guesses it), and the
+agent only uses Walmart's own reports and the public sources our sponsor approved.
 
-| Folder / file | What is in it |
-|---|---|
-| `README.md` | This file |
-| `CLAUDE.md` | Working notes: project rules from the sponsor and team decisions, kept up to date during the build |
-| **`app/`** | **The working system** (details below) |
-| `sources/` | The AI agent's knowledge sources: 81 public reports (Walmart releases, call transcripts, 10-K/10-Q, news; Fed Beige Books; NRF; EIA fuel prices) and `MANIFEST.csv` with every source URL |
-| `docs/` | Project write-ups: step-by-step findings (`Step1`–`Step6`), design notes, `Phase2_Plan.md`, the JTA documents (`IDS 560 - JTA - ...docx`), speaker notes, poster images and drafts, and `research_paper/` (reference papers) |
-| `deck/` | Presentation decks (`.pptx`): final presentation, Walmart stakeholder deck, architecture slides, midterm; `builders/` has the Python scripts that generate them |
-| `demo/` | Demo video material: voice-over script (`voiceover/script_read_aloud.txt`) and the QR code to the live app |
-| `deploy/` | How to put the app online: Streamlit Community Cloud (`STREAMLIT_CLOUD.md`) or Docker on a free cloud VM (`DEPLOY.md`, `Dockerfile`, setup scripts) |
-| `.streamlit/` | Streamlit theme settings |
-| `ui_demo/`, `Store_Sales_Assistant_UI_Demo.zip` | An earlier screens-only demo of the dashboard (recorded answers, no backend) |
-| `_old_app_archive/`, `_backup_rules_version/` | Earlier versions of the app (first 3-case LangGraph app, rule-based version), kept for reference |
+Everything is shown in a Streamlit app. You pick who you are when you sign in: the Store 27 manager, the New York or
+Texas regional manager, or a national analyst. Each person sees only their own stores. The demo covers five stores:
+19, 24 and 27 in New York, and 6 and 11 in Texas.
 
-### Inside `app/`
+## What's in this folder
 
-| Path | What is in it |
-|---|---|
-| `dashboard.py` | **The Streamlit app** (sign-in, store / regional / national home pages, week page with department cards, report quotes, what to check, "Ask the AI agent") |
-| `agents/insights.py` | Builds everything the dashboard shows (`data/insights_v4.json`): where each department dropped, the matching report quote (verbatim quote library), and the checks. No LLM needed |
-| `agents/ingest.py`, `agents/retrievers.py` | RAG: turn the reports into a search index; 7 retrieval setups (fixed vs section chunks, vector / BM25 / hybrid search, time and Fed-district filters, reranking) |
-| `agents/cases_v3.py`, `agents/support.py` | Read the ML team's flagged cases; compare each department with other stores and the region using the ML forecasts |
-| `agents/pipeline_v3.py`, `agents/llm.py` | The LLM agent: orchestrator (writes report search questions) → RAG → reasoning (findings, evidence strength, next steps) |
-| `agents/evaluate.py` | 7 automatic checks on every agent answer (numbers, quotes, citations, completeness, guardrails, tags, coverage) |
-| `agents/chat_v3.py`, `agents/preload_answers.py` | Follow-up questions; saving pre-written answers for the demo |
-| `data/cases_v4/` | The ML team's final flagged cases (127 store-weeks) |
-| `data/ml_v34/`, `data/ml_v33_complete/`, `data/cases_v34/` | Earlier ML case packages and the per-store forecast file used for store comparisons |
-| `data/insights_v4.json` | What the dashboard displays (built by `agents/insights.py`) |
-| `data/agent_outputs_*.json`, `data/preload/` | Saved LLM agent answers (Top 20 cases) and their inputs |
-| `data/dept_mapping.csv`, `store_mapping.csv`, `fiscal_calendar.csv` | Department names, store regions / Fed districts, Walmart fiscal quarters (publicly inferred, not confirmed by Walmart) |
-| `eval/` | Evaluation: golden Q&A set (`golden_qa.json`), RAG comparison (`compare_rag.py`), RAGAS, second grader (Sonnet), agent and chat scoring; all results in `eval/results/` (summary: `rag_metrics_table.csv`) |
-| `assets/` | Walmart Spark logo and team cards |
-| `vectorstore/variants/` | The section-chunk search index used by the best RAG setup |
+**The app**
+- `app/`: the working system. Everything you need to run the dashboard is here (more detail below).
+- `.streamlit/`: the app's colour theme.
 
-## Run the app locally
+**The agent's knowledge**
+- `sources/`: the 81 public reports the agent searches (Walmart earnings releases, call transcripts, 10-K and 10-Q
+  filings, Fed Beige Books, NRF and EIA fuel prices). `MANIFEST.csv` lists where each one came from.
+
+**Write-ups and presentations**
+- `docs/`: our step-by-step notes (`Step1` to `Step6`), design notes, the project plan, the JTA documents, speaker
+  notes, poster drafts, and the papers we referenced (`research_paper/`).
+- `deck/`: our slide decks: the final presentation, the Walmart stakeholder deck, and the architecture and midterm
+  slides. The scripts in `deck/builders/` build them.
+- `demo/`: the script for our demo video and a QR code that opens the live app.
+
+**Putting it online**
+- `deploy/`: how we host the app on Streamlit Community Cloud (`STREAMLIT_CLOUD.md`), plus a Docker setup for a
+  cloud server (`DEPLOY.md`).
+
+**Older versions, kept for reference**
+- `ui_demo/` and `Store_Sales_Assistant_UI_Demo.zip`: an early screens-only version of the dashboard.
+- `_old_app_archive/` and `_backup_rules_version/`: our first two versions of the app.
+
+**Notes**
+- `CLAUDE.md`: our running notes on the project rules and the decisions we made along the way.
+
+### A closer look at `app/`
+
+**The dashboard**
+- `dashboard.py`: the Streamlit app.
+- `agents/insights.py`: prepares everything the dashboard shows and saves it to `data/insights_v4.json`. It works
+  out where each department dropped, matches it with a report quote, and writes the things to check.
+
+**The AI agent and search (RAG)**
+- `agents/ingest.py` and `agents/retrievers.py`: turn the reports into a searchable index. We tried 7 different
+  search setups and kept the best one.
+- `agents/cases_v3.py` and `agents/support.py`: read the ML team's flagged weeks and compare each department with
+  the other stores.
+- `agents/pipeline_v3.py` and `agents/llm.py`: the agent itself. It decides what to search for, reads what comes
+  back, and writes its findings.
+- `agents/evaluate.py`: 7 automatic checks on every answer, for example that every number matches the data and
+  every quote is word for word.
+- `agents/chat_v3.py` and `agents/preload_answers.py`: follow-up questions, and saving answers ahead of time for
+  the demo.
+
+**Data**
+- `data/cases_v4/`: the ML team's final 127 flagged weeks.
+- `data/ml_v34/`, `data/ml_v33_complete/`, `data/cases_v34/`: earlier ML results, and the file with expected sales
+  for every store that we use for the comparisons.
+- `data/agent_outputs_*.json` and `data/preload/`: saved answers from the AI agent.
+- `data/dept_mapping.csv`, `data/store_mapping.csv`, `data/fiscal_calendar.csv`: department names, store regions,
+  and Walmart's fiscal quarters. The Kaggle data only has numbers, so we worked these out from public information;
+  Walmart hasn't confirmed them.
+
+**Testing**
+- `eval/`: how we tested the agent: a set of questions with known answers (`golden_qa.json`), the comparison of
+  the 7 search setups, and the scores. All results are in `eval/results/`; `rag_metrics_table.csv` is the summary.
+
+**Other**
+- `assets/`: the Walmart Spark logo and our team cards.
+- `vectorstore/variants/`: the search index used by the best setup.
+
+## How to run it
 
 ```bash
 cd app
@@ -71,23 +108,24 @@ pip install -r requirements.txt
 python3 -m streamlit run dashboard.py
 ```
 
-The dashboard reads only `data/insights_v4.json`, so it needs **no API key and no Kaggle download**.
-To rebuild that file: `python3 -m agents.insights`.
+That's all you need for the dashboard. It runs from saved results, so there's no API key or data download.
 
-To re-run the full LLM agent and RAG evaluation you also need:
+If you want to re-run the AI agent from scratch, you'll also need:
 - the Kaggle data (`train.csv`, `features.csv`, `stores.csv` from the
   [Walmart Recruiting Store Sales Forecasting](https://www.kaggle.com/c/walmart-recruiting-store-sales-forecasting/data)
-  competition) in `app/data/`. Not included, because Kaggle's rules don't allow re-sharing;
-- `app/.env` with `OPENROUTER_API_KEY=...` and `LLM_MODEL=anthropic/claude-haiku-5.5,free`.
+  competition) in `app/data/`. We can't include it, because Kaggle's rules don't allow sharing it;
+- an `app/.env` file with `OPENROUTER_API_KEY=...` and `LLM_MODEL=anthropic/claude-haiku-5.5,free`.
 
-The commands for that are in `app/README.md`.
+The full commands are in `app/README.md`.
 
-## Key results
+## How well it works
 
-- **Retrieval:** the best RAG setup finds the right report passage in the top 5 for **88%** of 37 golden questions
-  (first version: 35%). Also scored with MRR, nDCG and RAGAS.
-- **Agent answers:** the Top 20 cases pass all **7 automatic checks** (20 of 20).
-- **Demo (5 stores, 33 flagged weeks):** every Walmart-wide department drop has a report line behind it; every drop
-  found only at one store is honestly marked "No reason found" with checks for the store.
+- **Finding the right report:** for 88% of our 37 test questions, the right passage was in the top 5 search results.
+  Our first version managed 35%.
+- **Answer quality:** all 20 of the saved AI agent answers passed every one of the 7 automatic checks.
+- **In the demo:** every drop that happened across Walmart is backed by a line from a Walmart or Fed report. Every
+  drop that happened at only one store is marked "No reason found", with a list of things to check in the store.
 
-*Student project. Not affiliated with or endorsed by Walmart. Department and region names are publicly inferred.*
+---
+
+This is a student project. It isn't affiliated with or endorsed by Walmart.
